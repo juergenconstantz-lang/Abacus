@@ -1,0 +1,18 @@
+# Ignore everything at the repo root by default.
+# This repo root is the user's home directory, so we allow-list only
+# the specific paths we intend to version instead of trying to
+# blocklist every sensitive file individually.
+/*
+
+!/README.md
+!/.gitignore
+!/.claude/
+
+# Inside .claude, only track the installed skills content.
+/.claude/*
+!/.claude/skills/
+!/.claude/.agents/
+!/.claude/skills-lock.json
+
+/.claude/.agents/*
+!/.claude/.agents/skills/
