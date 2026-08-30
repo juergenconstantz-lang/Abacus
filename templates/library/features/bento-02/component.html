@@ -1,0 +1,359 @@
+<section class="bento2" aria-label="Everything you need">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .bento2{
+      position:relative;
+      isolation:isolate;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:80px 40px 96px;
+      overflow:hidden;
+    }
+    /* Light dot-grid backdrop (CSS-rendered) */
+    .bento2__dots{
+      position:absolute;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      background-image:radial-gradient(var(--color-line-2) 1.4px, transparent 1.4px);
+      background-size:28px 28px;
+      background-position:-14px -14px;
+      -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 40%, #000 55%, transparent 100%);
+      mask-image:radial-gradient(ellipse 90% 80% at 50% 40%, #000 55%, transparent 100%);
+    }
+
+    .bento2__inner{
+      position:relative;
+      z-index:1;
+      max-width:1280px;
+      margin:0 auto;
+    }
+
+    /* ---- Heading ---- */
+    .bento2__head{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:64px;
+      line-height:1.12;
+      letter-spacing:-1px;
+      text-align:center;
+      color:var(--color-fg);
+      margin:0 0 44px;
+    }
+
+    /* ---- Bento grid ---- */
+    .bento2__grid{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:24px;
+    }
+    .bento2__card{
+      grid-column:span 2;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      background:var(--color-fg);
+      border:1px solid var(--color-line-2);
+      border-radius:24px;
+      padding:34px 34px 30px 34px;
+      overflow:hidden;
+      transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+    }
+    .bento2__card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 30px 60px rgba(40,44,75,.22);
+    }
+    /* Layout spans matching Figma: 01 full row, 02+03 half, 04+05+06 thirds */
+    .bento2__card--wide{ grid-column:span 6; }
+    .bento2__card--half{ grid-column:span 3; }
+
+    /* Numbered badge */
+    .bento2__num{
+      flex:0 0 auto;
+      width:56px;
+      height:56px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.28);
+      font-family:var(--font-display);
+      font-weight:500;
+      font-size:20px;
+      color:#fff;
+      margin-bottom:22px;
+    }
+
+    /* Screenshot panel */
+    .bento2__shot{
+      position:relative;
+      background:var(--color-panel);
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 20px 40px rgba(0,0,0,.28);
+      margin-bottom:26px;
+    }
+    .bento2__shot img{
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:top left;
+    }
+    /* Card 01: wide product UI, crop to a banded height */
+    .bento2__card--wide .bento2__shot{ height:300px; }
+    .bento2__card--wide .bento2__shot img{ object-position:top center; }
+    /* Cards 02 / 03: medium UI */
+    .bento2__card--half .bento2__shot{ height:230px; display:grid; place-items:center; background:var(--color-ink-2); }
+    .bento2__card--half .bento2__shot img{ height:auto; object-fit:contain; }
+    /* Cards 04 / 05 / 06: thirds */
+    .bento2__card--third .bento2__shot{ height:200px; display:grid; place-items:center; background:var(--color-ink-2); }
+    .bento2__card--third .bento2__shot img{ object-fit:contain; }
+
+    /* Caption block, split by a dashed divider */
+    .bento2__cap{
+      border-top:1px dashed rgba(255,255,255,.22);
+      padding-top:26px;
+      margin-top:auto;
+    }
+    /* On the wide card the caption is two columns (title left, copy right) */
+    .bento2__card--wide .bento2__cap{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:48px;
+    }
+    .bento2__title{
+      font-family:var(--font-display);
+      font-weight:500;
+      font-size:24px;
+      line-height:1.3;
+      color:#fff;
+      margin:0 0 10px;
+    }
+    .bento2__card--wide .bento2__title{ max-width:520px; margin:0; }
+    .bento2__desc{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:16px;
+      line-height:1.55;
+      color:rgba(255,255,255,.62);
+      margin:0;
+      max-width:340px;
+    }
+
+    /* ---- Feature marquee strip ---- */
+    .bento2__ticker{
+      position:relative;
+      margin-top:40px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      border-top:1px solid var(--color-line);
+      border-bottom:1px solid var(--color-line);
+      padding:22px 0;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+      mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+    }
+    .bento2__tickrow{ overflow:hidden; }
+    .bento2__tickinner{
+      display:flex;
+      align-items:center;
+      gap:0;
+      width:max-content;
+      will-change:transform;
+    }
+    .bento2__tickinner--a{ animation:bento2-ticker 34s linear infinite; }
+    .bento2__tickinner--b{ animation:bento2-ticker-rev 40s linear infinite; }
+    .bento2__ticker:hover .bento2__tickinner{ animation-play-state:paused; }
+    @keyframes bento2-ticker{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    @keyframes bento2-ticker-rev{ from{transform:translateX(-50%);} to{transform:translateX(0);} }
+    .bento2__tag{
+      display:inline-flex;
+      align-items:center;
+      gap:14px;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:16px;
+      color:var(--color-fg);
+      white-space:nowrap;
+      padding:0 22px;
+    }
+    .bento2__tag::before{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--color-brand);
+      flex:0 0 auto;
+    }
+
+    /* ---- Entrance reveal (staggered) ---- */
+    @keyframes bento2-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .bento2__head{ animation:bento2-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .bento2__card{ animation:bento2-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .bento2__card:nth-child(1){ animation-delay:.08s; }
+    .bento2__card:nth-child(2){ animation-delay:.16s; }
+    .bento2__card:nth-child(3){ animation-delay:.24s; }
+    .bento2__card:nth-child(4){ animation-delay:.32s; }
+    .bento2__card:nth-child(5){ animation-delay:.40s; }
+    .bento2__card:nth-child(6){ animation-delay:.48s; }
+    .bento2__ticker{ animation:bento2-rise .8s cubic-bezier(.2,.7,.2,1) .5s both; }
+
+    @media (prefers-reduced-motion:reduce){
+      .bento2__head,.bento2__card,.bento2__ticker{ animation:none !important; }
+      .bento2__tickinner{ animation:none !important; }
+      .bento2__card{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .bento2{ padding:56px 24px 72px; }
+      .bento2__head{ font-size:44px; }
+      .bento2__grid{ grid-template-columns:repeat(2,1fr); gap:18px; }
+      .bento2__card--wide{ grid-column:span 2; }
+      .bento2__card--half{ grid-column:span 2; }
+      .bento2__card--third{ grid-column:span 2; }
+      .bento2__card--wide .bento2__cap{ flex-direction:column; gap:14px; }
+      .bento2__card--wide .bento2__title{ max-width:none; }
+      .bento2__desc{ max-width:none; }
+    }
+    @media (max-width:600px){
+      .bento2{ padding:44px 16px 60px; }
+      .bento2__head{ font-size:32px; letter-spacing:-.5px; margin-bottom:28px; }
+      .bento2__grid{ grid-template-columns:1fr; gap:16px; }
+      .bento2__card{ grid-column:span 1 !important; padding:26px 22px 24px; }
+      .bento2__card--wide .bento2__shot{ height:auto; }
+      .bento2__card--wide .bento2__shot img{ height:auto; }
+      .bento2__num{ width:48px; height:48px; font-size:18px; margin-bottom:18px; }
+      .bento2__title{ font-size:21px; }
+    }
+  </style>
+
+  <div class="bento2__dots" aria-hidden="true"></div>
+
+  <div class="bento2__inner">
+    <h2 class="bento2__head">Everything you need in<br>a scheduling app</h2>
+
+    <div class="bento2__grid">
+      <!-- 01 -->
+      <article class="bento2__card bento2__card--wide">
+        <div class="bento2__num">01</div>
+        <div class="bento2__shot">
+          <img src="images/feature-01.png" alt="Cal.com event types dashboard" width="1150" height="499">
+        </div>
+        <div class="bento2__cap">
+          <h3 class="bento2__title">A tailored link ready for every scenario</h3>
+          <p class="bento2__desc">Set availability, location, duration and more on a per-link basis. Send bookings to different calendars or set a default.</p>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="bento2__card bento2__card--half">
+        <div class="bento2__num">02</div>
+        <div class="bento2__shot">
+          <img src="images/feature-02.png" alt="Connect multiple calendars UI" width="655" height="268">
+        </div>
+        <div class="bento2__cap">
+          <h3 class="bento2__title">Connect all your calendars</h3>
+          <p class="bento2__desc">Cal.com checks for conflicts across all of your calendars and only offers times that are open. Never get double booked again.</p>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="bento2__card bento2__card--half">
+        <div class="bento2__num">03</div>
+        <div class="bento2__shot">
+          <img src="images/feature-03.png" alt="Workflow reminders UI" width="306" height="366">
+        </div>
+        <div class="bento2__cap">
+          <h3 class="bento2__title">Workflow automation</h3>
+          <p class="bento2__desc">Cal.com enables you to build processes around your events. Notifications, reminders and follow ups are automatically taken care of.</p>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="bento2__card bento2__card--third">
+        <div class="bento2__num">04</div>
+        <div class="bento2__shot">
+          <img src="images/feature-04.png" alt="Team members list UI" width="303" height="216">
+        </div>
+        <div class="bento2__cap">
+          <h3 class="bento2__title">Scheduling for your team</h3>
+          <p class="bento2__desc">Round-Robin scheduling ensures even distribution of calls across your team. Collective availability makes it easy to book your team when everyone is available.</p>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="bento2__card bento2__card--third">
+        <div class="bento2__num">05</div>
+        <div class="bento2__shot">
+          <img src="images/feature-05.png" alt="Routing forms UI" width="303" height="216">
+        </div>
+        <div class="bento2__cap">
+          <h3 class="bento2__title">Route bookers to the right person</h3>
+          <p class="bento2__desc">Ensure every booker is connected to the right person with Routing Forms. Ask screening questions and automatically connect bookers to the right person, event or even to a link.</p>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="bento2__card bento2__card--third">
+        <div class="bento2__num">06</div>
+        <div class="bento2__shot">
+          <img src="images/feature-06.png" alt="Notice and buffers settings UI" width="303" height="216">
+        </div>
+        <div class="bento2__cap">
+          <h3 class="bento2__title">Avoid meeting overload</h3>
+          <p class="bento2__desc">Limit people from overbooking you on a weekly or daily basis. Put breathing room between meetings with buffers either side and prevent surprises with minimum notice periods.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- Feature marquee -->
+    <div class="bento2__ticker" aria-hidden="true">
+      <div class="bento2__tickrow">
+        <div class="bento2__tickinner bento2__tickinner--a">
+          <span class="bento2__tag">Pay to meet</span>
+          <span class="bento2__tag">Embed it anywhere</span>
+          <span class="bento2__tag">Opt-in bookings</span>
+          <span class="bento2__tag">Simple rescheduling</span>
+          <span class="bento2__tag">Available in over 26 languages</span>
+          <span class="bento2__tag">Hashed booking links</span>
+          <span class="bento2__tag">Pay to meet</span>
+          <span class="bento2__tag">Embed it anywhere</span>
+          <span class="bento2__tag">Opt-in bookings</span>
+          <span class="bento2__tag">Simple rescheduling</span>
+          <span class="bento2__tag">Available in over 26 languages</span>
+          <span class="bento2__tag">Hashed booking links</span>
+        </div>
+      </div>
+      <div class="bento2__tickrow">
+        <div class="bento2__tickinner bento2__tickinner--b">
+          <span class="bento2__tag">Custom branding</span>
+          <span class="bento2__tag">Recurring events</span>
+          <span class="bento2__tag">Round-robin routing</span>
+          <span class="bento2__tag">Payment collection</span>
+          <span class="bento2__tag">Team scheduling</span>
+          <span class="bento2__tag">Open source</span>
+          <span class="bento2__tag">Custom branding</span>
+          <span class="bento2__tag">Recurring events</span>
+          <span class="bento2__tag">Round-robin routing</span>
+          <span class="bento2__tag">Payment collection</span>
+          <span class="bento2__tag">Team scheduling</span>
+          <span class="bento2__tag">Open source</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

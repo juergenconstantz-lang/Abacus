@@ -1,0 +1,175 @@
+<section class="feat3" aria-label="Essential apps that protect your data">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .feat3{
+      position:relative;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .feat3 *{ box-sizing:border-box; }
+
+    /* soft ambient glow behind the heading */
+    .feat3__glow{
+      position:absolute;
+      top:-160px; left:50%;
+      width:820px; height:520px;
+      transform:translateX(-50%);
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) 26%, transparent), transparent 72%);
+      filter:blur(90px);
+      pointer-events:none;
+      z-index:0;
+    }
+    .feat3__inner{
+      position:relative;
+      z-index:1;
+      max-width:1200px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:79px;
+    }
+
+    /* ---- Heading with inline app links ---- */
+    .feat3__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:400;
+      font-size:44px;
+      line-height:1.2;
+      letter-spacing:-0.48px;
+      color:var(--color-fg);
+      max-width:1080px;
+    }
+    .feat3__app{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      text-decoration:none;
+      white-space:nowrap;
+      vertical-align:baseline;
+      transition:transform .18s cubic-bezier(.2,.7,.2,1), filter .18s ease;
+    }
+    .feat3__app svg{
+      width:38px;
+      height:38px;
+      display:block;
+      flex:0 0 auto;
+      stroke:currentColor;
+      stroke-width:1.7;
+      filter:drop-shadow(0 4px 12px rgba(0,0,0,.35));
+    }
+    .feat3__app span{ line-height:1.2; color:currentColor; }
+    .feat3__app--email{ color:var(--color-accent); }
+    .feat3__app--events{ color:var(--color-brand); }
+    .feat3__app--files{ color:var(--color-accent-bright); }
+    .feat3__app--docs{ color:var(--color-brand-bright); }
+    .feat3__app:hover{ transform:translateY(-3px); filter:brightness(1.12); }
+    .feat3__app:focus-visible{ outline:2px solid var(--color-accent); outline-offset:4px; border-radius:8px; }
+
+    /* ---- Three-column benefit grid ---- */
+    .feat3__grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:48px;
+      align-items:start;
+    }
+    .feat3__col{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      padding-top:20px;
+      border-top:1px solid var(--color-line);
+      transition:border-color .25s ease, transform .25s ease;
+    }
+    .feat3__col:hover{ border-top-color:var(--color-line-2); transform:translateY(-2px); }
+    .feat3__col-title{
+      margin:0;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:1.35;
+      letter-spacing:-0.2px;
+      color:var(--color-fg);
+    }
+    .feat3__col-body{
+      margin:0;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:16px;
+      line-height:1.45;
+      letter-spacing:-0.17px;
+      color:var(--color-fg-3);
+    }
+
+    /* ---- Entrance reveal (on-load, staggered, ends visible) ---- */
+    @keyframes feat3-rise{
+      from{ opacity:0; transform:translateY(24px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .feat3__title{ animation:feat3-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .feat3__col{ animation:feat3-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .feat3__col:nth-child(1){ animation-delay:.12s; }
+    .feat3__col:nth-child(2){ animation-delay:.22s; }
+    .feat3__col:nth-child(3){ animation-delay:.32s; }
+
+    @media (prefers-reduced-motion:reduce){
+      .feat3__title,.feat3__col{ animation:none !important; }
+      .feat3__app,.feat3__col{ transition:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .feat3{ padding:72px 24px; }
+      .feat3__inner{ gap:56px; }
+      .feat3__title{ font-size:34px; }
+      .feat3__app img{ width:32px; height:32px; }
+      .feat3__grid{ gap:32px; }
+    }
+    @media (max-width:640px){
+      .feat3{ padding:56px 16px; }
+      .feat3__inner{ gap:40px; }
+      .feat3__title{ font-size:27px; letter-spacing:-0.3px; }
+      .feat3__app{ gap:6px; }
+      .feat3__app img{ width:26px; height:26px; }
+      .feat3__grid{ grid-template-columns:1fr; gap:28px; }
+    }
+  </style>
+
+  <div class="feat3__glow" aria-hidden="true"></div>
+
+  <div class="feat3__inner">
+    <h2 class="feat3__title">Essential apps that protect your
+      <a class="feat3__app feat3__app--email" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email</span></a>
+      <a class="feat3__app feat3__app--events" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg><span>Events</span></a>
+      <a class="feat3__app feat3__app--files" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Files</span></a>
+      <a class="feat3__app feat3__app--docs" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5M9 13h6M9 17h4"/></svg><span>Documents</span></a>
+    </h2>
+
+    <div class="feat3__grid">
+      <div class="feat3__col">
+        <h3 class="feat3__col-title">End-to-end encrypted</h3>
+        <p class="feat3__col-body">Because of advanced cryptography, no one else &mdash; not even Skiff &mdash; can read your data.</p>
+      </div>
+      <div class="feat3__col">
+        <h3 class="feat3__col-title">No trackers or ads</h3>
+        <p class="feat3__col-body">Your data is never sold, shared, or monetized. Sign up and upgrade without sharing any personal information.</p>
+      </div>
+      <div class="feat3__col">
+        <h3 class="feat3__col-title">Open-source and audited</h3>
+        <p class="feat3__col-body">Skiff Mail is open-source, uses open-source cryptography, and undergoes external security audits.</p>
+      </div>
+    </div>
+  </div>
+</section>

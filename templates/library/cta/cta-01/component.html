@@ -1,0 +1,172 @@
+<section class="offer-cta" aria-label="Call to action">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-cta{
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(180deg, #12131E 0%, var(--color-ink) 100%);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:80px 120px;
+      isolation:isolate;
+    }
+
+    /* Ambient glow layers (from Figma "Blue" blurred blob) */
+    .offer-cta__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      filter:blur(128px);
+      border-radius:50%;
+    }
+    .offer-cta__glow--blue{
+      left:12%; right:12%; top:26%; height:220px;
+      background:linear-gradient(180deg, rgba(2,210,223,.30) 0%, rgba(188,244,248,0) 100%);
+      mix-blend-mode:screen;
+      animation:offer-cta-pulse 7s ease-in-out infinite;
+    }
+    .offer-cta__glow--coral{
+      left:32%; right:32%; bottom:14%; height:200px;
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 28%, transparent), color-mix(in srgb, var(--color-brand) 0%, transparent));
+      mix-blend-mode:screen;
+      animation:offer-cta-pulse 9s ease-in-out infinite 1.5s;
+    }
+
+    .offer-cta > *:not(.offer-cta__glow){ position:relative; z-index:1; }
+
+    /* ---- Card ---- */
+    .offer-cta__card{
+      position:relative;
+      width:100%;
+      max-width:1200px;
+      box-sizing:border-box;
+      border:1.5px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
+      border-radius:24px;
+      overflow:hidden;
+      padding:80px 40px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:80px;
+      background:linear-gradient(180deg, rgba(213,213,213,.06) 0%, rgba(60,60,66,.12) 100%);
+      backdrop-filter:blur(40px);
+      -webkit-backdrop-filter:blur(40px);
+      box-shadow:0 24px 80px rgba(0,0,0,.35);
+    }
+    /* soft top-highlight sheen inside the card */
+    .offer-cta__card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:24px;
+      pointer-events:none;
+      background:radial-gradient(120% 90% at 50% 110%, rgba(255,254,254,.10) 0%, rgba(255,255,255,0) 60%);
+    }
+
+    /* ---- Text ---- */
+    .offer-cta__text{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      text-align:center;
+      max-width:100%;
+    }
+    .offer-cta__h2{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:64px;
+      color:var(--color-fg);
+      margin:0;
+      max-width:720px;
+      text-wrap:balance;
+    }
+    .offer-cta__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg-2);
+      margin:0;
+      max-width:840px;
+    }
+
+    /* ---- Button (matches hero coral pill) ---- */
+    .offer-cta__btn{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg);
+      padding:16px 24px;
+      border:none;
+      cursor:pointer;
+      border-radius:100px;
+      background:linear-gradient(-79deg, var(--color-brand) 5%, color-mix(in srgb, var(--color-brand) 58%, transparent) 103%);
+      box-shadow:0 2px 4px rgba(0,0,0,.25);
+      white-space:nowrap;
+      transition:filter .15s ease, transform .15s ease;
+    }
+    .offer-cta__btn:hover{ filter:brightness(1.08); transform:translateY(-2px); }
+    .offer-cta__btn:active{ transform:translateY(0); }
+
+    /* ---- Entrance reveal (plays once on load, staggered) ---- */
+    @keyframes offer-cta-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes offer-cta-pulse{
+      0%,100%{ opacity:.55; transform:scale(1); }
+      50%{ opacity:1; transform:scale(1.08); }
+    }
+    .offer-cta__card{ animation:offer-cta-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-cta__text{ animation:offer-cta-rise .7s cubic-bezier(.2,.7,.2,1) .15s both; }
+    .offer-cta__btn{ animation:offer-cta-rise .7s cubic-bezier(.2,.7,.2,1) .28s both; }
+
+    /* ---- Accessibility: honour reduced-motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .offer-cta__glow--blue,.offer-cta__glow--coral{ animation:none; }
+      .offer-cta__card,.offer-cta__text,.offer-cta__btn{ animation:none; }
+      .offer-cta__btn{ transition:filter .15s ease; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-cta{ padding:64px 40px; }
+      .offer-cta__card{ padding:56px 32px; gap:56px; }
+      .offer-cta__h2{ font-size:36px; line-height:46px; }
+      .offer-cta__sub{ font-size:20px; line-height:28px; }
+    }
+    @media (max-width:560px){
+      .offer-cta{ padding:48px 16px; }
+      .offer-cta__card{ padding:40px 22px; gap:40px; border-radius:20px; }
+      .offer-cta__card::before{ border-radius:20px; }
+      .offer-cta__h2{ font-size:28px; line-height:36px; }
+      .offer-cta__sub{ font-size:16px; line-height:24px; }
+      .offer-cta__btn{ font-size:18px; padding:15px 22px; }
+    }
+  </style>
+
+  <div class="offer-cta__glow offer-cta__glow--blue" aria-hidden="true"></div>
+  <div class="offer-cta__glow offer-cta__glow--coral" aria-hidden="true"></div>
+
+  <div class="offer-cta__card">
+    <div class="offer-cta__text">
+      <h2 class="offer-cta__h2">We&rsquo;ll join your squad, putting the collab in collaboration.</h2>
+      <p class="offer-cta__sub">Manage your requests like a boss with our oh-so-fabulous feature.</p>
+    </div>
+    <button type="button" class="offer-cta__btn">Book 15-min call</button>
+  </div>
+</section>

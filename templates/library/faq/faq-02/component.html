@@ -1,0 +1,379 @@
+<section class="faq2" aria-label="Frequently asked questions">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .faq2{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:88px 40px 96px;
+    }
+    .faq2 *{ box-sizing:border-box; }
+
+    /* Soft brand glow, decorative, kept out of flow */
+    .faq2__glow{
+      position:absolute;
+      right:-160px;
+      top:-140px;
+      width:760px;
+      max-width:90%;
+      height:520px;
+      background:radial-gradient(ellipse at 70% 0%,
+        color-mix(in srgb, var(--color-brand) 14%, transparent) 0%,
+        color-mix(in srgb, var(--color-brand) 5%, transparent) 42%,
+        transparent 72%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .faq2__inner{
+      position:relative;
+      z-index:1;
+      max-width:1180px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap:64px;
+      align-items:start;
+    }
+
+    /* ---- LEFT column (sticky heading block) ---- */
+    .faq2__aside{
+      position:sticky;
+      top:48px;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+    .faq2__eyebrow{
+      align-self:flex-start;
+      display:inline-block;
+      padding:7px 18px;
+      border-radius:100px;
+      background:linear-gradient(94deg, var(--color-panel-2) 0%, color-mix(in srgb, var(--color-brand) 22%, var(--color-panel-2)) 100%);
+      color:var(--color-brand);
+      font-weight:700;
+      font-size:.8125rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      line-height:1;
+    }
+    .faq2__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:clamp(2rem, 1.2rem + 2.6vw, 3.25rem);
+      line-height:1.06;
+      letter-spacing:-0.5px;
+      color:var(--color-fg);
+    }
+    .faq2__lede{
+      margin:0;
+      max-width:420px;
+      font-size:clamp(1rem, .96rem + .2vw, 1.1875rem);
+      line-height:1.55;
+      color:var(--color-fg-2);
+    }
+
+    /* Support card */
+    .faq2__support{
+      margin-top:12px;
+      display:flex;
+      align-items:flex-start;
+      gap:16px;
+      padding:22px;
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, var(--color-panel-2) 0%, color-mix(in srgb, var(--color-brand) 5%, var(--color-panel-2)) 100%);
+      border:1px solid var(--color-line);
+    }
+    .faq2__support-icon{
+      flex:none;
+      width:44px; height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:12px;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:var(--color-ink);
+      box-shadow:0 12px 24px rgba(168,22,75,.22);
+    }
+    .faq2__support-icon svg{ width:22px; height:22px; display:block; }
+    .faq2__support-body{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .faq2__support-title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:1.0625rem;
+      line-height:1.2;
+      color:var(--color-fg);
+    }
+    .faq2__support-text{
+      margin:0;
+      font-size:.9375rem;
+      line-height:1.45;
+      color:var(--color-fg-2);
+    }
+    .faq2__support-link{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      margin-top:4px;
+      color:var(--color-brand);
+      font-weight:700;
+      font-size:.9375rem;
+      text-decoration:none;
+      transition:color .2s ease;
+    }
+    .faq2__support-link svg{ width:15px; height:15px; transition:transform .25s ease; }
+    .faq2__support-link:hover{ color:var(--color-brand-bright); }
+    .faq2__support-link:hover svg{ transform:translateX(4px); }
+    .faq2__support-link:focus-visible{ outline:2px solid var(--color-brand); outline-offset:4px; border-radius:6px; }
+
+    /* ---- RIGHT column (native <details> accordion) ---- */
+    .faq2__list{
+      border-top:1px solid var(--color-line);
+    }
+    .faq2__item{
+      border-bottom:1px solid var(--color-line);
+    }
+    .faq2__q{
+      list-style:none;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:26px 4px;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:clamp(1.0625rem, 1rem + .25vw, 1.25rem);
+      line-height:1.35;
+      color:var(--color-fg);
+      transition:color .2s ease;
+    }
+    .faq2__q::-webkit-details-marker{ display:none; }
+    .faq2__q:hover{ color:var(--color-brand); }
+    .faq2__q:focus-visible{ outline:2px solid var(--color-brand); outline-offset:3px; border-radius:8px; }
+
+    .faq2__icon{
+      flex:none;
+      position:relative;
+      width:26px; height:26px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--color-brand);
+      background:color-mix(in srgb, var(--color-brand) 12%, transparent);
+      transition:transform .3s cubic-bezier(.2,.7,.2,1), background .25s ease, color .25s ease;
+    }
+    .faq2__icon svg{ width:14px; height:14px; display:block; }
+    /* plus (vertical bar) that hides when open → becomes a minus */
+    .faq2__icon .faq2__bar{
+      transition:opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1);
+      transform-origin:center;
+    }
+    .faq2__item[open] .faq2__icon{
+      transform:rotate(180deg);
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:var(--color-ink);
+    }
+    .faq2__item[open] .faq2__icon .faq2__bar--v{
+      opacity:0;
+      transform:scaleY(0);
+    }
+
+    .faq2__a{
+      margin:0;
+      padding:0 40px 26px 4px;
+      font-size:1rem;
+      line-height:1.6;
+      color:var(--color-fg-2);
+    }
+    /* Smooth open reveal for the answer text */
+    .faq2__item[open] .faq2__a{
+      animation:faq2-fade .4s ease both;
+    }
+    @keyframes faq2-fade{
+      from{ opacity:0; transform:translateY(-6px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    /* ---- Entrance reveal (on-load, ends visible) ---- */
+    @keyframes faq2-rise{
+      from{ opacity:0; transform:translateY(22px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .faq2__eyebrow,
+    .faq2__title,
+    .faq2__lede,
+    .faq2__support,
+    .faq2__item{
+      animation:faq2-rise .7s cubic-bezier(.22,.61,.36,1) both;
+    }
+    .faq2__eyebrow{ animation-delay:.02s; }
+    .faq2__title{ animation-delay:.08s; }
+    .faq2__lede{ animation-delay:.16s; }
+    .faq2__support{ animation-delay:.24s; }
+    .faq2__item:nth-child(1){ animation-delay:.18s; }
+    .faq2__item:nth-child(2){ animation-delay:.24s; }
+    .faq2__item:nth-child(3){ animation-delay:.30s; }
+    .faq2__item:nth-child(4){ animation-delay:.36s; }
+    .faq2__item:nth-child(5){ animation-delay:.42s; }
+    .faq2__item:nth-child(6){ animation-delay:.48s; }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .faq2{ padding:72px 28px 80px; }
+      .faq2__inner{ gap:44px; }
+    }
+    @media (max-width:860px){
+      .faq2__inner{
+        grid-template-columns:1fr;
+        gap:40px;
+      }
+      .faq2__aside{
+        position:static;
+        top:auto;
+      }
+      .faq2__lede{ max-width:640px; }
+    }
+    @media (max-width:600px){
+      .faq2{ padding:56px 20px 64px; }
+      .faq2__inner{ gap:32px; }
+      .faq2__q{ padding:20px 2px; gap:14px; }
+      .faq2__a{ padding:0 8px 20px 2px; }
+      .faq2__support{ padding:18px; gap:14px; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .faq2__eyebrow,.faq2__title,.faq2__lede,.faq2__support,.faq2__item,.faq2__a{
+        animation:none !important;
+      }
+      .faq2__icon,.faq2__icon .faq2__bar,.faq2__q,.faq2__support-link svg{
+        transition:none !important;
+      }
+    }
+  </style>
+
+  <div class="faq2__glow" aria-hidden="true"></div>
+
+  <div class="faq2__inner">
+    <!-- LEFT column -->
+    <aside class="faq2__aside">
+      <span class="faq2__eyebrow">FAQ</span>
+      <h2 class="faq2__title">Frequently asked questions</h2>
+      <p class="faq2__lede">Everything you need to know about the product and billing. Can&rsquo;t find the answer you&rsquo;re looking for?</p>
+
+      <div class="faq2__support">
+        <span class="faq2__support-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/>
+            <path d="M9 10h.01M13 10h.01M17 10h.01"/>
+          </svg>
+        </span>
+        <div class="faq2__support-body">
+          <p class="faq2__support-title">Still have questions?</p>
+          <p class="faq2__support-text">Our friendly team is here to help you out.</p>
+          <a class="faq2__support-link" href="#contact">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT column: native <details> accordion, no JS -->
+    <div class="faq2__list">
+      <details class="faq2__item" open>
+        <summary class="faq2__q">
+          What is included in my free trial?
+          <span class="faq2__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line class="faq2__bar faq2__bar--h" x1="5" y1="12" x2="19" y2="12"/>
+              <line class="faq2__bar faq2__bar--v" x1="12" y1="5" x2="12" y2="19"/>
+            </svg>
+          </span>
+        </summary>
+        <p class="faq2__a">Your 14-day free trial unlocks every feature on the Pro plan &mdash; unlimited projects, team collaboration, and priority support. No credit card required to get started, and you can cancel anytime.</p>
+      </details>
+
+      <details class="faq2__item">
+        <summary class="faq2__q">
+          Can I change my plan later?
+          <span class="faq2__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line class="faq2__bar faq2__bar--h" x1="5" y1="12" x2="19" y2="12"/>
+              <line class="faq2__bar faq2__bar--v" x1="12" y1="5" x2="12" y2="19"/>
+            </svg>
+          </span>
+        </summary>
+        <p class="faq2__a">Absolutely. You can upgrade, downgrade, or switch billing cycles at any time from your account settings. Changes take effect immediately and we&rsquo;ll prorate the difference on your next invoice.</p>
+      </details>
+
+      <details class="faq2__item">
+        <summary class="faq2__q">
+          How does billing work?
+          <span class="faq2__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line class="faq2__bar faq2__bar--h" x1="5" y1="12" x2="19" y2="12"/>
+              <line class="faq2__bar faq2__bar--v" x1="12" y1="5" x2="12" y2="19"/>
+            </svg>
+          </span>
+        </summary>
+        <p class="faq2__a">We bill monthly or annually, whichever you prefer &mdash; annual plans save you two months. All payments are processed securely, and you&rsquo;ll receive an itemized receipt by email after every charge.</p>
+      </details>
+
+      <details class="faq2__item">
+        <summary class="faq2__q">
+          Do you offer discounts for teams?
+          <span class="faq2__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line class="faq2__bar faq2__bar--h" x1="5" y1="12" x2="19" y2="12"/>
+              <line class="faq2__bar faq2__bar--v" x1="12" y1="5" x2="12" y2="19"/>
+            </svg>
+          </span>
+        </summary>
+        <p class="faq2__a">Yes. Teams of five or more qualify for volume pricing, and we have dedicated plans for startups, nonprofits, and educators. Reach out to our sales team and we&rsquo;ll put together a quote that fits your organization.</p>
+      </details>
+
+      <details class="faq2__item">
+        <summary class="faq2__q">
+          Is my data secure?
+          <span class="faq2__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line class="faq2__bar faq2__bar--h" x1="5" y1="12" x2="19" y2="12"/>
+              <line class="faq2__bar faq2__bar--v" x1="12" y1="5" x2="12" y2="19"/>
+            </svg>
+          </span>
+        </summary>
+        <p class="faq2__a">Security is built into everything we do. All data is encrypted in transit and at rest, we run regular third-party audits, and we&rsquo;re fully compliant with SOC 2 and GDPR. You own your data and can export it at any time.</p>
+      </details>
+
+      <details class="faq2__item">
+        <summary class="faq2__q">
+          What if I need to cancel?
+          <span class="faq2__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line class="faq2__bar faq2__bar--h" x1="5" y1="12" x2="19" y2="12"/>
+              <line class="faq2__bar faq2__bar--v" x1="12" y1="5" x2="12" y2="19"/>
+            </svg>
+          </span>
+        </summary>
+        <p class="faq2__a">You can cancel with a single click, no phone calls or awkward retention offers. Your plan stays active until the end of the current billing period, and you&rsquo;re always welcome back &mdash; we&rsquo;ll keep your data safe for 30 days.</p>
+      </details>
+    </div>
+  </div>
+</section>

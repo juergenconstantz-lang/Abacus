@@ -1,0 +1,378 @@
+<section class="offer-faq" aria-label="Frequently asked questions">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-faq{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:120px 40px 140px;
+      isolation:isolate;
+    }
+    .offer-faq *{ box-sizing:border-box; }
+
+    /* Ambient blurred ellipse glows (from the Figma "Pattern" layer) */
+    .offer-faq__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      width:1089px;
+      height:1089px;
+      border-radius:50%;
+      filter:blur(200px);
+      opacity:.5;
+    }
+    .offer-faq__glow--a{
+      top:-495px; left:-580px;
+      background:radial-gradient(circle at center, color-mix(in srgb, var(--color-brand) 45%, transparent), color-mix(in srgb, var(--color-brand) 0%, transparent) 65%);
+    }
+    .offer-faq__glow--b{
+      top:165px; right:-380px;
+      background:radial-gradient(circle at center, color-mix(in srgb, var(--color-accent) 30%, transparent), color-mix(in srgb, var(--color-accent) 0%, transparent) 65%);
+    }
+    .offer-faq__glow--c{
+      bottom:-520px; left:12%;
+      background:radial-gradient(circle at center, color-mix(in srgb, var(--color-brand) 35%, transparent), color-mix(in srgb, var(--color-brand) 0%, transparent) 65%);
+    }
+
+    .offer-faq > *:not(.offer-faq__glow){ position:relative; z-index:1; }
+
+    .offer-faq__inner{
+      max-width:871px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:64px;
+    }
+
+    /* ---- Header ---- */
+    .offer-faq__head{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      text-align:center;
+    }
+    .offer-faq__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:64px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-faq__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg);
+      max-width:871px;
+      margin:0;
+    }
+
+    /* ---- List ---- */
+    .offer-faq__list{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+    }
+    .offer-faq__item{
+      border-bottom:1px solid var(--color-line);
+    }
+    .offer-faq__row{
+      display:flex;
+      gap:24px;
+      align-items:flex-start;
+      width:100%;
+      padding:0 0 24px;
+      background:none;
+      border:none;
+      cursor:pointer;
+      text-align:left;
+      color:inherit;
+      font-family:inherit;
+      transition:opacity .2s ease;
+    }
+    .offer-faq__row:hover{ opacity:.82; }
+    .offer-faq__row:focus-visible{
+      outline:2px solid var(--color-brand-bright);
+      outline-offset:4px;
+      border-radius:6px;
+    }
+    .offer-faq__num{
+      flex:0 0 32px;
+      width:32px;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      text-align:center;
+      color:var(--color-fg);
+      transition:color .25s ease;
+    }
+    .offer-faq__q{
+      flex:1 1 auto;
+      min-width:0;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-faq__chevron{
+      flex:0 0 24px;
+      width:24px;
+      height:32px;              /* align with first line of question */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--color-fg);
+      transition:transform .35s cubic-bezier(.2,.7,.2,1), color .25s ease;
+    }
+    .offer-faq__chevron svg{ width:24px; height:24px; display:block; }
+
+    /* Open state: gradient number + brand chevron + rotated chevron */
+    .offer-faq__item[data-open] .offer-faq__num{
+      color:transparent;
+      background:linear-gradient(-87deg, var(--color-brand) 5%, color-mix(in srgb, var(--color-brand) 58%, transparent) 103%);
+      -webkit-background-clip:text;
+      background-clip:text;
+    }
+    .offer-faq__item[data-open] .offer-faq__chevron{
+      transform:rotate(180deg);
+      color:var(--color-brand-bright);
+    }
+
+    /* ---- Answer (smooth expand/collapse via grid-rows) ---- */
+    .offer-faq__answer{
+      display:grid;
+      grid-template-rows:0fr;
+      transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1);
+    }
+    .offer-faq__item[data-open] .offer-faq__answer{
+      grid-template-rows:1fr;
+    }
+    .offer-faq__answer-inner{
+      overflow:hidden;
+    }
+    .offer-faq__answer p{
+      margin:0;
+      padding:0 0 24px 54px;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg-2);
+      opacity:0;
+      transform:translateY(-6px);
+      transition:opacity .3s ease .05s, transform .3s ease .05s;
+    }
+    .offer-faq__item[data-open] .offer-faq__answer p{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* ---- Entrance reveal (staggered, plays once on load) ---- */
+    @keyframes offer-faq-rise{
+      from{ opacity:0; transform:translateY(24px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-faq__head{ animation:offer-faq-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-faq__item{ animation:offer-faq-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-faq__item:nth-child(1){ animation-delay:.10s; }
+    .offer-faq__item:nth-child(2){ animation-delay:.16s; }
+    .offer-faq__item:nth-child(3){ animation-delay:.22s; }
+    .offer-faq__item:nth-child(4){ animation-delay:.28s; }
+    .offer-faq__item:nth-child(5){ animation-delay:.34s; }
+    .offer-faq__item:nth-child(6){ animation-delay:.40s; }
+    .offer-faq__item:nth-child(7){ animation-delay:.46s; }
+    .offer-faq__item:nth-child(8){ animation-delay:.52s; }
+    .offer-faq__item:nth-child(9){ animation-delay:.58s; }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-faq{ padding:80px 24px 100px; }
+      .offer-faq__inner{ gap:48px; }
+      .offer-faq__title{ font-size:38px; line-height:46px; }
+      .offer-faq__sub{ font-size:20px; line-height:28px; }
+      .offer-faq__num,.offer-faq__q{ font-size:20px; line-height:28px; }
+      .offer-faq__chevron{ height:28px; }
+      .offer-faq__answer p{ font-size:18px; line-height:24px; padding-left:44px; }
+    }
+    @media (max-width:560px){
+      .offer-faq{ padding:56px 16px 72px; }
+      .offer-faq__inner{ gap:36px; }
+      .offer-faq__title{ font-size:28px; line-height:34px; }
+      .offer-faq__sub{ font-size:16px; line-height:24px; }
+      .offer-faq__list{ gap:18px; }
+      .offer-faq__row{ gap:14px; padding-bottom:18px; }
+      .offer-faq__num{ flex-basis:24px; width:24px; font-size:16px; line-height:26px; }
+      .offer-faq__q{ font-size:16px; line-height:26px; }
+      .offer-faq__chevron{ flex-basis:20px; width:20px; height:26px; }
+      .offer-faq__chevron svg{ width:20px; height:20px; }
+      .offer-faq__answer p{ font-size:15px; line-height:22px; padding:0 0 18px 38px; }
+    }
+
+    /* ---- Accessibility: honour reduced-motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .offer-faq__head,.offer-faq__item{ animation:none !important; }
+      .offer-faq__row,.offer-faq__chevron,.offer-faq__num,.offer-faq__answer,.offer-faq__answer p{ transition:none !important; }
+    }
+  </style>
+
+  <div class="offer-faq__glow offer-faq__glow--a" aria-hidden="true"></div>
+  <div class="offer-faq__glow offer-faq__glow--b" aria-hidden="true"></div>
+  <div class="offer-faq__glow offer-faq__glow--c" aria-hidden="true"></div>
+
+  <div class="offer-faq__inner">
+    <header class="offer-faq__head">
+      <h2 class="offer-faq__title">Frequently Asked Questions</h2>
+      <p class="offer-faq__sub">These questions might not be on everyone&rsquo;s FAQ list, but we&rsquo;ve got your back in case you were curious.</p>
+    </header>
+
+    <div class="offer-faq__list" data-offer-faq>
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a1">
+          <span class="offer-faq__num">01</span>
+          <span class="offer-faq__q">What sort of design services do y&rsquo;all provide in here?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a1" role="region">
+          <div class="offer-faq__answer-inner"><p>Everything visual &mdash; brand identity, web and landing page design, UI/UX, social media graphics, presentations, print and packaging. If it can be designed, we&rsquo;ve probably got you covered.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item" data-open>
+        <button type="button" class="offer-faq__row" aria-expanded="true" aria-controls="offer-faq-a2">
+          <span class="offer-faq__num">02</span>
+          <span class="offer-faq__q">Is there a cap on the amount of design requests I can throw your way?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a2" role="region">
+          <div class="offer-faq__answer-inner"><p>Absolutely not! There&rsquo;s no limit at all! Feel free to send in as many design requests as your heart desires.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a3">
+          <span class="offer-faq__num">03</span>
+          <span class="offer-faq__q">When can I expect my designs to be completed?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a3" role="region">
+          <div class="offer-faq__answer-inner"><p>Most requests are turned around in 2&ndash;3 business days. More complex projects may take a little longer, and we&rsquo;ll always give you a clear timeline up front.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a4">
+          <span class="offer-faq__num">04</span>
+          <span class="offer-faq__q">How many revisions can I request per design?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a4" role="region">
+          <div class="offer-faq__answer-inner"><p>Unlimited revisions. We&rsquo;ll keep refining until the design is exactly what you had in mind &mdash; no extra charges, no awkward conversations.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a5">
+          <span class="offer-faq__num">05</span>
+          <span class="offer-faq__q">What software do you use for design?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a5" role="region">
+          <div class="offer-faq__answer-inner"><p>We work primarily in Figma for UI and web, and the Adobe suite &mdash; Illustrator, Photoshop and InDesign &mdash; for brand and print. You&rsquo;ll always get editable source files.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a6">
+          <span class="offer-faq__num">06</span>
+          <span class="offer-faq__q">How do I get started with DIVADSGN?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a6" role="region">
+          <div class="offer-faq__answer-inner"><p>Just pick a plan, book a quick 15-minute call, and we&rsquo;ll get you set up the same day. From there you can start sending requests straight away.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a7">
+          <span class="offer-faq__num">07</span>
+          <span class="offer-faq__q">What if I don&rsquo;t like my design?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a7" role="region">
+          <div class="offer-faq__answer-inner"><p>No worries at all. We&rsquo;ll revise it as many times as it takes until you&rsquo;re genuinely happy &mdash; your satisfaction is the whole point.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a8">
+          <span class="offer-faq__num">08</span>
+          <span class="offer-faq__q">What if I only need one design request?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a8" role="region">
+          <div class="offer-faq__answer-inner"><p>That&rsquo;s totally fine. You can subscribe for a single month, get your design done, and pause or cancel any time &mdash; no long-term commitment required.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a9">
+          <span class="offer-faq__num">09</span>
+          <span class="offer-faq__q">Can I get a refund if I&rsquo;m not satisfied with the service?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a9" role="region">
+          <div class="offer-faq__answer-inner"><p>Since work begins right away, we don&rsquo;t offer refunds on active subscriptions &mdash; but you can cancel before your next billing cycle at any time, no questions asked.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var root = document.currentScript.closest('.offer-faq').querySelector('[data-offer-faq]');
+      if(!root) return;
+      root.addEventListener('click', function(e){
+        var btn = e.target.closest('.offer-faq__row');
+        if(!btn) return;
+        var item = btn.closest('.offer-faq__item');
+        var open = item.hasAttribute('data-open');
+        item.toggleAttribute('data-open', !open);
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+    })();
+  </script>
+</section>

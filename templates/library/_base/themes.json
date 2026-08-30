@@ -1,0 +1,338 @@
+{
+  "_note": "Design-system presets. The builder picks a preset by matching the interview mood, then varies hue/fonts so no two sites are identical. apply-theme.mjs writes a preset's values into a project's @theme block. Token NAMES are the fixed contract; only VALUES change. VERIFIED (2026-07-02) with screenshots: both dark presets AND the warm-ivory light preset render the tokenized library cleanly — sections are theme-robust because they are authored token-first (surfaces/text/lines/brand all via tokens).",
+  "presets": {
+    "midnight-violet": {
+      "mood": [
+        "dark",
+        "techy",
+        "premium",
+        "modern"
+      ],
+      "colorScheme": "dark",
+      "fonts": {
+        "sans": "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
+        "mono": "'JetBrains Mono Variable', ui-monospace, monospace",
+        "google": []
+      },
+      "tokens": {
+        "ink": "#0a0a0f",
+        "ink-2": "#0e0e16",
+        "panel": "#13131d",
+        "panel-2": "#181826",
+        "line": "rgb(255 255 255 / 0.08)",
+        "line-2": "rgb(255 255 255 / 0.14)",
+        "fg": "#f5f5f8",
+        "fg-2": "#a0a0b4",
+        "fg-3": "#82829a",
+        "brand": "#8b5cf6",
+        "brand-bright": "#a78bfa",
+        "accent": "#22d3ee",
+        "accent-bright": "#67e8f9",
+        "radius": "0.75rem"
+      }
+    },
+    "midnight-emerald": {
+      "mood": [
+        "dark",
+        "premium",
+        "bold",
+        "modern"
+      ],
+      "colorScheme": "dark",
+      "fonts": {
+        "sans": "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
+        "mono": "'JetBrains Mono Variable', ui-monospace, monospace",
+        "google": []
+      },
+      "tokens": {
+        "ink": "#07100d",
+        "ink-2": "#0b1712",
+        "panel": "#0d1a15",
+        "panel-2": "#12241c",
+        "line": "rgb(255 255 255 / 0.08)",
+        "line-2": "rgb(255 255 255 / 0.14)",
+        "fg": "#eef5f1",
+        "fg-2": "#9fb3aa",
+        "fg-3": "#7d9389",
+        "brand": "#10b981",
+        "brand-bright": "#34d399",
+        "accent": "#fbbf24",
+        "accent-bright": "#fcd34d",
+        "radius": "0.875rem"
+      }
+    },
+    "slate-azure": {
+      "mood": [
+        "dark",
+        "corporate",
+        "minimal",
+        "techy"
+      ],
+      "colorScheme": "dark",
+      "fonts": {
+        "sans": "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
+        "mono": "'JetBrains Mono Variable', ui-monospace, monospace",
+        "google": []
+      },
+      "tokens": {
+        "ink": "#0a0f1a",
+        "ink-2": "#0c1220",
+        "panel": "#111827",
+        "panel-2": "#172136",
+        "line": "rgb(255 255 255 / 0.07)",
+        "line-2": "rgb(255 255 255 / 0.13)",
+        "fg": "#eef2f8",
+        "fg-2": "#9fb0c8",
+        "fg-3": "#7f8ea8",
+        "brand": "#3b82f6",
+        "brand-bright": "#60a5fa",
+        "accent": "#22d3ee",
+        "accent-bright": "#67e8f9",
+        "radius": "0.625rem"
+      }
+    },
+    "offer-dark": {
+      "mood": [
+        "dark",
+        "premium",
+        "bold",
+        "sales"
+      ],
+      "colorScheme": "dark",
+      "experimental": false,
+      "source": "Figma: Templates and components for Agent (Offer/sales) — real tokens",
+      "fonts": {
+        "sans": "'Satoshi', ui-sans-serif, system-ui, sans-serif",
+        "display": "'Cabinet Grotesk', 'Satoshi', ui-sans-serif, system-ui, sans-serif",
+        "mono": "ui-monospace, monospace",
+        "links": [
+          "https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,400&f[]=satoshi@400,500,700&display=swap"
+        ]
+      },
+      "tokens": {
+        "ink": "#1E1414",
+        "ink-2": "#241919",
+        "panel": "#2A1D1D",
+        "panel-2": "#352626",
+        "line": "rgb(236 236 236 / 0.10)",
+        "line-2": "rgb(236 236 236 / 0.18)",
+        "fg": "#ECECEC",
+        "fg-2": "rgb(236 236 236 / 0.72)",
+        "fg-3": "rgb(236 236 236 / 0.5)",
+        "brand": "#FF536B",
+        "brand-bright": "#FF6B80",
+        "accent": "#5581FF",
+        "accent-bright": "#7597FF",
+        "radius": "1rem"
+      }
+    },
+    "business-light": {
+      "mood": [
+        "light",
+        "friendly",
+        "bold",
+        "business",
+        "agency"
+      ],
+      "colorScheme": "light",
+      "experimental": false,
+      "source": "Figma: Templates and components for Agent — page 'Business offer template' (PEBISNIS ULUNG), real tokens",
+      "fonts": {
+        "sans": "'Ubuntu', ui-sans-serif, system-ui, sans-serif",
+        "display": "'Ubuntu', ui-sans-serif, system-ui, sans-serif",
+        "mono": "ui-monospace, monospace",
+        "links": [
+          "https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap"
+        ]
+      },
+      "tokens": {
+        "ink": "#FFFFFF",
+        "ink-2": "#FFF4F7",
+        "panel": "#FFFFFF",
+        "panel-2": "#FDEFF3",
+        "line": "rgb(40 44 75 / 0.10)",
+        "line-2": "rgb(40 44 75 / 0.16)",
+        "fg": "#282C4B",
+        "fg-2": "#747582",
+        "fg-3": "#9A9AAA",
+        "brand": "#FB3F6C",
+        "brand-bright": "#FF698D",
+        "accent": "#F17216",
+        "accent-bright": "#FB773F",
+        "radius": "1rem"
+      }
+    },
+    "vivid": {
+      "mood": [
+        "bold",
+        "playful",
+        "energetic",
+        "creative"
+      ],
+      "colorScheme": "light",
+      "experimental": false,
+      "fonts": {
+        "sans": "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
+        "mono": "'JetBrains Mono Variable', ui-monospace, monospace",
+        "google": []
+      },
+      "tokens": {
+        "ink": "#ffffff",
+        "ink-2": "#f6f4fe",
+        "panel": "#ffffff",
+        "panel-2": "#f3eefe",
+        "line": "rgb(17 12 46 / 0.10)",
+        "line-2": "rgb(17 12 46 / 0.17)",
+        "fg": "#140f2e",
+        "fg-2": "#514b6b",
+        "fg-3": "#857ea3",
+        "brand": "#7c3aed",
+        "brand-bright": "#a855f7",
+        "accent": "#ec4899",
+        "accent-bright": "#f472b6",
+        "radius": "1.1rem"
+      }
+    },
+    "warm-ivory": {
+      "mood": [
+        "light",
+        "warm",
+        "editorial",
+        "friendly"
+      ],
+      "colorScheme": "light",
+      "experimental": false,
+      "fonts": {
+        "sans": "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
+        "mono": "'JetBrains Mono Variable', ui-monospace, monospace",
+        "google": []
+      },
+      "tokens": {
+        "ink": "#fbfaf8",
+        "ink-2": "#f4f1ec",
+        "panel": "#ffffff",
+        "panel-2": "#f7f4ef",
+        "line": "rgb(0 0 0 / 0.08)",
+        "line-2": "rgb(0 0 0 / 0.14)",
+        "fg": "#1c1a17",
+        "fg-2": "#55514a",
+        "fg-3": "#8a847a",
+        "brand": "#b4531f",
+        "brand-bright": "#cf6a34",
+        "accent": "#c99a2e",
+        "accent-bright": "#e0b246",
+        "radius": "1rem"
+      }
+    },
+    "tech-lime": {
+      "mood": [
+        "dark",
+        "techy",
+        "bold",
+        "launch",
+        "sales"
+      ],
+      "colorScheme": "dark",
+      "experimental": false,
+      "source": "Authored: dark-navy + lime accent (BookyAI-style launch pages)",
+      "fonts": {
+        "sans": "'Inter', ui-sans-serif, system-ui, sans-serif",
+        "display": "'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif",
+        "mono": "ui-monospace, monospace",
+        "links": [
+          "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+        ]
+      },
+      "tokens": {
+        "ink": "#04121B",
+        "ink-2": "#081A24",
+        "panel": "#0C1A24",
+        "panel-2": "#101F2A",
+        "line": "rgb(238 247 242 / 0.10)",
+        "line-2": "rgb(238 247 242 / 0.17)",
+        "fg": "#EEF7F2",
+        "fg-2": "rgb(238 247 242 / 0.66)",
+        "fg-3": "rgb(238 247 242 / 0.45)",
+        "brand": "#CDF549",
+        "brand-bright": "#DCFF5E",
+        "accent": "#5581FF",
+        "accent-bright": "#7597FF",
+        "radius": "1rem"
+      }
+    },
+    "editorial-serif": {
+      "mood": [
+        "light",
+        "editorial",
+        "premium",
+        "calm",
+        "publishing"
+      ],
+      "colorScheme": "light",
+      "experimental": false,
+      "source": "Authored: warm paper + serif display (magazine/editorial feel)",
+      "fonts": {
+        "sans": "'Inter', ui-sans-serif, system-ui, sans-serif",
+        "display": "'Fraunces', Georgia, serif",
+        "mono": "ui-monospace, monospace",
+        "links": [
+          "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap"
+        ]
+      },
+      "tokens": {
+        "ink": "#FAF7F0",
+        "ink-2": "#F3EEE2",
+        "panel": "#FFFFFF",
+        "panel-2": "#F6F1E5",
+        "line": "rgb(38 35 28 / 0.10)",
+        "line-2": "rgb(38 35 28 / 0.18)",
+        "fg": "#26231C",
+        "fg-2": "#6B6555",
+        "fg-3": "#9B947F",
+        "brand": "#B4532A",
+        "brand-bright": "#D2683B",
+        "accent": "#33532A",
+        "accent-bright": "#4A7340",
+        "radius": "0.5rem"
+      }
+    },
+    "neo-brutal": {
+      "mood": [
+        "light",
+        "playful",
+        "bold",
+        "brutal",
+        "creative",
+        "startup"
+      ],
+      "colorScheme": "light",
+      "experimental": false,
+      "source": "Authored: neo-brutalist — hard borders, offset shadows, loud accents",
+      "fonts": {
+        "sans": "'Space Grotesk', ui-sans-serif, system-ui, sans-serif",
+        "display": "'Archivo Black', 'Space Grotesk', ui-sans-serif, sans-serif",
+        "mono": "ui-monospace, monospace",
+        "links": [
+          "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap"
+        ]
+      },
+      "tokens": {
+        "ink": "#FFFDF5",
+        "ink-2": "#FFF8E7",
+        "panel": "#FFFFFF",
+        "panel-2": "#FFF3D6",
+        "line": "#101010",
+        "line-2": "#101010",
+        "fg": "#101010",
+        "fg-2": "#3D3D3D",
+        "fg-3": "#6E6E6E",
+        "brand": "#FF5D3B",
+        "brand-bright": "#FF7A5C",
+        "accent": "#2F6BFF",
+        "accent-bright": "#5C8AFF",
+        "radius": "0.25rem",
+        "shadow": "6px 6px 0 #101010"
+      }
+    }
+  }
+}

@@ -1,0 +1,543 @@
+<section class="curr" aria-label="Course curriculum">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .curr{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:88px 40px 96px;
+    }
+    .curr *{ box-sizing:border-box; }
+
+    /* Soft brand glow, decorative, kept out of flow */
+    .curr__glow{
+      position:absolute;
+      left:50%;
+      top:-160px;
+      width:1100px;
+      max-width:120%;
+      height:500px;
+      transform:translateX(-50%);
+      background:radial-gradient(ellipse at 50% 0%,
+        color-mix(in srgb, var(--color-brand) 15%, transparent) 0%,
+        color-mix(in srgb, var(--color-brand) 5%, transparent) 42%,
+        transparent 72%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .curr__inner{
+      position:relative;
+      z-index:1;
+      max-width:920px;
+      margin:0 auto;
+    }
+
+    /* ---- Header ---- */
+    .curr__head{
+      max-width:720px;
+      margin:0 auto;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:18px;
+    }
+    .curr__eyebrow{
+      display:inline-block;
+      padding:7px 18px;
+      border-radius:100px;
+      background:linear-gradient(94deg, var(--color-panel-2) 0%, color-mix(in srgb, var(--color-brand) 22%, var(--color-panel-2)) 100%);
+      color:var(--color-brand);
+      font-weight:700;
+      font-size:.8125rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      line-height:1;
+    }
+    .curr__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:clamp(2rem, 1.2rem + 2.8vw, 3.25rem);
+      line-height:1.06;
+      letter-spacing:-0.5px;
+      color:var(--color-fg);
+    }
+    .curr__stats{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      gap:10px 18px;
+      margin:0;
+      padding:0;
+      list-style:none;
+      color:var(--color-fg-2);
+      font-weight:500;
+      font-size:1.0625rem;
+    }
+    .curr__stat{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      white-space:nowrap;
+    }
+    .curr__stat svg{
+      width:18px; height:18px;
+      flex:none;
+      color:var(--color-brand);
+    }
+    .curr__stat-dot{
+      width:4px; height:4px;
+      border-radius:50%;
+      background:var(--color-fg-3);
+      flex:none;
+    }
+
+    /* ---- Accordion (native <details>, no JS) ---- */
+    .curr__list{
+      margin:48px 0 0;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .curr__module{
+      border:1px solid var(--color-line);
+      border-radius:var(--radius);
+      background:var(--color-panel);
+      overflow:hidden;
+      transition:border-color .25s ease, box-shadow .25s ease;
+    }
+    .curr__module[open]{
+      border-color:color-mix(in srgb, var(--color-brand) 28%, var(--color-line-2));
+      box-shadow:0 20px 40px rgba(168,22,75,.08);
+    }
+    .curr__summary{
+      list-style:none;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      padding:20px 22px;
+      transition:background .2s ease;
+    }
+    .curr__summary::-webkit-details-marker{ display:none; }
+    .curr__summary:hover{ background:var(--color-panel-2); }
+    .curr__summary:focus-visible{ outline:2px solid var(--color-brand); outline-offset:-2px; border-radius:var(--radius); }
+
+    .curr__num{
+      flex:none;
+      width:44px; height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:12px;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:1.0625rem;
+      color:var(--color-brand);
+      background:color-mix(in srgb, var(--color-brand) 10%, transparent);
+      transition:background .25s ease, color .25s ease;
+    }
+    .curr__module[open] .curr__num{
+      color:var(--color-ink);
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      box-shadow:0 12px 24px rgba(168,22,75,.22);
+    }
+
+    .curr__mtitle{
+      flex:1 1 auto;
+      min-width:0;
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:clamp(1.0625rem, 1rem + .25vw, 1.25rem);
+      line-height:1.3;
+      color:var(--color-fg);
+    }
+
+    .curr__meta{
+      flex:none;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      color:var(--color-fg-2);
+      font-size:.9375rem;
+      font-weight:500;
+      white-space:nowrap;
+    }
+    .curr__meta svg{ width:15px; height:15px; flex:none; color:var(--color-fg-3); }
+
+    .curr__chev{
+      flex:none;
+      width:26px; height:26px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--color-brand);
+      background:color-mix(in srgb, var(--color-brand) 12%, transparent);
+      transition:transform .3s cubic-bezier(.2,.7,.2,1), background .25s ease, color .25s ease;
+    }
+    .curr__chev svg{ width:14px; height:14px; display:block; }
+    .curr__module[open] .curr__chev{
+      transform:rotate(180deg);
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:var(--color-ink);
+    }
+
+    /* ---- Lesson list ---- */
+    .curr__lessons{
+      margin:0;
+      padding:4px 22px 12px;
+      list-style:none;
+      border-top:1px solid var(--color-line);
+    }
+    .curr__module[open] .curr__lessons{
+      animation:curr-fade .4s ease both;
+    }
+    @keyframes curr-fade{
+      from{ opacity:0; transform:translateY(-6px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .curr__lesson{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:13px 0;
+      border-bottom:1px solid var(--color-line);
+    }
+    .curr__lesson:last-child{ border-bottom:none; }
+    .curr__licon{
+      flex:none;
+      width:22px; height:22px;
+      color:var(--color-brand);
+    }
+    .curr__lname{
+      flex:1 1 auto;
+      min-width:0;
+      font-size:1rem;
+      line-height:1.4;
+      color:var(--color-fg);
+    }
+    .curr__ldur{
+      flex:none;
+      font-size:.875rem;
+      font-weight:500;
+      font-variant-numeric:tabular-nums;
+      color:var(--color-fg-2);
+      white-space:nowrap;
+    }
+
+    /* ---- Entrance reveal (on-load, ends visible) ---- */
+    @keyframes curr-rise{
+      from{ opacity:0; transform:translateY(22px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .curr__eyebrow,
+    .curr__title,
+    .curr__stats,
+    .curr__module{
+      animation:curr-rise .7s cubic-bezier(.22,.61,.36,1) both;
+    }
+    .curr__eyebrow{ animation-delay:.02s; }
+    .curr__title{ animation-delay:.08s; }
+    .curr__stats{ animation-delay:.16s; }
+    .curr__module:nth-child(1){ animation-delay:.22s; }
+    .curr__module:nth-child(2){ animation-delay:.29s; }
+    .curr__module:nth-child(3){ animation-delay:.36s; }
+    .curr__module:nth-child(4){ animation-delay:.43s; }
+    .curr__module:nth-child(5){ animation-delay:.50s; }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .curr{ padding:72px 28px 80px; }
+    }
+    @media (max-width:600px){
+      .curr{ padding:56px 20px 64px; }
+      .curr__list{ margin-top:36px; gap:12px; }
+      .curr__summary{
+        flex-wrap:wrap;
+        gap:12px 14px;
+        padding:16px;
+      }
+      /* number + title on row 1; meta wraps under title on row 2 */
+      .curr__num{ width:40px; height:40px; }
+      .curr__mtitle{ flex:1 1 auto; }
+      .curr__chev{ order:2; }
+      .curr__meta{
+        order:3;
+        flex:1 0 100%;
+        padding-left:54px;
+      }
+      .curr__lessons{ padding:2px 16px 10px; }
+      .curr__lesson{ gap:12px; padding:12px 0; }
+      .curr__lname{ font-size:.9375rem; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .curr__eyebrow,.curr__title,.curr__stats,.curr__module,.curr__lessons{
+        animation:none !important;
+      }
+      .curr__chev,.curr__num,.curr__summary,.curr__module{
+        transition:none !important;
+      }
+    }
+  </style>
+
+  <div class="curr__glow" aria-hidden="true"></div>
+
+  <div class="curr__inner">
+    <div class="curr__head">
+      <span class="curr__eyebrow">The curriculum</span>
+      <h2 class="curr__title">What you&rsquo;ll master</h2>
+      <ul class="curr__stats">
+        <li class="curr__stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5h16M4 12h16M4 19h10"/>
+          </svg>
+          8 modules
+        </li>
+        <li class="curr__stat-dot" aria-hidden="true"></li>
+        <li class="curr__stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          42 lessons
+        </li>
+        <li class="curr__stat-dot" aria-hidden="true"></li>
+        <li class="curr__stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+          </svg>
+          6h video
+        </li>
+      </ul>
+    </div>
+
+    <!-- Native <details> accordion &mdash; no JS -->
+    <div class="curr__list">
+      <details class="curr__module" open>
+        <summary class="curr__summary">
+          <span class="curr__num" aria-hidden="true">01</span>
+          <h3 class="curr__mtitle">Foundations &amp; mindset</h3>
+          <span class="curr__meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            6 lessons &middot; 48 min
+          </span>
+          <span class="curr__chev" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <ul class="curr__lessons">
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Welcome &amp; how to get the most out of this course</span>
+            <span class="curr__ldur">04:20</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">The three pillars of a repeatable system</span>
+            <span class="curr__ldur">07:12</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Setting a goal you can actually measure</span>
+            <span class="curr__ldur">09:05</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Common mistakes and how to sidestep them</span>
+            <span class="curr__ldur">06:48</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Your workspace &amp; tools checklist</span>
+            <span class="curr__ldur">05:31</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Module 1 recap &amp; action steps</span>
+            <span class="curr__ldur">15:04</span>
+          </li>
+        </ul>
+      </details>
+
+      <details class="curr__module">
+        <summary class="curr__summary">
+          <span class="curr__num" aria-hidden="true">02</span>
+          <h3 class="curr__mtitle">Finding your core offer</h3>
+          <span class="curr__meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            5 lessons &middot; 41 min
+          </span>
+          <span class="curr__chev" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <ul class="curr__lessons">
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Mapping the problem worth solving</span>
+            <span class="curr__ldur">08:40</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Positioning against the alternatives</span>
+            <span class="curr__ldur">07:55</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Pricing your offer with confidence</span>
+            <span class="curr__ldur">10:18</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Writing an offer statement that sticks</span>
+            <span class="curr__ldur">06:22</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Workshop: validate before you build</span>
+            <span class="curr__ldur">08:05</span>
+          </li>
+        </ul>
+      </details>
+
+      <details class="curr__module">
+        <summary class="curr__summary">
+          <span class="curr__num" aria-hidden="true">03</span>
+          <h3 class="curr__mtitle">Building the funnel</h3>
+          <span class="curr__meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            9 lessons &middot; 1h 12m
+          </span>
+          <span class="curr__chev" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <ul class="curr__lessons">
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Anatomy of a high-converting funnel</span>
+            <span class="curr__ldur">09:30</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Landing page structure that converts</span>
+            <span class="curr__ldur">11:14</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Email sequences on autopilot</span>
+            <span class="curr__ldur">08:47</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Connecting your payment &amp; delivery</span>
+            <span class="curr__ldur">07:02</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Tracking the numbers that matter</span>
+            <span class="curr__ldur">10:56</span>
+          </li>
+        </ul>
+      </details>
+
+      <details class="curr__module">
+        <summary class="curr__summary">
+          <span class="curr__num" aria-hidden="true">04</span>
+          <h3 class="curr__mtitle">Traffic &amp; audience growth</h3>
+          <span class="curr__meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            7 lessons &middot; 58 min
+          </span>
+          <span class="curr__chev" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <ul class="curr__lessons">
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Choosing the right channel for you</span>
+            <span class="curr__ldur">08:12</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Content that compounds over time</span>
+            <span class="curr__ldur">09:44</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Your first paid ad campaign</span>
+            <span class="curr__ldur">12:03</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Building an audience that trusts you</span>
+            <span class="curr__ldur">07:38</span>
+          </li>
+        </ul>
+      </details>
+
+      <details class="curr__module">
+        <summary class="curr__summary">
+          <span class="curr__num" aria-hidden="true">05</span>
+          <h3 class="curr__mtitle">Scaling &amp; automation</h3>
+          <span class="curr__meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            6 lessons &middot; 52 min
+          </span>
+          <span class="curr__chev" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <ul class="curr__lessons">
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Systems that run without you</span>
+            <span class="curr__ldur">10:11</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Hiring &amp; delegating your first tasks</span>
+            <span class="curr__ldur">09:26</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Automating the repetitive work</span>
+            <span class="curr__ldur">08:33</span>
+          </li>
+          <li class="curr__lesson">
+            <svg class="curr__licon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>
+            <span class="curr__lname">Your 90-day growth roadmap</span>
+            <span class="curr__ldur">14:07</span>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>

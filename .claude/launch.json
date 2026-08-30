@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "flenski-academy",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8824", "--directory", "flenski-academy"],
+      "port": 8824
+    },
+    {
+      "name": "bookyai-clone",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8900", "--directory", "bookyai-clone"],
+      "port": 8900
+    },
+    {
+      "name": "website-agent-root",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8910"],
+      "port": 8910
+    }
+  ]
+}

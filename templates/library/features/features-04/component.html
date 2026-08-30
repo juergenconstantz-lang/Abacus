@@ -1,0 +1,453 @@
+<section class="feat4" aria-label="Designed for multiplayer">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .feat4{
+      position:relative;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:64px 0 72px;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .feat4 *{ box-sizing:border-box; }
+
+    .feat4__inner{
+      max-width:1220px;
+      margin:0 auto;
+      padding:0 clamp(20px,4vw,40px);
+      position:relative;
+    }
+
+    /* ---- Left spine (cube + vertical rule) ---- */
+    .feat4__spine{
+      position:absolute;
+      top:6px; bottom:0;
+      left:clamp(20px,4vw,40px);
+      width:49px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      pointer-events:none;
+      z-index:0;
+    }
+    .feat4__cube{
+      width:44px; height:44px;
+      color:var(--color-fg-3);
+      flex:0 0 auto;
+    }
+    .feat4__spine-line{
+      flex:1 1 auto;
+      width:1px;
+      margin-top:8px;
+      background:linear-gradient(180deg,
+        var(--color-line-2) 0%,
+        var(--color-line) 55%,
+        transparent 100%);
+    }
+
+    /* ---- Body offset to clear the spine ---- */
+    .feat4__body{
+      position:relative;
+      z-index:1;
+      padding-left:88px;
+    }
+
+    /* ---- Heading block ---- */
+    .feat4__head{ margin:0 0 44px; }
+    .feat4__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:clamp(34px,4.6vw,50px);
+      line-height:1.08;
+      letter-spacing:-1.2px;
+      color:var(--color-fg);
+      margin:0 0 16px;
+    }
+    .feat4__sub{
+      font-weight:500;
+      font-size:clamp(17px,1.6vw,22px);
+      line-height:1.4;
+      letter-spacing:-0.3px;
+      color:var(--color-fg-2);
+      max-width:480px;
+      margin:0;
+    }
+
+    /* ---- Grid of product cards ---- */
+    .feat4__grid{ display:flex; flex-direction:column; gap:24px; }
+    .feat4__row{ display:flex; gap:24px; align-items:stretch; }
+    .feat4__row--a .feat4__card:first-child{ flex:1.53 1 0; }
+    .feat4__row--a .feat4__card:last-child{ flex:1 1 0; }
+    .feat4__row--b .feat4__card:first-child{ flex:1 1 0; }
+    .feat4__row--b .feat4__card:last-child{ flex:1.53 1 0; }
+
+    .feat4__card{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+      background:var(--color-panel);
+      border-radius:calc(var(--radius) + 0.25rem);
+      overflow:hidden;
+      box-shadow:
+        0 0 0 1px var(--color-line),
+        0 1px 2px rgb(40 44 75 / .05),
+        0 20px 40px rgb(40 44 75 / .06);
+      transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+    }
+    .feat4__row--a .feat4__card{ min-height:560px; }
+    .feat4__row--b .feat4__card{ min-height:540px; }
+    .feat4__card:hover{
+      transform:translateY(-6px);
+      box-shadow:
+        0 0 0 1px var(--color-line-2),
+        0 30px 60px rgb(40 44 75 / .12);
+    }
+
+    .feat4__copy{
+      padding:40px 40px 0;
+      font-size:18px;
+      line-height:1.4;
+      letter-spacing:-0.2px;
+      color:var(--color-fg-2);
+      max-width:440px;
+    }
+    .feat4__copy strong{
+      font-weight:700;
+      color:var(--color-fg);
+    }
+
+    .feat4__media{
+      position:relative;
+      flex:1 1 auto;
+      margin-top:22px;
+      overflow:hidden;
+    }
+    .feat4__media img{ display:block; max-width:none; }
+
+    /* --- Card A: table --- */
+    .feat4__table{
+      position:absolute;
+      left:40px; top:0;
+      width:680px;
+    }
+    .feat4__cursor{
+      position:absolute;
+      height:34px;
+      border:1.5px solid currentColor;
+      border-radius:4px;
+      pointer-events:none;
+      animation:feat4-float 3.2s ease-in-out infinite;
+    }
+    .feat4__cursor span{
+      position:absolute;
+      top:-16px; right:0;
+      font-size:10px;
+      line-height:16px;
+      color:#fff;
+      background:currentColor;
+      border-radius:5px 5px 0 0;
+      padding:0 5px;
+    }
+    .feat4__cursor span b{ color:#fff; font-weight:400; }
+    .feat4__cursor--green{ color:#0fc27b; left:245px; top:150px; width:148px; }
+    .feat4__cursor--purple{ color:#7a50ed; left:392px; top:250px; width:120px; animation-delay:.5s; }
+    .feat4__cursor--cyan{ color:#06a0c6; left:120px; top:200px; width:150px; animation-delay:1s; }
+    @keyframes feat4-float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
+
+    /* --- Card B: phone --- */
+    .feat4__phone{
+      position:absolute;
+      left:50%; bottom:-6px;
+      transform:translateX(-50%);
+      width:250px;
+    }
+    .feat4__phone-frame{ width:100%; height:auto; position:relative; z-index:2; }
+    .feat4__phone-screen{
+      position:absolute;
+      top:19%; left:5%; right:5%; bottom:0;
+      overflow:hidden;
+      border-radius:14px 14px 0 0;
+      z-index:1;
+    }
+    .feat4__phone-screen img{
+      position:absolute;
+      top:0; left:50%;
+      transform:translateX(-50%);
+      width:135%;
+    }
+
+    /* --- Card C: permission (bg table + access popover) --- */
+    .feat4__list-bg{
+      position:absolute;
+      left:30px; bottom:-20px;
+      width:430px;
+    }
+    .feat4__popover{
+      position:absolute;
+      left:30px; right:10px; bottom:64px;
+      background:var(--color-panel);
+      border:1px solid var(--color-line);
+      border-radius:12px;
+      box-shadow:0 12px 30px rgb(40 44 75 / .12);
+      overflow:hidden;
+      font-size:11px;
+    }
+    .feat4__pop-row{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 12px;
+    }
+    .feat4__pop-label{ color:var(--color-fg-3); font-weight:500; }
+    .feat4__pop-line{ height:1px; background:var(--color-line); }
+    .feat4__pop-logo{ width:34px; height:34px; border-radius:10px; flex:0 0 auto; object-fit:cover; }
+    .feat4__pop-title{ font-weight:500; color:var(--color-fg); font-size:13px; }
+    .feat4__pop-chip{
+      margin-left:auto;
+      display:inline-flex; align-items:center; gap:4px;
+      font-size:12px; font-weight:500; color:var(--color-fg);
+      background:var(--color-ink-2);
+      border:1px solid var(--color-line);
+      border-radius:8px;
+      padding:5px 9px;
+    }
+    .feat4__pop-help{
+      padding:2px 12px 12px;
+      color:var(--color-fg-2);
+      line-height:1.45;
+    }
+    .feat4__pop-invite{ display:flex; gap:8px; padding:10px 12px; }
+    .feat4__pop-field{
+      flex:1 1 auto;
+      border:1px solid var(--color-brand);
+      border-radius:8px;
+      height:30px;
+    }
+    .feat4__pop-btn{
+      flex:0 0 auto;
+      display:inline-flex; align-items:center; justify-content:center;
+      color:#fff; font-size:13px; font-weight:500;
+      background:linear-gradient(111deg,var(--color-brand-bright) 3%,var(--color-brand) 108%);
+      border:none; border-radius:8px;
+      padding:0 14px; height:30px;
+      cursor:pointer;
+    }
+    .feat4__pop-person{ display:flex; align-items:center; gap:10px; padding:10px 12px; }
+    .feat4__pop-avatar{
+      width:24px; height:24px; flex:0 0 auto;
+      border-radius:50%;
+      background:var(--color-brand);
+      color:#fff; font-size:12px; font-weight:500;
+      display:inline-flex; align-items:center; justify-content:center;
+    }
+    .feat4__pop-name{ font-size:13px; color:var(--color-fg); }
+    .feat4__pop-name i{ color:var(--color-fg-3); font-style:normal; }
+    .feat4__pop-access{ margin-left:auto; font-size:13px; color:var(--color-fg-2); }
+
+    /* --- Card D: note --- */
+    .feat4__note{
+      position:absolute;
+      left:61px; right:18px; bottom:18px;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 3px 2px rgb(0 0 0 / .04), 0 13px 24px rgb(40 44 75 / .08);
+    }
+    .feat4__note-img{ width:100%; height:auto; }
+    .feat4__note-lines{
+      position:absolute;
+      left:50px; right:80px; top:58%;
+      display:flex; flex-direction:column; gap:2px;
+    }
+    .feat4__note-lines p{
+      margin:0;
+      font-size:13px;
+      line-height:1.55;
+      letter-spacing:-0.3px;
+      color:var(--color-fg-2);
+    }
+
+    /* ---- Testimonial ---- */
+    .feat4__quote{
+      display:flex;
+      gap:56px;
+      align-items:flex-start;
+      padding:96px 0 8px;
+      flex-wrap:wrap;
+    }
+    .feat4__quote-logo{ width:118px; height:auto; flex:0 0 auto; margin-top:6px; }
+    .feat4__quote-body{ max-width:530px; flex:1 1 300px; }
+    .feat4__quote-text{
+      font-weight:700;
+      font-size:clamp(22px,2.6vw,28px);
+      line-height:1.2;
+      letter-spacing:-0.4px;
+      color:var(--color-fg-2);
+      margin:0 0 24px;
+    }
+    .feat4__author{ display:flex; align-items:center; gap:18px; }
+    .feat4__author img{ width:60px; height:60px; border-radius:12px; object-fit:cover; flex:0 0 auto; }
+    .feat4__author-name{ font-weight:700; font-size:16px; letter-spacing:-0.2px; color:var(--color-fg); }
+    .feat4__author-role{ font-weight:500; font-size:16px; letter-spacing:-0.2px; color:var(--color-fg-2); }
+
+    /* ---- Entrance reveal (on-load, staggered, ends visible) ---- */
+    @keyframes feat4-rise{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+    .feat4__head{ animation:feat4-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .feat4__row--a .feat4__card:first-child{ animation:feat4-rise .7s cubic-bezier(.2,.7,.2,1) .10s both; }
+    .feat4__row--a .feat4__card:last-child{ animation:feat4-rise .7s cubic-bezier(.2,.7,.2,1) .18s both; }
+    .feat4__row--b .feat4__card:first-child{ animation:feat4-rise .7s cubic-bezier(.2,.7,.2,1) .26s both; }
+    .feat4__row--b .feat4__card:last-child{ animation:feat4-rise .7s cubic-bezier(.2,.7,.2,1) .34s both; }
+    .feat4__quote{ animation:feat4-rise .7s cubic-bezier(.2,.7,.2,1) .42s both; }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .feat4__body{ padding-left:64px; }
+      .feat4__row{ flex-direction:column; }
+      .feat4__row--a .feat4__card,
+      .feat4__row--b .feat4__card{ flex:1 1 auto; min-height:520px; }
+      .feat4__quote{ gap:32px; padding-top:72px; }
+    }
+    @media (max-width:600px){
+      .feat4{ padding:44px 0 52px; }
+      .feat4__spine{ display:none; }
+      .feat4__body{ padding-left:0; }
+      .feat4__head{ margin-bottom:32px; }
+      .feat4__copy{ padding:28px 24px 0; font-size:16px; }
+      .feat4__row--a .feat4__card,
+      .feat4__row--b .feat4__card{ min-height:480px; }
+      .feat4__table{ left:24px; width:520px; }
+      .feat4__cursor--green{ left:180px; top:130px; }
+      .feat4__cursor--cyan{ left:80px; top:175px; }
+      .feat4__cursor--purple{ left:300px; top:215px; }
+      .feat4__list-bg{ left:20px; width:360px; }
+      .feat4__popover{ left:20px; right:20px; }
+      .feat4__note{ left:24px; right:16px; }
+      .feat4__note-lines{ left:36px; right:40px; }
+      .feat4__quote-text{ margin-bottom:20px; }
+    }
+    @media (prefers-reduced-motion:reduce){
+      .feat4 *{ animation:none !important; transition:none !important; }
+    }
+  </style>
+
+  <div class="feat4__inner">
+    <!-- Left spine -->
+    <div class="feat4__spine" aria-hidden="true">
+      <svg class="feat4__cube" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M3 7l9 5 9-5M12 12v10" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+      <div class="feat4__spine-line"></div>
+    </div>
+
+    <div class="feat4__body">
+      <!-- Heading -->
+      <div class="feat4__head">
+        <h2 class="feat4__title">Designed for<br>multiplayer.</h2>
+        <p class="feat4__sub">The first truly multiplayer CRM. After all, the best work doesn&rsquo;t come from silos.</p>
+      </div>
+
+      <!-- Product cards -->
+      <div class="feat4__grid">
+        <!-- Row 1 -->
+        <div class="feat4__row feat4__row--a">
+          <!-- Real-time multiplayer -->
+          <article class="feat4__card">
+            <p class="feat4__copy"><strong>Real-time multiplayer collaboration.</strong> Collaborate with your whole team and nail every task the first time. See each other click, change, and type in real-time.</p>
+            <div class="feat4__media">
+              <img class="feat4__table" src="images/table.webp" alt="Attio table view showing companies, deal status, team size and fit ratings" width="680" height="382" loading="lazy">
+              <div class="feat4__cursor feat4__cursor--green"></div>
+              <div class="feat4__cursor feat4__cursor--cyan"><span>Ethan</span></div>
+              <div class="feat4__cursor feat4__cursor--purple"><span>Anna</span></div>
+            </div>
+          </article>
+
+          <!-- Build from anywhere -->
+          <article class="feat4__card">
+            <p class="feat4__copy"><strong>Build from anywhere.</strong> Our world-class apps let you collaborate from anywhere without compromising your workflow.</p>
+            <div class="feat4__media">
+              <div class="feat4__phone">
+                <div class="feat4__phone-screen">
+                  <img src="images/phone-shot.webp" alt="Onboarding pipeline board with team member cards" loading="lazy">
+                </div>
+                <img class="feat4__phone-frame" src="images/mobile-frame.webp" alt="Attio mobile app showing the onboarding pipeline" width="250" height="350" loading="lazy">
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="feat4__row feat4__row--b">
+          <!-- Permission control -->
+          <article class="feat4__card">
+            <p class="feat4__copy"><strong>Permission control.</strong> Control how your team interacts with your business&rsquo;s collections, views, and emails.</p>
+            <div class="feat4__media">
+              <img class="feat4__list-bg" src="images/list-access.webp" alt="CRM list with estimated ARR and deal status" width="430" height="382" loading="lazy">
+              <div class="feat4__popover">
+                <div class="feat4__pop-row"><span class="feat4__pop-label">List access</span></div>
+                <div class="feat4__pop-line"></div>
+                <div class="feat4__pop-row">
+                  <img class="feat4__pop-logo" src="images/workspace-logo.webp" alt="" aria-hidden="true">
+                  <span class="feat4__pop-title">Workspace Access</span>
+                  <span class="feat4__pop-chip">Full Access
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+                <p class="feat4__pop-help">This list is public to your workspace and can be edited by all members.</p>
+                <div class="feat4__pop-line"></div>
+                <div class="feat4__pop-invite">
+                  <span class="feat4__pop-field"></span>
+                  <button type="button" class="feat4__pop-btn">Invite</button>
+                </div>
+                <div class="feat4__pop-line"></div>
+                <div class="feat4__pop-person">
+                  <span class="feat4__pop-avatar">L</span>
+                  <span class="feat4__pop-name">Lauren Scott <i>(you)</i></span>
+                  <span class="feat4__pop-access">Full access</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Hold that thought -->
+          <article class="feat4__card">
+            <p class="feat4__copy"><strong>Hold that thought.</strong> Never lose another idea with Attio&rsquo;s real-time collaborative note-taking features.</p>
+            <div class="feat4__media">
+              <div class="feat4__note">
+                <img class="feat4__note-img" src="images/note-frame.webp" alt="Discovery Call note with attendees and meeting details" width="604" height="326" loading="lazy">
+                <div class="feat4__note-lines">
+                  <p>Had their current setup for 10+ years &mdash; but current solution can&rsquo;t keep up</p>
+                  <p>Interested in a proof of concept, working to schedule a planning meeting</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Testimonial -->
+      <figure class="feat4__quote">
+        <img class="feat4__quote-logo" src="images/causal-logo.webp" alt="Causal logo" width="118" height="32" loading="lazy">
+        <div class="feat4__quote-body">
+          <blockquote class="feat4__quote-text">&ldquo;Attio is the most flexible CRM we&rsquo;ve ever come across. We&rsquo;ve been able to build a world-class go-to-market engine with it.&rdquo;</blockquote>
+          <figcaption class="feat4__author">
+            <img src="images/causal-avatar.webp" alt="Taimur Abdaal" width="60" height="60" loading="lazy">
+            <div>
+              <div class="feat4__author-name">Taimur Abdaal</div>
+              <div class="feat4__author-role">Co-founder &amp; CEO, Causal</div>
+            </div>
+          </figcaption>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,169 @@
+<section class="offer-cd" data-offer-countdown aria-label="Limited-time offer countdown">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+    .offer-cd *{ box-sizing:border-box; }
+    .offer-cd{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px;
+      isolation:isolate;
+    }
+    /* ambient brand glow, slow pulse */
+    .offer-cd__glow{
+      position:absolute; left:50%; top:50%; width:820px; height:420px;
+      transform:translate(-50%,-50%);
+      background:radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--color-brand) 30%, transparent), color-mix(in srgb, var(--color-brand) 0%, transparent) 70%);
+      filter:blur(40px); pointer-events:none; z-index:0;
+      animation:offer-cd-pulse 4.5s ease-in-out infinite;
+    }
+    .offer-cd > *:not(.offer-cd__glow){ position:relative; z-index:1; }
+
+    .offer-cd__inner{
+      max-width:900px; margin:0 auto;
+      display:flex; flex-direction:column; align-items:center; gap:28px; text-align:center;
+    }
+    .offer-cd__eyebrow{
+      display:inline-flex; align-items:center; gap:8px;
+      font-weight:700; font-size:14px; letter-spacing:.14em; text-transform:uppercase;
+      color:var(--color-brand-bright);
+      border:1px solid var(--color-line-2); border-radius:100px; padding:8px 16px;
+      background:color-mix(in srgb, var(--color-brand) 8%, transparent);
+    }
+    .offer-cd__eyebrow svg{ width:16px; height:16px; }
+    .offer-cd__title{
+      font-family:var(--font-display); font-weight:800; font-size:44px; line-height:1.1;
+      margin:0; max-width:16ch;
+    }
+    .offer-cd__title em{ color:var(--color-brand); font-style:normal; }
+
+    /* timer */
+    .offer-cd__timer{ display:flex; align-items:stretch; gap:14px; margin-top:4px; }
+    .offer-cd__cell{
+      display:flex; flex-direction:column; align-items:center; gap:10px;
+      min-width:120px; padding:22px 18px;
+      background:linear-gradient(180deg, var(--color-panel-2), var(--color-panel));
+      border:1px solid var(--color-line-2); border-radius:20px;
+      box-shadow:0 18px 40px rgba(0,0,0,.35);
+    }
+    .offer-cd__num{
+      font-family:var(--font-display); font-weight:800; font-size:56px; line-height:1;
+      font-variant-numeric:tabular-nums; letter-spacing:-.02em;
+      display:inline-block; will-change:transform;
+    }
+    .offer-cd__num.tick{ animation:offer-cd-tick .45s cubic-bezier(.2,.7,.2,1); }
+    .offer-cd__label{
+      font-weight:700; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--color-fg-3);
+    }
+    .offer-cd__sep{
+      align-self:center; font-family:var(--font-display); font-weight:800; font-size:44px;
+      color:var(--color-fg-3); line-height:1; padding-bottom:18px;
+    }
+
+    .offer-cd__cta{
+      font-family:var(--font-sans); font-weight:700; font-size:18px; color:var(--color-fg);
+      padding:16px 30px; border:none; cursor:pointer; border-radius:100px;
+      background:linear-gradient(-79deg, var(--color-brand) 5%, color-mix(in srgb, var(--color-brand) 58%, transparent) 103%);
+      box-shadow:0 8px 24px color-mix(in srgb, var(--color-brand) 35%, transparent);
+      transition:filter .15s ease, transform .15s ease;
+    }
+    .offer-cd__cta:hover{ filter:brightness(1.08); transform:translateY(-2px); }
+    .offer-cd__note{ font-size:15px; color:var(--color-fg-2); margin:0; }
+    .offer-cd__note b{ color:var(--color-fg); }
+
+    /* entrance */
+    @keyframes offer-cd-rise{ from{opacity:0; transform:translateY(26px);} to{opacity:1; transform:translateY(0);} }
+    @keyframes offer-cd-tick{ 0%{transform:translateY(-6px) scale(1.12); opacity:.6;} 100%{transform:translateY(0) scale(1); opacity:1;} }
+    @keyframes offer-cd-pulse{ 0%,100%{opacity:.6; transform:translate(-50%,-50%) scale(1);} 50%{opacity:1; transform:translate(-50%,-50%) scale(1.06);} }
+    .offer-cd__inner > *{ animation:offer-cd-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-cd__eyebrow{ animation-delay:.04s; }
+    .offer-cd__title{ animation-delay:.10s; }
+    .offer-cd__timer{ animation-delay:.18s; }
+    .offer-cd__cta{ animation-delay:.26s; }
+    .offer-cd__note{ animation-delay:.32s; }
+
+    /* responsive */
+    @media (max-width:760px){
+      .offer-cd{ padding:64px 20px; }
+      .offer-cd__title{ font-size:32px; }
+      .offer-cd__timer{ gap:8px; }
+      .offer-cd__cell{ min-width:0; flex:1 1 0; padding:16px 8px; }
+      .offer-cd__num{ font-size:40px; }
+      .offer-cd__sep{ display:none; }
+    }
+    @media (max-width:400px){
+      .offer-cd__num{ font-size:32px; }
+      .offer-cd__label{ font-size:10px; letter-spacing:.10em; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .offer-cd__glow{ animation:none; }
+      .offer-cd__inner > *{ animation:none; }
+      .offer-cd__num.tick{ animation:none; }
+      .offer-cd__cta{ transition:filter .15s ease; }
+    }
+  </style>
+
+  <div class="offer-cd__glow" aria-hidden="true"></div>
+
+  <div class="offer-cd__inner">
+    <span class="offer-cd__eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Limited-time launch offer
+    </span>
+
+    <h2 class="offer-cd__title">Enrollment closes in&mdash;<em>don&rsquo;t miss it</em></h2>
+
+    <div class="offer-cd__timer" role="timer" aria-live="polite">
+      <div class="offer-cd__cell"><span class="offer-cd__num" data-cd="d">00</span><span class="offer-cd__label">Days</span></div>
+      <span class="offer-cd__sep" aria-hidden="true">:</span>
+      <div class="offer-cd__cell"><span class="offer-cd__num" data-cd="h">00</span><span class="offer-cd__label">Hours</span></div>
+      <span class="offer-cd__sep" aria-hidden="true">:</span>
+      <div class="offer-cd__cell"><span class="offer-cd__num" data-cd="m">00</span><span class="offer-cd__label">Minutes</span></div>
+      <span class="offer-cd__sep" aria-hidden="true">:</span>
+      <div class="offer-cd__cell"><span class="offer-cd__num" data-cd="s">00</span><span class="offer-cd__label">Seconds</span></div>
+    </div>
+
+    <button type="button" class="offer-cd__cta">Secure your spot &mdash; save 40%</button>
+    <p class="offer-cd__note"><b>Only 12 seats</b> remaining at this price.</p>
+  </div>
+
+  <script>
+    (function(){
+      var root = document.currentScript.closest('[data-offer-countdown]');
+      if(!root) return;
+      // deadline: data-deadline="2026-07-10T23:59:00" (ISO); else default now + 3 days
+      var attr = root.getAttribute('data-deadline');
+      var target = attr ? new Date(attr).getTime() : (Date.now() + 3*24*60*60*1000);
+      var els = {
+        d: root.querySelector('[data-cd="d"]'), h: root.querySelector('[data-cd="h"]'),
+        m: root.querySelector('[data-cd="m"]'), s: root.querySelector('[data-cd="s"]')
+      };
+      function set(el, v){
+        var str = String(v).padStart(2,'0');
+        if(el.textContent !== str){
+          el.textContent = str;
+          el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+        }
+      }
+      function tick(){
+        var t = Math.max(0, target - Date.now());
+        set(els.d, Math.floor(t/86400000));
+        set(els.h, Math.floor(t/3600000) % 24);
+        set(els.m, Math.floor(t/60000) % 60);
+        set(els.s, Math.floor(t/1000) % 60);
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</section>
