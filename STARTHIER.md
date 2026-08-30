@@ -1,4 +1,4 @@
-# Magic-Page-KI — Installation
+# Magic Page System — Installation
 
 Drei Schritte. Zehn Minuten. Kein Vorwissen nötig.
 
@@ -6,7 +6,7 @@ Drei Schritte. Zehn Minuten. Kein Vorwissen nötig.
 
 ## Schritt 1: Ordner ablegen
 
-Entpacke den Ordner `magic-page-ki` an eine Stelle, die du wiederfindest.
+Entpacke den Ordner `magic-page-system` an eine Stelle, die du wiederfindest.
 Empfehlung: direkt auf den Schreibtisch.
 
 **Wichtig:** Der Ordner muss zusammenbleiben. `.claude` und `templates` gehören
