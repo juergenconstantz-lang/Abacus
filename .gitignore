@@ -12,6 +12,10 @@
 !/.env.local.example
 !/templates/
 
+# Generated manifest — regenerate with `node _base/scan-library.mjs`
+# (cwd = templates/library), don't commit it.
+/templates/library/components.json
+
 # Inside .claude, track the installed skills content plus the
 # Magic-Page-KI commands/agents/rules/scripts/settings.
 /.claude/*
