@@ -1,0 +1,321 @@
+<section class="price2" aria-label="Pricing">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .price2{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px 120px;
+      isolation:isolate;
+    }
+
+    /* ---- Signature glow: the orb + its reflection, built from brand/accent tokens ---- */
+    .price2__orb,
+    .price2__reflection{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      pointer-events:none;
+      z-index:0;
+    }
+    .price2__orb{
+      top:300px;
+      width:540px;
+      height:540px;
+      border-radius:50%;
+      /* dark sphere body with a bright accent/brand glow blooming from the bottom */
+      background:
+        radial-gradient(120% 90% at 50% 118%,
+          var(--color-brand-bright) 0%,
+          var(--color-brand) 14%,
+          var(--color-accent) 34%,
+          color-mix(in srgb, var(--color-accent) 35%, transparent) 52%,
+          rgba(30,20,20,0) 72%),
+        radial-gradient(100% 100% at 50% 50%,
+          #241a2e 0%,
+          #1c1622 55%,
+          var(--color-ink) 100%);
+      box-shadow:0 -10px 120px rgba(133,98,255,.18);
+    }
+    /* faint meridian lines on the orb to echo the Figma sphere */
+    .price2__orb::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 54px);
+      -webkit-mask-image:radial-gradient(120% 90% at 50% 118%, #000 0%, #000 46%, transparent 66%);
+      mask-image:radial-gradient(120% 90% at 50% 118%, #000 0%, #000 46%, transparent 66%);
+      opacity:.6;
+    }
+    .price2__reflection{
+      top:770px;
+      width:620px;
+      height:260px;
+      border-radius:50%;
+      background:radial-gradient(60% 100% at 50% 0%,
+        var(--color-brand-bright) 0%,
+        var(--color-brand) 20%,
+        var(--color-accent) 46%,
+        color-mix(in srgb, var(--color-accent) 0%, transparent) 78%);
+      filter:blur(46px);
+      opacity:.55;
+    }
+
+    .price2 > *:not(.price2__orb):not(.price2__reflection){ position:relative; z-index:1; }
+
+    /* ---- Inner container ---- */
+    .price2__inner{
+      max-width:1280px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+    }
+
+    /* ---- Header ---- */
+    .price2__badge{
+      display:inline-flex;
+      align-items:center;
+      padding:6px 15px;
+      border:1px solid rgba(255,107,128,.42);
+      border-radius:32px;
+      font-family:var(--font-sans);
+      font-weight:500;
+      font-size:14px;
+      line-height:20px;
+      letter-spacing:.2px;
+      background:linear-gradient(90deg, color-mix(in srgb, var(--color-brand) 8%, transparent), color-mix(in srgb, var(--color-accent) 8%, transparent));
+      box-shadow:inset 0 -7px 11px rgba(255,107,128,.12);
+      color:transparent;
+      background-clip:padding-box;
+    }
+    .price2__badge span{
+      background:linear-gradient(90deg, var(--color-brand-bright) 0%, #c98fd6 50%, var(--color-accent-bright) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .price2__title{
+      margin:20px 0 0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:1.167;
+      background:linear-gradient(180deg, #fff 0%, var(--color-fg-2) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    /* ---- Price ---- */
+    .price2__pricing{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:16px;
+      margin-top:120px;
+    }
+    .price2__amount{
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:66px;
+      line-height:1;
+      background:linear-gradient(90deg, var(--color-brand-bright) 0%, #ba9cff 50%, var(--color-accent) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .price2__period{
+      text-align:left;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:16px;
+      line-height:1.5;
+      color:var(--color-fg-3);
+    }
+
+    /* ---- Feature checklist (two columns) ---- */
+    .price2__features{
+      display:grid;
+      grid-template-columns:repeat(2, auto);
+      gap:24px 72px;
+      justify-content:center;
+      margin-top:48px;
+    }
+    .price2__feature{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:16px;
+      line-height:1.5;
+      color:var(--color-fg);
+      white-space:nowrap;
+    }
+    .price2__check{
+      flex:0 0 auto;
+      width:25px;
+      height:24px;
+    }
+    .price2__check circle{ fill:rgba(255,255,255,.06); stroke:rgba(255,107,128,.5); }
+    .price2__check path{ stroke:var(--color-brand-bright); }
+
+    /* ---- CTA ---- */
+    .price2__cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin-top:40px;
+      padding:9px 16px;
+      border-radius:8px;
+      border:1px solid rgba(255,107,128,.42);
+      font-family:var(--font-sans);
+      font-weight:500;
+      font-size:14px;
+      line-height:1.43;
+      color:var(--color-fg);
+      text-decoration:none;
+      background:linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 0%, transparent) 0%, color-mix(in srgb, var(--color-brand) 22%, transparent) 100%),
+                 linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 14%, transparent), color-mix(in srgb, var(--color-brand) 14%, transparent));
+      box-shadow:inset 0 0 12px rgba(255,151,183,.24);
+      transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .price2__cta:hover{
+      transform:translateY(-2px);
+      filter:brightness(1.1);
+      box-shadow:inset 0 0 14px rgba(255,151,183,.36), 0 10px 28px color-mix(in srgb, var(--color-brand) 28%, transparent);
+    }
+    .price2__cta:focus-visible{
+      outline:2px solid var(--color-brand-bright);
+      outline-offset:3px;
+    }
+
+    /* ---- Entrance reveal (staggered, on load, ends visible) ---- */
+    @keyframes price2-rise{
+      from{ opacity:0; transform:translateY(24px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes price2-glow-in{
+      from{ opacity:0; transform:translateX(-50%) scale(.92); }
+      to{ opacity:1; transform:translateX(-50%) scale(1); }
+    }
+    .price2__orb{ animation:price2-glow-in 1.1s cubic-bezier(.2,.7,.2,1) both; }
+    .price2__reflection{ animation:price2-glow-in 1.1s cubic-bezier(.2,.7,.2,1) .1s both; }
+    .price2__badge{ animation:price2-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .price2__title{ animation:price2-rise .7s cubic-bezier(.2,.7,.2,1) .08s both; }
+    .price2__pricing{ animation:price2-rise .7s cubic-bezier(.2,.7,.2,1) .18s both; }
+    .price2__features{ animation:price2-rise .7s cubic-bezier(.2,.7,.2,1) .28s both; }
+    .price2__cta{ animation:price2-rise .7s cubic-bezier(.2,.7,.2,1) .38s both; }
+
+    /* ---- Accessibility ---- */
+    @media (prefers-reduced-motion:reduce){
+      .price2 *{ animation:none !important; transition:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .price2{ padding:72px 24px 96px; }
+      .price2__title{ font-size:38px; }
+      .price2__orb{ width:440px; height:440px; top:280px; }
+      .price2__reflection{ width:500px; top:660px; }
+      .price2__pricing{ margin-top:88px; }
+    }
+    @media (max-width:600px){
+      .price2{ padding:56px 16px 80px; }
+      .price2__title{ font-size:28px; }
+      .price2__amount{ font-size:52px; }
+      .price2__pricing{ margin-top:64px; gap:12px; }
+      /* checklist collapses to a single column, no overflow */
+      .price2__features{
+        grid-template-columns:1fr;
+        gap:16px;
+        margin-top:36px;
+        justify-content:start;
+        text-align:left;
+        width:100%;
+        max-width:320px;
+      }
+      .price2__feature{ white-space:normal; }
+      .price2__orb{ width:300px; height:300px; top:300px; }
+      .price2__reflection{ width:340px; height:180px; top:600px; }
+    }
+  </style>
+
+  <div class="price2__orb" aria-hidden="true"></div>
+  <div class="price2__reflection" aria-hidden="true"></div>
+
+  <div class="price2__inner">
+    <!-- Header -->
+    <div class="price2__badge"><span>Get access</span></div>
+    <h2 class="price2__title">We like keeping things simple<br>One plan one price.</h2>
+
+    <!-- Price -->
+    <div class="price2__pricing">
+      <div class="price2__amount">$10</div>
+      <div class="price2__period">/month<br>(if billed annually)</div>
+    </div>
+
+    <!-- Feature checklist -->
+    <ul class="price2__features">
+      <li class="price2__feature">
+        <svg class="price2__check" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12.5" cy="12" r="10.5" stroke-width="1.4"/>
+          <path d="M8 12.2l3 3 6-6.4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Networked note-taking
+      </li>
+      <li class="price2__feature">
+        <svg class="price2__check" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12.5" cy="12" r="10.5" stroke-width="1.4"/>
+          <path d="M8 12.2l3 3 6-6.4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        End to end encryption
+      </li>
+      <li class="price2__feature">
+        <svg class="price2__check" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12.5" cy="12" r="10.5" stroke-width="1.4"/>
+          <path d="M8 12.2l3 3 6-6.4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Chrome and Safari web clipper
+      </li>
+      <li class="price2__feature">
+        <svg class="price2__check" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12.5" cy="12" r="10.5" stroke-width="1.4"/>
+          <path d="M8 12.2l3 3 6-6.4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Kindle highlights sync
+      </li>
+      <li class="price2__feature">
+        <svg class="price2__check" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12.5" cy="12" r="10.5" stroke-width="1.4"/>
+          <path d="M8 12.2l3 3 6-6.4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Kindle offline sync
+      </li>
+      <li class="price2__feature">
+        <svg class="price2__check" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12.5" cy="12" r="10.5" stroke-width="1.4"/>
+          <path d="M8 12.2l3 3 6-6.4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        iOS app
+      </li>
+    </ul>
+
+    <!-- CTA -->
+    <a class="price2__cta" href="#">Start your 14-day trial</a>
+  </div>
+</section>

@@ -1,0 +1,198 @@
+<section class="bp" aria-label="Pricing">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+    .bp *{ box-sizing:border-box; }
+    .bp{
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px 112px;
+    }
+    .bp__inner{ max-width:1240px; margin:0 auto; }
+
+    /* ---- Head + toggle ---- */
+    .bp__head{ text-align:center; margin-bottom:56px; display:flex; flex-direction:column; align-items:center; gap:16px; }
+    .bp__title{ font-family:var(--font-display); font-weight:800; font-size:46px; line-height:1.1; margin:0; }
+    .bp__sub{ font-size:19px; color:var(--color-fg-2); margin:0; max-width:560px; }
+    .bp__toggle{ display:inline-flex; align-items:center; gap:14px; margin-top:12px; }
+    .bp__toggle-label{ font-weight:700; font-size:16px; color:var(--color-fg-3); transition:color .2s ease; cursor:pointer; }
+    .bp.is-yearly .bp__toggle-label--year,
+    .bp:not(.is-yearly) .bp__toggle-label--month{ color:var(--color-fg); }
+    .bp__switch{
+      position:relative; width:56px; height:30px; border-radius:100px; border:none; cursor:pointer;
+      background:var(--color-panel-2); transition:background .25s ease; flex:0 0 auto;
+    }
+    .bp.is-yearly .bp__switch{ background:var(--color-brand); }
+    .bp__switch::after{
+      content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%;
+      background:var(--color-fg); transition:transform .25s cubic-bezier(.2,.7,.2,1);
+    }
+    .bp.is-yearly .bp__switch::after{ transform:translateX(26px); background:var(--color-on-brand, #fff); }
+
+    /* ---- Bento grid ---- */
+    .bp__grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+      align-items:stretch;
+    }
+    .bp__card{
+      grid-column:span 1;
+      display:flex; flex-direction:column;
+      background:var(--color-ink-2);
+      border:1px solid var(--color-line);
+      border-radius:20px;
+      padding:32px 28px;
+    }
+    /* the featured plan spans 2 columns (bento asymmetry) + is emphasized */
+    .bp__card--popular{
+      grid-column:span 2;
+      border:1.5px solid var(--color-brand);
+      background:linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 8%, var(--color-ink-2)), var(--color-ink-2));
+      box-shadow:0 24px 60px color-mix(in srgb, var(--color-brand) 18%, transparent);
+    }
+    .bp__name{ font-family:var(--font-display); font-weight:800; font-size:26px; margin:0; display:flex; align-items:center; gap:12px; }
+    .bp__badge{
+      font-family:var(--font-sans); font-weight:700; font-size:12px; letter-spacing:.04em;
+      color:var(--color-on-brand, #fff); background:var(--color-brand);
+      padding:5px 12px; border-radius:100px;
+    }
+    .bp__desc{ font-size:15px; color:var(--color-fg-2); margin:8px 0 0; }
+    .bp__priceline{ display:flex; align-items:baseline; gap:8px; margin:24px 0 4px; }
+    .bp__price{ font-family:var(--font-display); font-weight:800; font-size:52px; line-height:1; letter-spacing:-.02em; }
+    .bp__period{ font-size:18px; color:var(--color-fg-2); }
+    .bp__save{ font-size:14px; font-weight:700; color:var(--color-brand-bright); min-height:20px; }
+    .bp:not(.is-yearly) .bp__save{ visibility:hidden; }
+
+    .bp__features{ list-style:none; margin:22px 0 28px; padding:0; display:flex; flex-direction:column; gap:13px; flex:1 1 auto; }
+    /* two columns of features inside the wide popular card */
+    .bp__card--popular .bp__features{ display:grid; grid-template-columns:1fr 1fr; gap:13px 28px; }
+    .bp__feat{ display:flex; align-items:flex-start; gap:10px; font-size:15px; color:var(--color-fg); }
+    .bp__feat--off{ color:var(--color-fg-3); }
+    .bp__feat svg{ width:18px; height:18px; flex:0 0 auto; margin-top:1px; }
+    .bp__feat--on svg{ color:var(--color-brand); }
+    .bp__feat--off svg{ color:var(--color-fg-3); }
+
+    .bp__cta{
+      margin-top:auto; display:inline-flex; align-items:center; justify-content:center;
+      font-family:var(--font-sans); font-weight:700; font-size:16px;
+      padding:15px 24px; border:1px solid var(--color-line-2); border-radius:100px;
+      background:var(--color-panel); color:var(--color-fg); text-decoration:none; cursor:pointer;
+      transition:filter .15s ease, transform .15s ease, background .15s ease;
+    }
+    .bp__card--popular .bp__cta{
+      background:linear-gradient(-79deg, var(--color-brand) 5%, color-mix(in srgb, var(--color-brand) 58%, transparent) 103%);
+      border:none; color:var(--color-on-brand, var(--color-fg));
+    }
+    .bp__cta:hover{ filter:brightness(1.08); transform:translateY(-2px); }
+
+    /* entrance */
+    @keyframes bp-rise{ from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+    .bp__head{ animation:bp-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .bp__card{ animation:bp-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .bp__card:nth-child(1){ animation-delay:.06s; }
+    .bp__card:nth-child(2){ animation-delay:.16s; }
+    .bp__card:nth-child(3){ animation-delay:.26s; }
+
+    @media (max-width:1000px){
+      .bp{ padding:64px 24px 80px; }
+      .bp__title{ font-size:34px; }
+      .bp__grid{ grid-template-columns:1fr; }
+      .bp__card--popular{ grid-column:span 1; }
+      .bp__card--popular .bp__features{ grid-template-columns:1fr; }
+    }
+    @media (prefers-reduced-motion:reduce){
+      .bp__head,.bp__card{ animation:none; }
+      .bp__switch::after,.bp__cta{ transition:none; }
+    }
+  </style>
+
+  <div class="bp__inner">
+    <div class="bp__head">
+      <h2 class="bp__title">Flexible Preise für alle</h2>
+      <p class="bp__sub">Wähle den Plan, der zu dir passt &mdash; jederzeit kündbar, ohne Kleingedrucktes.</p>
+      <div class="bp__toggle">
+        <span class="bp__toggle-label bp__toggle-label--month">Monatlich</span>
+        <button type="button" class="bp__switch" role="switch" aria-checked="false" aria-label="Jährliche Abrechnung"></button>
+        <span class="bp__toggle-label bp__toggle-label--year">Jährlich <span style="color:var(--color-brand-bright)">· ~17% sparen</span></span>
+      </div>
+    </div>
+
+    <div class="bp__grid">
+      <!-- Starter -->
+      <div class="bp__card">
+        <h3 class="bp__name">Starter</h3>
+        <p class="bp__desc">Zum Ausprobieren und Starten.</p>
+        <div class="bp__priceline">
+          <span class="bp__price" data-m="19" data-y="15">$19</span>
+          <span class="bp__period">/Monat</span>
+        </div>
+        <div class="bp__save">jährlich abgerechnet</div>
+        <ul class="bp__features">
+          <li class="bp__feat bp__feat--on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg>1 KI-Agent</li>
+          <li class="bp__feat bp__feat--on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg>Basis-Vorlagen</li>
+          <li class="bp__feat bp__feat--off"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>Prioritäts-Support</li>
+        </ul>
+        <button type="button" class="bp__cta">Starten</button>
+      </div>
+
+      <!-- Pro (popular, wide) -->
+      <div class="bp__card bp__card--popular">
+        <h3 class="bp__name">Pro <span class="bp__badge">Beliebt</span></h3>
+        <p class="bp__desc">Für alle, die ernsthaft skalieren wollen.</p>
+        <div class="bp__priceline">
+          <span class="bp__price" data-m="49" data-y="41">$49</span>
+          <span class="bp__period">/Monat</span>
+          <span class="bp__save">2 Monate gratis</span>
+        </div>
+        <ul class="bp__features">
+          <li class="bp__feat bp__feat--on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg>Unbegrenzte KI-Agenten</li>
+          <li class="bp__feat bp__feat--on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg>Alle Premium-Vorlagen</li>
+          <li class="bp__feat bp__feat--on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg>Automatisierung 24/7</li>
+          <li class="bp__feat bp__feat--on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg>Prioritäts-Support</li>
+        </ul>
+        <button type="button" class="bp__cta">Jetzt Pro holen</button>
+      </div>
+
+      <!-- Business -->
+      <div class="bp__card">
+        <h3 class="bp__name">Business</h3>
+        <p class="bp__desc">Für Teams und Agenturen.</p>
+        <div class="bp__priceline">
+          <span class="bp__price" data-m="99" data-y="82">$99</span>
+          <span class="bp__period">/Monat</span>
+        </div>
+        <div class="bp__save">jährlich abgerechnet</div>
+        <ul class="bp__features">
+          <li class="bp__feat bp__feat--on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg>Alles aus Pro</li>
+          <li class="bp__feat bp__feat--on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg>Team-Zugänge</li>
+          <li class="bp__feat bp__feat--on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg>Dedizierter Manager</li>
+        </ul>
+        <button type="button" class="bp__cta">Business wählen</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var root = document.currentScript.closest('.bp');
+      if(!root) return;
+      var sw = root.querySelector('.bp__switch');
+      function set(yearly){
+        root.classList.toggle('is-yearly', yearly);
+        sw.setAttribute('aria-checked', String(yearly));
+        root.querySelectorAll('.bp__price').forEach(function(p){
+          p.textContent = '$' + (yearly ? p.getAttribute('data-y') : p.getAttribute('data-m'));
+        });
+      }
+      sw.addEventListener('click', function(){ set(!root.classList.contains('is-yearly')); });
+    })();
+  </script>
+</section>

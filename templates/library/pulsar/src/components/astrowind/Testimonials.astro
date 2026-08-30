@@ -1,0 +1,26 @@
+---
+// Source design: AstroWind "Testimonials" (MIT) — single featured quote.
+// Distinct from pulsar's 3-card grid. Tokenized to the contract.
+import Container from '../Container.astro';
+---
+
+<section class="scroll-mt-20">
+  <Container class="py-20 sm:py-28">
+    <figure class="mx-auto max-w-3xl text-center">
+      <svg class="mx-auto h-9 w-9 text-brand-bright/60" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <path d="M12 8H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4v2a4 4 0 0 1-4 4H5v2h1a6 6 0 0 0 6-6V8Zm14 0h-6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4v2a4 4 0 0 1-4 4h-1v2h1a6 6 0 0 0 6-6V8Z" />
+      </svg>
+      <blockquote class="mt-6 text-balance text-2xl font-medium leading-snug tracking-tight text-fg sm:text-3xl">
+        “We deleted three internal dashboards the week we adopted Vega. Now anyone on the team just
+        asks — and gets the answer <span class="text-gradient">with the reasoning attached</span>.”
+      </blockquote>
+      <figcaption class="mt-8 flex items-center justify-center gap-3">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-panel-2 font-semibold text-brand-bright ring-line">ML</span>
+        <div class="text-left">
+          <div class="text-sm font-semibold text-fg">Maya Lindqvist</div>
+          <div class="text-sm text-fg-3">VP Data, Northwind</div>
+        </div>
+      </figcaption>
+    </figure>
+  </Container>
+</section>

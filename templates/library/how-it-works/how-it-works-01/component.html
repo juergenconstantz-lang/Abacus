@@ -1,0 +1,240 @@
+<section class="offer-how" aria-label="How it works">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-how{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px 112px;
+      isolation:isolate;
+    }
+    .offer-how *{ box-sizing:border-box; }
+
+    /* Ambient glows echoing the blue/coral accents in the mockups */
+    .offer-how__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      filter:blur(130px);
+    }
+    .offer-how__glow--blue{
+      left:-6%; top:34%; width:640px; height:640px;
+      background:radial-gradient(circle, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, color-mix(in srgb, var(--color-accent) 0%, transparent) 68%);
+    }
+    .offer-how__glow--coral{
+      right:-6%; bottom:2%; width:620px; height:620px;
+      background:radial-gradient(circle, color-mix(in srgb, var(--color-brand) 16%, transparent) 0%, color-mix(in srgb, var(--color-brand) 0%, transparent) 68%);
+    }
+
+    .offer-how > *:not(.offer-how__glow){ position:relative; z-index:1; }
+
+    .offer-how__inner{
+      max-width:1360px;
+      margin:0 auto;
+    }
+
+    /* ---- Heading ---- */
+    .offer-how__head{
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      margin-bottom:88px;
+    }
+    .offer-how__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:64px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-how__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg-2);
+      max-width:720px;
+      margin:0;
+    }
+
+    /* ---- Steps ---- */
+    .offer-how__steps{
+      display:flex;
+      flex-direction:column;
+      gap:56px;
+    }
+    .offer-how__step{
+      display:grid;
+      grid-template-columns:437px 1fr;
+      align-items:center;
+      gap:120px;
+    }
+    /* Alternate row 2: text on the left, media on the right */
+    .offer-how__step--reverse{
+      grid-template-columns:1fr 437px;
+    }
+    .offer-how__step--reverse .offer-how__media{ order:2; }
+    .offer-how__step--reverse .offer-how__copy{ order:1; }
+
+    /* ---- Media (the rendered Trello/mockup cards) ---- */
+    .offer-how__media{
+      position:relative;
+      display:flex;
+      justify-content:center;
+    }
+    .offer-how__media img{
+      display:block;
+      width:100%;
+      max-width:477px;
+      height:auto;
+      border-radius:24px;
+      transition:transform .4s cubic-bezier(.2,.7,.2,1);
+    }
+    .offer-how__step:hover .offer-how__media img{
+      transform:translateY(-6px) scale(1.015);
+    }
+
+    /* ---- Copy ---- */
+    .offer-how__copy{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      max-width:643px;
+    }
+    .offer-how__step-title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:36px;
+      line-height:49px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-how__step-desc{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg-2);
+      margin:0;
+    }
+
+    /* ---- Entrance reveal (staggered, once on load) ---- */
+    @keyframes offer-how-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-how__head{ animation:offer-how-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-how__step{ animation:offer-how-rise .75s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-how__step:nth-of-type(1){ animation-delay:.12s; }
+    .offer-how__step:nth-of-type(2){ animation-delay:.26s; }
+    .offer-how__step:nth-of-type(3){ animation-delay:.40s; }
+    /* the media inside each step drifts up a touch after the row settles */
+    @keyframes offer-how-float{
+      from{ transform:translateY(14px); }
+      to{ transform:translateY(0); }
+    }
+    .offer-how__media img{ animation:offer-how-float .9s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-how__step:nth-of-type(1) .offer-how__media img{ animation-delay:.30s; }
+    .offer-how__step:nth-of-type(2) .offer-how__media img{ animation-delay:.44s; }
+    .offer-how__step:nth-of-type(3) .offer-how__media img{ animation-delay:.58s; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion:reduce){
+      .offer-how__head,
+      .offer-how__step,
+      .offer-how__media img{ animation:none !important; }
+      .offer-how__media img{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-how{ padding:64px 24px 80px; }
+      .offer-how__head{ margin-bottom:56px; }
+      .offer-how__title{ font-size:36px; line-height:44px; }
+      .offer-how__sub{ font-size:18px; line-height:26px; }
+      .offer-how__steps{ gap:48px; }
+      .offer-how__step,
+      .offer-how__step--reverse{
+        grid-template-columns:1fr;
+        gap:28px;
+        justify-items:center;
+        text-align:center;
+      }
+      /* media always sits above the copy when stacked */
+      .offer-how__step .offer-how__media,
+      .offer-how__step--reverse .offer-how__media{ order:1; }
+      .offer-how__step .offer-how__copy,
+      .offer-how__step--reverse .offer-how__copy{ order:2; align-items:center; }
+      .offer-how__media img{ max-width:400px; }
+      .offer-how__step-title{ font-size:28px; line-height:36px; }
+      .offer-how__step-desc{ font-size:18px; line-height:26px; }
+    }
+    @media (max-width:560px){
+      .offer-how{ padding:48px 16px 64px; }
+      .offer-how__title{ font-size:28px; line-height:36px; }
+      .offer-how__steps{ gap:40px; }
+      .offer-how__media img{ max-width:100%; }
+      .offer-how__step-title{ font-size:24px; line-height:32px; }
+    }
+  </style>
+
+  <div class="offer-how__glow offer-how__glow--blue" aria-hidden="true"></div>
+  <div class="offer-how__glow offer-how__glow--coral" aria-hidden="true"></div>
+
+  <div class="offer-how__inner">
+    <div class="offer-how__head">
+      <h2 class="offer-how__title">How does DIVADSGN work?</h2>
+      <p class="offer-how__sub">You can effortlessly throw in, organize, and keep tabs on all your requests using your very own Trello board.</p>
+    </div>
+
+    <div class="offer-how__steps">
+
+      <!-- Step 1 &mdash; media left, copy right -->
+      <div class="offer-how__step">
+        <div class="offer-how__media">
+          <img src="images/step-1-requests.png" alt="A Trello board named &ldquo;Design requests&rdquo; with cards for a landing page design and a social media post." width="477" height="392">
+        </div>
+        <div class="offer-how__copy">
+          <h3 class="offer-how__step-title">Sign up and make request</h3>
+          <p class="offer-how__step-desc">After completing the sign-up process, you&rsquo;ll be granted access to your very own Trello board where you can freely submit endless design requests.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 &mdash; copy left, media right -->
+      <div class="offer-how__step offer-how__step--reverse">
+        <div class="offer-how__media">
+          <img src="images/step-2-working.png" alt="A landing page mockup titled &ldquo;Redefining Work Dynamics&rdquo; with two live cursors labelled Designer 1 and Designer 2 collaborating." width="477" height="392">
+        </div>
+        <div class="offer-how__copy">
+          <h3 class="offer-how__step-title">Working on design</h3>
+          <p class="offer-how__step-desc">Our team is committed to gettin&rsquo; it done, with an impressive turnaround time of just 3 working days per request.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 &mdash; media left, copy right -->
+      <div class="offer-how__step">
+        <div class="offer-how__media">
+          <img src="images/step-3-revise.png" alt="A Trello board named &ldquo;Revise&rdquo; with checklist items for an image for the hero section, changing the font size, and footer style." width="477" height="392">
+        </div>
+        <div class="offer-how__copy">
+          <h3 class="offer-how__step-title">Revise &amp; perfect</h3>
+          <p class="offer-how__step-desc">Review the work, drop your notes right on the board, and we&rsquo;ll polish every detail until it&rsquo;s exactly what you envisioned.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

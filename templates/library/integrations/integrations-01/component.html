@@ -1,0 +1,246 @@
+<section class="integr1" aria-label="Integrations">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .integr1{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:80px 0;
+    }
+    .integr1 *{ box-sizing:border-box; }
+
+    /* ---- Tile field (decorative background grid of app logos) ---- */
+    .integr1__field{
+      position:absolute;
+      inset:0;
+      z-index:0;
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(120px, 1fr));
+      grid-auto-rows:120px;
+      gap:16px;
+      padding:16px;
+      pointer-events:none;
+      /* fade the field toward the vertical centre so the message reads cleanly */
+      -webkit-mask-image:radial-gradient(120% 78% at 50% 50%, transparent 26%, #000 62%);
+      mask-image:radial-gradient(120% 78% at 50% 50%, transparent 26%, #000 62%);
+    }
+    .integr1__tile{
+      pointer-events:auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--color-line-2);
+      border-radius:32px;
+      background:var(--color-panel);
+      transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease, border-color .25s ease;
+    }
+    .integr1__tile img{
+      width:50px;
+      height:50px;
+      display:block;
+      object-fit:contain;
+    }
+    .integr1__tile:hover{
+      transform:translateY(-6px);
+      border-color:var(--color-brand);
+      box-shadow:0 18px 32px color-mix(in srgb, var(--color-brand) 14%, transparent);
+    }
+
+    /* ---- Centered message card ---- */
+    .integr1__inner{
+      position:relative;
+      z-index:1;
+      max-width:1280px;
+      margin:0 auto;
+      padding:0 24px;
+      display:flex;
+      justify-content:center;
+    }
+    .integr1__card{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:20px;
+      max-width:440px;
+      padding:24px;
+      /* soft halo so text stays legible over the tile field */
+      background:radial-gradient(120% 120% at 50% 50%, var(--color-ink) 46%, rgba(255,255,255,0) 100%);
+    }
+    .integr1__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:55px;
+      line-height:1.12;
+      color:var(--color-fg);
+      margin:0;
+      max-width:360px;
+    }
+    .integr1__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:21px;
+      line-height:1.5;
+      color:var(--color-fg-2);
+      margin:0;
+      max-width:380px;
+    }
+    .integr1__cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      margin-top:4px;
+      min-width:330px;
+      padding:22px 32px;
+      border:2px solid var(--color-fg);
+      border-radius:32px;
+      background:var(--color-panel-2);
+      box-shadow:0 4px 0 var(--color-fg);
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:20px;
+      line-height:1.1;
+      letter-spacing:.02em;
+      text-transform:uppercase;
+      color:var(--color-fg);
+      text-decoration:none;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .integr1__cta svg{
+      width:15px;
+      height:15px;
+      flex:0 0 auto;
+      transition:transform .18s ease;
+    }
+    .integr1__cta:hover{
+      transform:translateY(2px);
+      box-shadow:0 2px 0 var(--color-fg);
+      background:var(--color-ink-2);
+    }
+    .integr1__cta:hover svg{ transform:translateX(4px); }
+    .integr1__cta:active{ transform:translateY(4px); box-shadow:0 0 0 var(--color-fg); }
+
+    /* ---- Entrance reveal ---- */
+    @keyframes integr1-rise{
+      from{ opacity:0; transform:translateY(24px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes integr1-fade{
+      from{ opacity:0; }
+      to{ opacity:1; }
+    }
+    .integr1__field{ animation:integr1-fade 1s ease both; }
+    .integr1__title{ animation:integr1-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .integr1__sub{ animation:integr1-rise .7s cubic-bezier(.2,.7,.2,1) .1s both; }
+    .integr1__cta{ animation:integr1-rise .7s cubic-bezier(.2,.7,.2,1) .2s both; }
+
+    @media (prefers-reduced-motion:reduce){
+      .integr1__field,.integr1__title,.integr1__sub,.integr1__cta{ animation:none; }
+      .integr1__tile,.integr1__cta,.integr1__cta svg{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .integr1{ padding:64px 0; }
+      .integr1__field{ grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); grid-auto-rows:104px; gap:14px; padding:14px; }
+      .integr1__tile img{ width:44px; height:44px; }
+      .integr1__title{ font-size:44px; }
+      .integr1__sub{ font-size:19px; }
+    }
+    @media (max-width:600px){
+      .integr1{ padding:52px 0; }
+      .integr1__field{ grid-template-columns:repeat(auto-fill, minmax(84px, 1fr)); grid-auto-rows:84px; gap:12px; padding:12px; border-radius:24px; }
+      .integr1__tile{ border-radius:24px; }
+      .integr1__tile img{ width:36px; height:36px; }
+      .integr1__inner{ padding:0 16px; }
+      .integr1__card{ gap:16px; padding:16px; max-width:100%; }
+      .integr1__title{ font-size:34px; }
+      .integr1__sub{ font-size:17px; }
+      .integr1__cta{ min-width:0; width:100%; padding:18px 24px; font-size:18px; }
+    }
+  </style>
+
+  <!-- Decorative field of app-logo tiles -->
+  <div class="integr1__field" aria-hidden="true">
+    <div class="integr1__tile"><img src="images/logo-1.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-2.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-3.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-4.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-5.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-6.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-7.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-3.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-4.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-1.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-5.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-2.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-6.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-7.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-2.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-3.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-5.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-1.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-4.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-6.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-7.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-3.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-1.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-5.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-2.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-4.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-6.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-7.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-1.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-2.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-5.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-3.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-6.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-4.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-7.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-2.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-1.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-5.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-3.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-6.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-4.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-7.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-1.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-2.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-3.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-4.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-5.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-6.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-7.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-5.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-1.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-3.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-2.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-6.svg" alt="" width="50" height="50"></div>
+    <div class="integr1__tile"><img src="images/logo-4.svg" alt="" width="50" height="50"></div>
+  </div>
+
+  <!-- Centered message + CTA -->
+  <div class="integr1__inner">
+    <div class="integr1__card">
+      <h2 class="integr1__title">Connect your favorite apps</h2>
+      <p class="integr1__sub">Works with all the apps already in your scheduling flow, ensuring everything works perfectly together.</p>
+      <a class="integr1__cta" href="#apps">
+        Explore all apps
+        <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M4 3l5 4.5L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+// Source design: AstroWind "Stats" (MIT) — big-number metric tiles.
+// Distinct from pulsar's chart-based Observability. Tokenized to the contract.
+import Container from '../Container.astro';
+
+const stats = [
+  { n: '3.2M', label: 'events / sec ingested' },
+  { n: '120ms', label: 'median query time' },
+  { n: '98%', label: 'answered without SQL' },
+  { n: '4×', label: 'faster to insight' },
+];
+---
+
+<section class="scroll-mt-20 border-y border-line bg-ink-2/40">
+  <Container class="py-16">
+    <dl class="grid grid-cols-2 gap-y-10 sm:gap-x-8 lg:grid-cols-4 lg:divide-x lg:divide-line">
+      {
+        stats.map((s) => (
+          <div class="text-center lg:px-4">
+            <dt class="bg-gradient-to-r from-brand-bright to-accent bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl">
+              {s.n}
+            </dt>
+            <dd class="mt-2 text-sm text-fg-2">{s.label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Container>
+</section>

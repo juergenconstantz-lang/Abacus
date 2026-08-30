@@ -1,0 +1,429 @@
+<section class="offer-price" aria-label="Plans and Pricing">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-price{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:80px 40px;
+      isolation:isolate;
+    }
+    .offer-price *{ box-sizing:border-box; }
+
+    /* Ambient glow behind the featured plan */
+    .offer-price__glow{
+      position:absolute;
+      left:50%;
+      top:52%;
+      width:640px;
+      height:640px;
+      transform:translate(-50%,-50%);
+      background:radial-gradient(circle, color-mix(in srgb, var(--color-brand) 22%, transparent) 0%, color-mix(in srgb, var(--color-brand) 0%, transparent) 68%);
+      filter:blur(40px);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .offer-price > *:not(.offer-price__glow){ position:relative; z-index:1; }
+
+    .offer-price__inner{
+      max-width:1360px;
+      margin:0 auto;
+    }
+
+    /* ---- Heading ---- */
+    .offer-price__head{
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      margin-bottom:80px;
+    }
+    .offer-price__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:64px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-price__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg-2);
+      max-width:871px;
+      margin:0;
+    }
+
+    /* ---- Cards row (joined) ---- */
+    .offer-price__grid{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .offer-price__card{
+      position:relative;
+      flex:1 1 0;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:40px;
+      padding:64px 48px;
+      background:linear-gradient(180deg, rgba(213,213,213,.05), rgba(60,60,66,.08));
+      border:1px solid rgb(119 119 119 / .5);
+      overflow:hidden;
+      transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+    }
+    .offer-price__card--left{
+      border-right:none;
+      border-radius:24px 0 0 24px;
+    }
+    .offer-price__card--right{
+      border-left:none;
+      border-radius:0 24px 24px 0;
+    }
+    /* Featured / center plan pops taller + coral border + glow */
+    .offer-price__card--featured{
+      z-index:2;
+      padding:96px 48px;
+      border:1.5px solid var(--color-brand);
+      border-radius:24px;
+      background:
+        radial-gradient(120% 80% at 50% 120%, color-mix(in srgb, var(--color-brand) 16%, transparent) 0%, color-mix(in srgb, var(--color-brand) 0%, transparent) 60%),
+        linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 6%, transparent), rgba(60,60,66,.10));
+      box-shadow:0 60px 80px -40px rgba(0,0,0,.55);
+    }
+
+    .offer-price__card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 40px 70px -30px rgba(0,0,0,.5);
+    }
+    .offer-price__card--featured:hover{
+      transform:translateY(-10px) scale(1.015);
+      box-shadow:0 70px 90px -36px rgba(0,0,0,.6);
+    }
+
+    /* ---- Plan header ---- */
+    .offer-price__plan{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+    .offer-price__plan-info{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .offer-price__plan-row{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .offer-price__plan-name{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:36px;
+      line-height:49px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-price__badge{
+      display:inline-flex;
+      align-items:center;
+      background:var(--color-accent);
+      color:#FCFCFD;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:12px;
+      line-height:1;
+      letter-spacing:.02em;
+      text-transform:uppercase;
+      padding:8px;
+      border-radius:4px;
+    }
+    .offer-price__plan-desc{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:17px;
+      line-height:1.4;
+      color:var(--color-fg-2);
+      margin:0;
+    }
+    .offer-price__rule{
+      height:2px;
+      width:100%;
+      max-width:276px;
+      background:rgb(217 217 217 / .10);
+      border:none;
+      margin:0;
+    }
+
+    /* ---- Price ---- */
+    .offer-price__price{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .offer-price__amount{
+      display:flex;
+      align-items:flex-start;
+      gap:4px;
+      color:var(--color-fg);
+    }
+    .offer-price__currency{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+    }
+    .offer-price__value{
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:40px;
+      line-height:48px;
+      letter-spacing:-.01em;
+    }
+    .offer-price__per{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg-2);
+      align-self:flex-end;
+      margin-bottom:2px;
+    }
+    .offer-price__note{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:15px;
+      line-height:1.4;
+      color:var(--color-fg-2);
+      margin:0;
+    }
+
+    /* ---- Features ---- */
+    .offer-price__features{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .offer-price__feature{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:17px;
+      line-height:1.35;
+      color:var(--color-fg);
+    }
+    .offer-price__check{
+      flex:0 0 auto;
+      width:24px;
+      height:24px;
+    }
+
+    /* ---- CTA ---- */
+    .offer-price__cta{
+      align-self:flex-start;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg);
+      padding:16px 24px;
+      border:none;
+      cursor:pointer;
+      border-radius:100px;
+      background:linear-gradient(-81deg, var(--color-brand) 5%, color-mix(in srgb, var(--color-brand) 58%, transparent) 103%);
+      box-shadow:0 2px 4px rgba(0,0,0,.25);
+      white-space:nowrap;
+      transition:filter .15s ease, transform .15s ease;
+    }
+    .offer-price__cta:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+
+    /* ---- Entrance reveal (staggered, once on load) ---- */
+    @keyframes offer-price-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-price__head{ animation:offer-price-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-price__card{ animation:offer-price-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-price__card--left{ animation-delay:.12s; }
+    .offer-price__card--featured{ animation-delay:.24s; }
+    .offer-price__card--right{ animation-delay:.36s; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion:reduce){
+      .offer-price__head,.offer-price__card{ animation:none !important; }
+      .offer-price__card{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-price{ padding:56px 20px; }
+      .offer-price__head{ margin-bottom:48px; }
+      .offer-price__title{ font-size:36px; line-height:44px; }
+      .offer-price__sub{ font-size:18px; line-height:26px; }
+      .offer-price__grid{
+        flex-direction:column;
+        align-items:stretch;
+        gap:20px;
+        max-width:520px;
+        margin:0 auto;
+      }
+      .offer-price__card,
+      .offer-price__card--left,
+      .offer-price__card--right,
+      .offer-price__card--featured{
+        flex:none;
+        padding:40px 32px;
+        border:1px solid rgb(119 119 119 / .5);
+        border-radius:24px;
+      }
+      .offer-price__card--featured{
+        border:1.5px solid var(--color-brand);
+      }
+      /* stack cleanly &mdash; no marquee-style overlap; disable scale on hover */
+      .offer-price__card--featured:hover{ transform:translateY(-8px); }
+      .offer-price__rule{ max-width:none; }
+    }
+    @media (max-width:560px){
+      .offer-price{ padding:44px 16px; }
+      .offer-price__title{ font-size:30px; line-height:38px; }
+      .offer-price__card,
+      .offer-price__card--featured{ padding:32px 24px; gap:32px; }
+      .offer-price__plan-name{ font-size:30px; line-height:40px; }
+      .offer-price__value{ font-size:36px; line-height:44px; }
+      .offer-price__cta{ align-self:stretch; text-align:center; }
+    }
+  </style>
+
+  <div class="offer-price__glow" aria-hidden="true"></div>
+
+  <div class="offer-price__inner">
+    <div class="offer-price__head">
+      <h2 class="offer-price__title">Plans &amp; Pricing</h2>
+      <p class="offer-price__sub">No shady charges, no unexpected shocks! Stick to one flat fee, month after month. No money surprises here!</p>
+    </div>
+
+    <div class="offer-price__grid">
+
+      <!-- Standard -->
+      <article class="offer-price__card offer-price__card--left">
+        <div class="offer-price__plan">
+          <div class="offer-price__plan-info">
+            <div class="offer-price__plan-row">
+              <h3 class="offer-price__plan-name">Standard</h3>
+            </div>
+            <p class="offer-price__plan-desc">Experience the excellence of our services with a handful of small projects.</p>
+          </div>
+          <hr class="offer-price__rule" aria-hidden="true">
+          <div class="offer-price__price">
+            <div class="offer-price__amount">
+              <span class="offer-price__currency">$</span>
+              <span class="offer-price__value">999</span>
+              <span class="offer-price__per">/mo</span>
+            </div>
+            <p class="offer-price__note">Pause or cancel anytime.<br>7 days money-back guarantee</p>
+          </div>
+        </div>
+
+        <ul class="offer-price__features">
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One request at a time</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Two weeks design sprint</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited requests &amp; revisions</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Up to 1 meeting per week</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dev ready Figma files</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited Stock Photos</span></li>
+        </ul>
+
+        <button type="button" class="offer-price__cta">Get Started</button>
+      </article>
+
+      <!-- Premium (featured) -->
+      <article class="offer-price__card offer-price__card--featured">
+        <div class="offer-price__plan">
+          <div class="offer-price__plan-info">
+            <div class="offer-price__plan-row">
+              <h3 class="offer-price__plan-name">Premium</h3>
+              <span class="offer-price__badge">Popular</span>
+            </div>
+            <p class="offer-price__plan-desc">Ideal for burgeoning startups seeking continuous design assistance.</p>
+          </div>
+          <hr class="offer-price__rule" aria-hidden="true">
+          <div class="offer-price__price">
+            <div class="offer-price__amount">
+              <span class="offer-price__currency">$</span>
+              <span class="offer-price__value">2,999</span>
+              <span class="offer-price__per">/mo</span>
+            </div>
+            <p class="offer-price__note">Pause or cancel anytime.<br>7 days money-back guarantee</p>
+          </div>
+        </div>
+
+        <ul class="offer-price__features">
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One request at a time</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3-5 business days delivery</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited requests &amp; revisions</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Up to 1 meeting per week</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dev ready Figma files</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited Stock Photos</span></li>
+        </ul>
+
+        <button type="button" class="offer-price__cta">Get Started</button>
+      </article>
+
+      <!-- Premium + -->
+      <article class="offer-price__card offer-price__card--right">
+        <div class="offer-price__plan">
+          <div class="offer-price__plan-info">
+            <div class="offer-price__plan-row">
+              <h3 class="offer-price__plan-name">Premium +</h3>
+            </div>
+            <p class="offer-price__plan-desc">Ideal choice for agencies that are committed to providing top-notch service to their clients.</p>
+          </div>
+          <hr class="offer-price__rule" aria-hidden="true">
+          <div class="offer-price__price">
+            <div class="offer-price__amount">
+              <span class="offer-price__currency">$</span>
+              <span class="offer-price__value">3,499</span>
+              <span class="offer-price__per">/mo</span>
+            </div>
+            <p class="offer-price__note">Pause or cancel anytime.<br>7 days money-back guarantee</p>
+          </div>
+        </div>
+
+        <ul class="offer-price__features">
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Two request at a time</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3-5 business days delivery</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited requests &amp; revisions</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Flexible weekly meetings</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dev ready Figma files</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited Stock Photos</span></li>
+        </ul>
+
+        <button type="button" class="offer-price__cta">Get Started</button>
+      </article>
+
+    </div>
+  </div>
+</section>

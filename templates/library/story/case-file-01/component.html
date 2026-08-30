@@ -1,0 +1,132 @@
+<section class="cfstory" aria-label="Founder case file">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+    .cfstory{
+      --cf-paper:#F4F0E4; --cf-paper-ink:#26251F; --cf-paper-sub:#57544A; --cf-paper-line:#D8D2C0;
+      --cf-mono:ui-monospace,'Courier New',monospace; --cf-approve:#2F7D32;
+      position:relative; overflow:hidden; isolation:isolate;
+      background:var(--color-ink-2); color:var(--color-fg);
+      font-family:var(--font-sans); padding:110px 40px;
+    }
+    .cfstory *{ box-sizing:border-box; }
+    .cfstory__inner{ max-width:1180px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:26px; }
+
+    .cfstory__eyebrow{
+      display:inline-flex; align-items:center; gap:.6em;
+      font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--color-brand-bright); background:color-mix(in srgb, var(--color-brand) 8%, transparent);
+      border:1px solid color-mix(in srgb, var(--color-brand) 22%, transparent);
+      border-radius:100px; padding:8px 16px;
+      animation:cfstory-up .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .cfstory__eyebrow i{ width:7px; height:7px; border-radius:50%; background:var(--color-brand); box-shadow:0 0 8px var(--color-brand); }
+    .cfstory__title{
+      font-family:var(--font-display); font-weight:700;
+      font-size:clamp(30px,4vw,46px); line-height:1.12; letter-spacing:-.02em;
+      text-align:center; margin:0; max-width:860px;
+      animation:cfstory-up .7s .08s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .cfstory__title em{ font-style:normal; color:var(--color-fg-3); display:block; font-size:.62em; font-weight:500; margin-top:10px; letter-spacing:0; }
+
+    .cfstory__doc{
+      width:100%; max-width:760px; background:var(--cf-paper); color:var(--cf-paper-ink);
+      border-radius:6px; padding:46px 44px; position:relative; text-align:left;
+      box-shadow:0 40px 80px -30px rgb(0 0 0 / .8);
+      animation:cfstory-up .8s .18s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .cfstory__clip{
+      position:absolute; top:-14px; right:44px; width:20px; height:56px;
+      border:3px solid #B9B3A1; border-bottom:none; border-radius:10px 10px 0 0;
+    }
+    .cfstory__cap{
+      display:inline-block; font-family:var(--cf-mono); font-size:12px; letter-spacing:.1em;
+      background:#E7E3D6; padding:6px 12px; border-radius:3px; margin:0 0 26px;
+    }
+    .cfstory__block{ border-left:2px solid var(--cf-paper-line); padding-left:18px; margin-bottom:24px; }
+    .cfstory__block:last-of-type{ margin-bottom:12px; }
+    .cfstory__lbl{ font-family:var(--cf-mono); color:var(--color-brand); font-size:12px; font-weight:700; letter-spacing:.04em; }
+    .cfstory__block h3{ font-family:var(--font-display); font-size:19px; font-weight:700; margin:6px 0 8px; }
+    .cfstory__block p{ color:var(--cf-paper-sub); font-size:14.5px; line-height:1.6; margin:0; }
+    .cfstory__stats{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .cfstory__stats span{ background:#E7E3D6; border-radius:100px; padding:8px 14px; font-size:12.5px; font-weight:600; }
+    .cfstory__stamp{
+      position:absolute; bottom:36px; right:38px;
+      color:var(--cf-approve); border:2px solid var(--cf-approve); border-radius:6px;
+      padding:6px 12px; font-family:var(--cf-mono); font-weight:700; font-size:14px;
+      transform:rotate(-6deg); opacity:.82;
+    }
+
+    .cfstory__cta{
+      display:inline-flex; align-items:center; gap:.6em; margin-top:8px;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:#fff; font-weight:700; font-size:16px; border-radius:100px; padding:15px 28px;
+      text-decoration:none; box-shadow:0 30px 50px rgb(0 0 0 / .35);
+      transition:transform .18s ease, filter .2s ease;
+      animation:cfstory-up .7s .3s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .cfstory__cta:hover{ transform:translateY(-2px); filter:brightness(1.06); }
+    .cfstory__cta svg{ transition:transform .18s ease; }
+    .cfstory__cta:hover svg{ transform:translateX(3px); }
+    .cfstory__fine{
+      color:var(--color-fg-3); font-size:13px; text-align:center; margin:0;
+      animation:cfstory-up .7s .36s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    @keyframes cfstory-up{ from{ opacity:0; transform:translateY(18px);} to{ opacity:1; transform:translateY(0);} }
+
+    @media (max-width:1000px){
+      .cfstory{ padding:80px 28px; }
+      .cfstory__doc{ padding:38px 30px; }
+    }
+    @media (max-width:600px){
+      .cfstory{ padding:64px 18px; }
+      .cfstory__doc{ padding:30px 20px; }
+      .cfstory__clip{ right:24px; }
+      .cfstory__stamp{ position:static; display:inline-block; margin-top:16px; transform:rotate(-3deg); }
+    }
+    @media (prefers-reduced-motion:reduce){
+      .cfstory *, .cfstory *::before, .cfstory *::after{ animation:none !important; transition:none !important; }
+    }
+  </style>
+
+  <div class="cfstory__inner">
+    <span class="cfstory__eyebrow"><i></i>Case file #001</span>
+    <h2 class="cfstory__title">The first customer was the founder<em>here's what happened when it met the real world</em></h2>
+
+    <article class="cfstory__doc">
+      <span class="cfstory__clip" aria-hidden="true"></span>
+      <span class="cfstory__cap">CASE FILE — PROJECTS #001 &amp; #002</span>
+      <div class="cfstory__block">
+        <span class="cfstory__lbl">// BEFORE</span>
+        <h3>The same wall as everyone else</h3>
+        <p>The founder wanted what every customer wants: a real result, live and working. And he got stuck exactly where everyone gets stuck — half-finished drafts, tool-hopping marathons, guesswork. The 80% wall, in person.</p>
+      </div>
+      <div class="cfstory__block">
+        <span class="cfstory__lbl">// THE BUILD</span>
+        <h3>So he built the missing machine</h3>
+        <p>Instead of buying another point tool, he built the system that didn't exist — one pipeline for the whole job. Then he pointed it at two real projects. Not test data. Real work, intended to ship.</p>
+      </div>
+      <div class="cfstory__block">
+        <span class="cfstory__lbl">// THE VERDICT</span>
+        <h3>Two projects in. Two approved.</h3>
+        <p>Both came out the other end finished. Both shipped on the first attempt — no rejections, no resubmits, no back-and-forth. They're live right now.</p>
+      </div>
+      <div class="cfstory__stats">
+        <span>2 / 2 approved first try</span><span>Hours, not months</span><span>Live today</span>
+      </div>
+      <span class="cfstory__stamp">APPROVED ×2</span>
+    </article>
+
+    <a class="cfstory__cta" href="#pricing">Get results like these
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <p class="cfstory__fine">"Like these" — results aren't guaranteed. The system that produced them is exactly what you're getting.</p>
+  </div>
+</section>

@@ -1,0 +1,316 @@
+<section class="offer-hero" aria-label="Hero">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-hero{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:60px;
+      padding:32px 40px 120px;
+      isolation:isolate;
+    }
+
+    /* Background image overlay */
+    .offer-hero__bg{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      opacity:.2;
+      pointer-events:none;
+      z-index:0;
+    }
+    /* Ambient color glows (from the Figma "Red"/"Blue" blurred blobs) */
+    .offer-hero__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      filter:blur(128px);
+    }
+    .offer-hero__glow--red{
+      left:9%; right:9%; top:640px; height:442px;
+      background:linear-gradient(180deg, rgba(255,0,36,.55) 9%, color-mix(in srgb, var(--color-brand) 0%, transparent) 100%);
+      mix-blend-mode:screen;
+    }
+    .offer-hero__glow--blue{
+      left:9%; right:9%; bottom:-120px; height:520px;
+      background:linear-gradient(180deg, rgba(188,244,248,0) 9%, rgba(2,210,223,.35) 100%);
+      mix-blend-mode:screen;
+    }
+
+    .offer-hero > *:not(.offer-hero__bg):not(.offer-hero__glow){ position:relative; z-index:1; }
+
+    /* ---- Text block ---- */
+    .offer-hero__text{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:32px;
+      text-align:center;
+      max-width:100%;
+    }
+    .offer-hero__headings{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+    }
+    .offer-hero__h1{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:64px;
+      line-height:80px;
+      color:var(--color-fg);
+      max-width:945px;
+      margin:0;
+    }
+    .offer-hero__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:36px;
+      line-height:49px;
+      color:var(--color-fg-2);
+      max-width:791px;
+      margin:0;
+    }
+
+    /* ---- CTA ---- */
+    .offer-hero__cta{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:24px;
+    }
+    .offer-hero__btn-filled{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg);
+      padding:16px 24px;
+      border:none;
+      cursor:pointer;
+      border-radius:100px;
+      background:linear-gradient(-79deg, var(--color-brand) 5%, color-mix(in srgb, var(--color-brand) 58%, transparent) 103%);
+      box-shadow:0 2px 4px rgba(0,0,0,.25);
+      white-space:nowrap;
+      transition:filter .15s ease;
+    }
+    .offer-hero__btn-filled:hover{ filter:brightness(1.08); }
+    .offer-hero__slots{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+    }
+    .offer-hero__slots img{ width:24px; height:24px; }
+    .offer-hero__slots span{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:#fff;
+      white-space:nowrap;
+    }
+
+    /* ---- Carousel panel ---- */
+    .offer-hero__carousel{
+      position:relative;
+      border:1.5px solid var(--color-brand);
+      border-radius:24px;
+      overflow:hidden;
+      padding:24px 0 60px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:60px;
+      max-width:100%;
+      background:linear-gradient(180deg, rgba(213,213,213,.06), rgba(60,60,66,.10));
+    }
+    .offer-hero__rows{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+      width:100%;
+    }
+    .offer-hero__row{
+      position:relative;
+      height:280px;
+      width:100%;
+      max-width:100%;
+      overflow:hidden;
+      /* soft fade at both edges so the marquee melts in/out */
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+      mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+    }
+    .offer-hero__track{
+      display:flex;
+      gap:72px;
+      height:280px;
+      width:max-content;
+      will-change:transform;
+    }
+    /* auto-scrolling marquee &mdash; alternating direction + varied speed per row */
+    .offer-hero__track--a{ animation:offer-marquee-l 44s linear infinite; }
+    .offer-hero__track--b{ animation:offer-marquee-r 56s linear infinite; }
+    .offer-hero__track--c{ animation:offer-marquee-l 50s linear infinite; }
+    /* pause when the visitor hovers a row */
+    .offer-hero__row:hover .offer-hero__track{ animation-play-state:paused; }
+    @keyframes offer-marquee-l{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    @keyframes offer-marquee-r{ from{transform:translateX(-50%);} to{transform:translateX(0);} }
+
+    .offer-hero__card{
+      position:relative;
+      width:346px;
+      height:256px;
+      margin-top:24px;
+      flex:0 0 auto;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:0 -2px 31px rgba(0,0,0,.14),0 -.576px 11.3px rgba(0,0,0,.08),
+                 0 -.216px 5.5px rgba(0,0,0,.06),0 -.045px 2.7px rgba(0,0,0,.06),
+                 0 .021px 1.1px rgba(0,0,0,.05);
+      background:var(--color-panel-2);
+      transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease;
+    }
+    .offer-hero__card:hover{
+      transform:translateY(-6px) scale(1.015);
+      box-shadow:0 18px 48px rgba(0,0,0,.35);
+    }
+    .offer-hero__card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:top center;
+      display:block;
+    }
+
+    .offer-hero__btn-vibrant{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg);
+      padding:16px 24px;
+      border:none;
+      cursor:pointer;
+      border-radius:100px;
+      background:rgba(120,120,128,.35);
+      backdrop-filter:blur(8px);
+      white-space:nowrap;
+      transition:background .15s ease;
+    }
+    .offer-hero__btn-vibrant:hover{ background:rgba(150,150,160,.5); }
+
+    /* ---- Entrance reveal (plays once on load, staggered) ---- */
+    @keyframes offer-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-hero__text{ animation:offer-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-hero__carousel{ animation:offer-rise .8s cubic-bezier(.2,.7,.2,1) .12s both; }
+
+    /* ---- Accessibility: honour reduced-motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .offer-hero__track{ animation:none !important; }
+      .offer-hero__text,.offer-hero__carousel{ animation:none !important; }
+      .offer-hero__card{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-hero{ padding:24px 20px 80px; gap:40px; }
+      .offer-hero__h1{ font-size:44px; line-height:52px; }
+      .offer-hero__sub{ font-size:24px; line-height:34px; }
+      .offer-hero__row{ height:220px; }
+      .offer-hero__track{ height:220px; gap:40px; }
+      .offer-hero__card{ width:280px; height:200px; }
+    }
+    @media (max-width:560px){
+      .offer-hero{ gap:32px; padding:20px 16px 64px; }
+      .offer-hero__h1{ font-size:32px; line-height:40px; }
+      .offer-hero__sub{ font-size:18px; line-height:26px; }
+      .offer-hero__carousel{ gap:32px; padding:20px 0 40px; }
+      .offer-hero__rows{ gap:16px; }
+      .offer-hero__card{ width:220px; height:160px; }
+      .offer-hero__row{ height:180px; }
+      .offer-hero__track{ height:180px; gap:24px; }
+    }
+  </style>
+
+  <img class="offer-hero__bg" src="images/hero-bg.png" alt="" width="1440" height="1762" aria-hidden="true">
+  <div class="offer-hero__glow offer-hero__glow--red" aria-hidden="true"></div>
+  <div class="offer-hero__glow offer-hero__glow--blue" aria-hidden="true"></div>
+
+  <!-- Text -->
+  <div class="offer-hero__text">
+    <div class="offer-hero__headings">
+      <h1 class="offer-hero__h1">One fixed fee a month gets you unlimited design goodness.</h1>
+      <p class="offer-hero__sub">Feel free to ask for changes a bazillion times &mdash;we&rsquo;ve got you covered!</p>
+    </div>
+    <div class="offer-hero__cta">
+      <button type="button" class="offer-hero__btn-filled">Book 15-min call</button>
+      <div class="offer-hero__slots">
+        <img src="images/sandclock.svg" alt="" width="24" height="24" aria-hidden="true">
+        <span>2 slots remaining</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carousel -->
+  <div class="offer-hero__carousel">
+    <div class="offer-hero__rows">
+      <div class="offer-hero__row">
+        <div class="offer-hero__track offer-hero__track--a">
+          <div class="offer-hero__card"><img src="images/pic-0.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="images/pic-1.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="images/pic-2.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="images/pic-3.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-0.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-1.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-2.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-3.png" alt="" width="346" height="256"></div>
+        </div>
+      </div>
+      <div class="offer-hero__row">
+        <div class="offer-hero__track offer-hero__track--b">
+          <div class="offer-hero__card"><img src="images/pic-4.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="images/pic-5.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="images/pic-6.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="images/pic-7.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-4.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-5.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-6.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-7.png" alt="" width="346" height="256"></div>
+        </div>
+      </div>
+      <div class="offer-hero__row">
+        <div class="offer-hero__track offer-hero__track--c">
+          <div class="offer-hero__card"><img src="images/pic-8.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="images/pic-9.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="images/pic-10.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="images/pic-11.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-8.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-9.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-10.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="images/pic-11.png" alt="" width="346" height="256"></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="offer-hero__btn-vibrant">View recent works</button>
+  </div>
+</section>

@@ -1,0 +1,289 @@
+<section class="hero4" aria-label="Hero">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    /* ---------- Band ---------- */
+    .hero4{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      font-family:var(--font-sans);
+      color:var(--color-fg);
+      padding:96px 40px 88px;
+      display:flex;
+      justify-content:center;
+      /* signature vibrant gradient &mdash; light at top, saturated brand→accent below */
+      background:
+        radial-gradient(80% 62% at 13% 52%, color-mix(in srgb, var(--color-accent) 62%, transparent) 0%, transparent 58%),
+        radial-gradient(84% 66% at 90% 44%, color-mix(in srgb, var(--color-brand) 70%, transparent) 0%, transparent 58%),
+        radial-gradient(120% 70% at 50% 128%, color-mix(in srgb, var(--color-brand) 88%, var(--color-accent)) 0%, transparent 60%),
+        linear-gradient(180deg,
+          var(--color-panel) 0%,
+          color-mix(in srgb, var(--color-brand) 10%, var(--color-panel)) 42%,
+          color-mix(in srgb, var(--color-brand) 58%, var(--color-accent)) 100%);
+    }
+
+    /* floating soft glow blobs (decorative, excluded from flow) */
+    .hero4__blob{
+      position:absolute;
+      z-index:0;
+      border-radius:50%;
+      filter:blur(90px);
+      opacity:.5;
+      pointer-events:none;
+    }
+    .hero4__blob--a{
+      left:-8%; top:18%; width:46vw; max-width:620px; aspect-ratio:1.6/1;
+      background:radial-gradient(circle, color-mix(in srgb, var(--color-accent-bright) 75%, transparent), transparent 70%);
+      animation:hero4-float-a 16s ease-in-out infinite;
+    }
+    .hero4__blob--b{
+      right:-6%; top:4%; width:42vw; max-width:560px; aspect-ratio:1.4/1;
+      background:radial-gradient(circle, color-mix(in srgb, var(--color-brand-bright) 80%, transparent), transparent 70%);
+      animation:hero4-float-b 19s ease-in-out infinite;
+    }
+
+    .hero4 > *:not(.hero4__blob){ position:relative; z-index:1; }
+
+    .hero4__inner{
+      width:100%;
+      max-width:1200px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:44px;
+    }
+
+    /* ---------- Badge ---------- */
+    .hero4__badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:20px;
+      letter-spacing:-.4px;
+      line-height:1;
+      background-image:linear-gradient(-83deg,
+        var(--color-brand) 0%,
+        color-mix(in srgb, var(--color-brand) 50%, var(--color-accent)) 50%,
+        var(--color-accent) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .hero4__badge svg{ width:14px; height:14px; color:var(--color-accent); }
+
+    /* ---------- Headline ---------- */
+    .hero4__title{
+      margin:0;
+      max-width:700px;
+      text-align:center;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:66px;
+      line-height:1.03;
+      letter-spacing:-2.4px;
+      color:var(--color-fg);
+    }
+
+    /* ---------- Prompt-bar CTA ---------- */
+    .hero4__prompt{
+      width:100%;
+      max-width:800px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:14px 14px 14px 18px;
+      border-radius:30px;
+      background:var(--color-panel);
+      border:1px solid var(--color-line);
+      box-shadow:0 1px 4px rgb(40 44 75 / .05),
+                 0 34px 80px color-mix(in srgb, var(--color-brand) 20%, transparent);
+      transition:box-shadow .3s ease, transform .3s cubic-bezier(.2,.7,.2,1);
+    }
+    .hero4__prompt:hover{
+      transform:translateY(-2px);
+      box-shadow:0 1px 4px rgb(40 44 75 / .05),
+                 0 40px 90px color-mix(in srgb, var(--color-brand) 28%, transparent);
+    }
+    .hero4__ai{
+      flex:0 0 auto;
+      display:grid;
+      place-items:center;
+      width:44px; height:44px;
+      border-radius:12px;
+      color:var(--color-brand);
+      background:linear-gradient(135deg,
+        color-mix(in srgb, var(--color-accent) 16%, transparent),
+        color-mix(in srgb, var(--color-brand) 16%, transparent));
+    }
+    .hero4__ai svg{ width:24px; height:24px; }
+    .hero4__field{
+      flex:1 1 auto;
+      min-width:0;
+      border:none;
+      outline:none;
+      background:transparent;
+      font-family:var(--font-sans);
+      font-size:19px;
+      font-weight:500;
+      color:var(--color-fg);
+    }
+    .hero4__field::placeholder{ color:var(--color-fg-3); }
+    .hero4__btn{
+      flex:0 0 auto;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      cursor:pointer;
+      border:none;
+      border-radius:100px;
+      padding:14px 22px;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:19px;
+      line-height:1;
+      letter-spacing:-.1px;
+      color:var(--color-ink);
+      background:linear-gradient(105deg,
+        var(--color-accent-bright) 0%,
+        var(--color-brand) 55%,
+        var(--color-brand-bright) 100%);
+      box-shadow:0 12px 24px color-mix(in srgb, var(--color-brand) 35%, transparent);
+      transition:filter .15s ease, transform .15s ease;
+    }
+    .hero4__btn svg{ width:20px; height:20px; }
+    .hero4__btn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+    .hero4__btn:active{ transform:translateY(0); }
+
+    /* ---------- Trust row ---------- */
+    .hero4__trust{
+      margin-top:26px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:20px;
+      width:100%;
+    }
+    .hero4__trust-label{
+      margin:0;
+      font-size:15px;
+      font-weight:500;
+      color:color-mix(in srgb, var(--color-ink) 88%, transparent);
+    }
+    .hero4__trust-label b{ color:var(--color-ink); font-weight:700; }
+    .hero4__logos{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      align-items:center;
+      gap:18px 44px;
+    }
+    .hero4__logo{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:22px;
+      letter-spacing:-.3px;
+      color:color-mix(in srgb, var(--color-ink) 82%, transparent);
+      transition:color .2s ease, transform .2s ease;
+    }
+    .hero4__logo--spaced{ text-transform:uppercase; letter-spacing:3px; font-size:16px; font-weight:500; }
+    .hero4__logo--italic{ font-style:italic; font-weight:700; }
+    .hero4__logo:hover{ color:var(--color-ink); transform:translateY(-2px); }
+
+    /* ---------- Entrance reveal (on-load, staggered, ends visible) ---------- */
+    @keyframes hero4-rise{
+      from{ opacity:0; transform:translateY(26px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .hero4__badge { animation:hero4-rise .6s cubic-bezier(.2,.7,.2,1) .02s both; }
+    .hero4__title { animation:hero4-rise .7s cubic-bezier(.2,.7,.2,1) .10s both; }
+    .hero4__prompt{ animation:hero4-rise .7s cubic-bezier(.2,.7,.2,1) .20s both; }
+    .hero4__trust { animation:hero4-rise .7s cubic-bezier(.2,.7,.2,1) .30s both; }
+
+    @keyframes hero4-float-a{
+      0%,100%{ transform:translate(0,0) scale(1); }
+      50%{ transform:translate(4%,-6%) scale(1.08); }
+    }
+    @keyframes hero4-float-b{
+      0%,100%{ transform:translate(0,0) scale(1); }
+      50%{ transform:translate(-5%,5%) scale(1.06); }
+    }
+
+    /* ---------- Accessibility ---------- */
+    @media (prefers-reduced-motion:reduce){
+      .hero4 *{ animation:none !important; transition:none !important; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:1000px){
+      .hero4{ padding:72px 24px 72px; }
+      .hero4__inner{ gap:36px; }
+      .hero4__title{ font-size:46px; letter-spacing:-1.6px; max-width:560px; }
+      .hero4__badge{ font-size:18px; }
+    }
+    @media (max-width:600px){
+      .hero4{ padding:56px 16px 60px; }
+      .hero4__inner{ gap:30px; }
+      .hero4__title{ font-size:33px; letter-spacing:-1px; max-width:100%; }
+      .hero4__badge{ font-size:16px; }
+      .hero4__prompt{
+        flex-direction:column;
+        align-items:stretch;
+        gap:12px;
+        padding:14px;
+        border-radius:22px;
+      }
+      .hero4__ai{ display:none; }
+      .hero4__field{ font-size:17px; padding:2px 4px; }
+      .hero4__btn{ justify-content:center; width:100%; font-size:17px; padding:15px 22px; }
+      .hero4__logo{ font-size:18px; }
+      .hero4__logo--spaced{ font-size:13px; }
+    }
+  </style>
+
+  <span class="hero4__blob hero4__blob--a" aria-hidden="true"></span>
+  <span class="hero4__blob hero4__blob--b" aria-hidden="true"></span>
+
+  <div class="hero4__inner">
+    <p class="hero4__badge">
+      Announcing Framer AI
+      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h7M6 3l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </p>
+
+    <h1 class="hero4__title">Start your dream site with AI. Zero code, maximum speed.</h1>
+
+    <form class="hero4__prompt" onsubmit="return false" aria-label="Describe your site">
+      <span class="hero4__ai" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5c.6 4.9 2.6 6.9 7.5 7.5-4.9.6-6.9 2.6-7.5 7.5-.6-4.9-2.6-6.9-7.5-7.5 4.9-.6 6.9-2.6 7.5-7.5Z" fill="currentColor"/><path d="M18.5 15c.24 1.9 1 2.66 2.9 2.9-1.9.24-2.66 1-2.9 2.9-.24-1.9-1-2.66-2.9-2.9 1.9-.24 2.66-1 2.9-2.9Z" fill="currentColor" opacity=".65"/></svg>
+      </span>
+      <input class="hero4__field" type="text" placeholder="An iOS to-do app startup called Magic" aria-label="Describe your site">
+      <button type="submit" class="hero4__btn">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5c.6 4.9 2.6 6.9 7.5 7.5-4.9.6-6.9 2.6-7.5 7.5-.6-4.9-2.6-6.9-7.5-7.5 4.9-.6 6.9-2.6 7.5-7.5Z" fill="currentColor"/></svg>
+        Start with AI
+      </button>
+    </form>
+
+    <div class="hero4__trust">
+      <p class="hero4__trust-label">Large <b>businesses</b> already run their site on Framer</p>
+      <div class="hero4__logos">
+        <span class="hero4__logo">MessageBird</span>
+        <span class="hero4__logo">rarify</span>
+        <span class="hero4__logo">zapier</span>
+        <span class="hero4__logo hero4__logo--spaced">Superhuman</span>
+        <span class="hero4__logo">LottieFiles</span>
+        <span class="hero4__logo hero4__logo--italic">dribbble</span>
+        <span class="hero4__logo hero4__logo--spaced">Mr Marvis</span>
+        <span class="hero4__logo hero4__logo--spaced">Hodinkee</span>
+      </div>
+    </div>
+  </div>
+</section>

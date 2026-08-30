@@ -1,0 +1,344 @@
+<section class="hiw2" aria-label="How it works">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .hiw2{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:88px 40px 96px;
+    }
+    .hiw2 *{ box-sizing:border-box; }
+
+    /* Soft brand glow behind the header &mdash; decorative, kept out of flow */
+    .hiw2__glow{
+      position:absolute;
+      left:50%;
+      top:-180px;
+      width:1100px;
+      max-width:130%;
+      height:520px;
+      transform:translateX(-50%);
+      background:radial-gradient(ellipse at 50% 0%,
+        color-mix(in srgb, var(--color-brand) 14%, transparent) 0%,
+        color-mix(in srgb, var(--color-brand) 5%, transparent) 42%,
+        transparent 72%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .hiw2__inner{
+      position:relative;
+      z-index:1;
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    /* ---- Header ---- */
+    .hiw2__head{
+      max-width:760px;
+      margin:0 auto 72px;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:18px;
+    }
+    .hiw2__eyebrow{
+      display:inline-block;
+      padding:7px 18px;
+      border-radius:100px;
+      background:linear-gradient(94deg, var(--color-panel-2) 0%, color-mix(in srgb, var(--color-brand) 22%, var(--color-panel-2)) 100%);
+      color:var(--color-brand);
+      font-weight:700;
+      font-size:.8125rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      line-height:1;
+    }
+    .hiw2__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
+      line-height:1.06;
+      letter-spacing:-0.5px;
+      color:var(--color-fg);
+    }
+    .hiw2__sub{
+      margin:0;
+      max-width:620px;
+      font-size:clamp(1.0625rem, 1rem + .35vw, 1.25rem);
+      line-height:1.55;
+      color:var(--color-fg-2);
+    }
+
+    /* ---- Steps row ---- */
+    .hiw2__steps{
+      position:relative;
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:32px;
+    }
+    /* Dashed connector behind the badges. Badge center sits at 56px from the
+       top of each step; the line is drawn across the middle third of the row. */
+    .hiw2__steps::before{
+      content:"";
+      position:absolute;
+      top:56px;
+      left:16.6667%;
+      right:16.6667%;
+      height:0;
+      border-top:2px dashed var(--color-line-2);
+      transform:translateY(-1px);
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .hiw2__step{
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      padding:0 8px;
+    }
+
+    /* Numbered circular badge */
+    .hiw2__badge{
+      position:relative;
+      flex:none;
+      width:112px;
+      height:112px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:var(--color-panel);
+      border:2px solid var(--color-line-2);
+      box-shadow:0 18px 34px rgba(168,22,75,.10);
+      transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
+    }
+    /* Brand-colored ring */
+    .hiw2__badge::before{
+      content:"";
+      position:absolute;
+      inset:8px;
+      border-radius:50%;
+      border:2px solid color-mix(in srgb, var(--color-brand) 45%, transparent);
+      transition:border-color .35s ease;
+    }
+    .hiw2__num{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:2.25rem;
+      line-height:1;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .hiw2__step:hover .hiw2__badge{
+      transform:translateY(-4px);
+      box-shadow:0 26px 44px rgba(168,22,75,.18);
+      border-color:color-mix(in srgb, var(--color-brand) 30%, var(--color-line-2));
+    }
+    .hiw2__step:hover .hiw2__badge::before{
+      border-color:var(--color-brand);
+    }
+
+    /* Icon chip under the badge */
+    .hiw2__icon{
+      margin-top:22px;
+      width:52px;
+      height:52px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(180deg, var(--color-panel-2) 0%, color-mix(in srgb, var(--color-brand) 8%, var(--color-panel-2)) 100%);
+      color:var(--color-brand);
+      border:1px solid var(--color-line);
+    }
+    .hiw2__icon svg{ width:26px; height:26px; }
+
+    .hiw2__step-title{
+      margin:20px 0 0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:1.375rem;
+      line-height:1.25;
+      color:var(--color-fg);
+    }
+    .hiw2__step-desc{
+      margin:10px 0 0;
+      max-width:300px;
+      font-size:1rem;
+      line-height:1.55;
+      color:var(--color-fg-2);
+    }
+
+    /* ---- Entrance reveal (staggered, on load, ends visible) ---- */
+    @keyframes hiw2-rise{
+      from{ opacity:0; transform:translateY(24px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .hiw2__eyebrow,
+    .hiw2__title,
+    .hiw2__sub,
+    .hiw2__step{
+      animation:hiw2-rise .7s cubic-bezier(.22,.61,.36,1) both;
+    }
+    .hiw2__eyebrow{ animation-delay:.02s; }
+    .hiw2__title{ animation-delay:.08s; }
+    .hiw2__sub{ animation-delay:.16s; }
+    .hiw2__step:nth-child(1){ animation-delay:.30s; }
+    .hiw2__step:nth-child(2){ animation-delay:.44s; }
+    .hiw2__step:nth-child(3){ animation-delay:.58s; }
+    /* Connector grows in after the badges land */
+    @keyframes hiw2-draw{
+      from{ opacity:0; }
+      to{ opacity:1; }
+    }
+    .hiw2__steps::before{ animation:hiw2-draw .8s ease .66s both; }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .hiw2{ padding:72px 28px 80px; }
+      .hiw2__head{ margin-bottom:56px; }
+      .hiw2__steps{ gap:24px; }
+      .hiw2__badge{ width:96px; height:96px; }
+      .hiw2__num{ font-size:2rem; }
+      .hiw2__steps::before{ top:48px; }
+    }
+
+    /* Stack vertically &mdash; connector becomes a vertical dashed line down the
+       left of the badges. */
+    @media (max-width:820px){
+      .hiw2__steps{
+        grid-template-columns:1fr;
+        gap:40px;
+        max-width:420px;
+        margin:0 auto;
+      }
+      .hiw2__steps::before{
+        top:0;
+        bottom:0;
+        left:calc(50% - 168px);
+        right:auto;
+        width:0;
+        height:auto;
+        border-top:0;
+        border-left:2px dashed var(--color-line-2);
+        transform:none;
+      }
+      .hiw2__step{
+        flex-direction:row;
+        text-align:left;
+        align-items:flex-start;
+        gap:22px;
+        padding:0;
+      }
+      .hiw2__badge{ width:84px; height:84px; }
+      .hiw2__num{ font-size:1.75rem; }
+      .hiw2__icon{ display:none; }
+      .hiw2__step-copy{ padding-top:8px; }
+      .hiw2__step-title{ margin-top:0; }
+      .hiw2__step-desc{ max-width:none; }
+    }
+
+    @media (max-width:520px){
+      .hiw2{ padding:56px 20px 64px; }
+      .hiw2__head{ gap:14px; margin-bottom:44px; }
+      .hiw2__steps{ gap:32px; }
+      .hiw2__steps::before{ left:42px; }
+      .hiw2__step{ gap:18px; }
+      .hiw2__badge{ width:80px; height:80px; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .hiw2__eyebrow,.hiw2__title,.hiw2__sub,.hiw2__step,.hiw2__steps::before{
+        animation:none;
+      }
+      .hiw2__badge{ transition:none; }
+      .hiw2__badge::before{ transition:none; }
+    }
+  </style>
+
+  <div class="hiw2__glow" aria-hidden="true"></div>
+
+  <div class="hiw2__inner">
+    <div class="hiw2__head">
+      <span class="hiw2__eyebrow">How it works</span>
+      <h2 class="hiw2__title">Up and running in three simple steps</h2>
+      <p class="hiw2__sub">No lengthy setup, no guesswork. Go from sign-up to results in an afternoon.</p>
+    </div>
+
+    <div class="hiw2__steps">
+
+      <!-- Step 1 &mdash; Create account -->
+      <div class="hiw2__step">
+        <div class="hiw2__badge">
+          <span class="hiw2__num">1</span>
+        </div>
+        <span class="hiw2__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M19 8v6M22 11h-6"/>
+          </svg>
+        </span>
+        <div class="hiw2__step-copy">
+          <h3 class="hiw2__step-title">Create your account</h3>
+          <p class="hiw2__step-desc">Sign up in under a minute&mdash;no credit card required to get started.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 &mdash; Configure -->
+      <div class="hiw2__step">
+        <div class="hiw2__badge">
+          <span class="hiw2__num">2</span>
+        </div>
+        <span class="hiw2__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+            <circle cx="12" cy="12" r="3.4"/>
+          </svg>
+        </span>
+        <div class="hiw2__step-copy">
+          <h3 class="hiw2__step-title">Set it up your way</h3>
+          <p class="hiw2__step-desc">Connect your tools and tailor the workspace to match how your team works.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 &mdash; Launch -->
+      <div class="hiw2__step">
+        <div class="hiw2__badge">
+          <span class="hiw2__num">3</span>
+        </div>
+        <span class="hiw2__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2c.9-.9.9-2.3 0-3.2a2.24 2.24 0 0 0-3 0Z"/>
+            <path d="M9 12c1.5-4 4-8 11-8 0 7-4 9.5-8 11"/>
+            <path d="M9 12 5.5 11 3 13.5 9 15v3l2.5-2.5L12 15"/>
+            <circle cx="15" cy="9" r="1.4"/>
+          </svg>
+        </span>
+        <div class="hiw2__step-copy">
+          <h3 class="hiw2__step-title">Launch and grow</h3>
+          <p class="hiw2__step-desc">Go live with confidence and watch the results roll in from day one.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

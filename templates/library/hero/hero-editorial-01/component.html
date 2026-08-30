@@ -1,0 +1,164 @@
+<section class="edhero" aria-label="Hero">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+    .edhero{
+      position:relative; overflow:hidden; isolation:isolate;
+      background:var(--color-ink); color:var(--color-fg);
+      font-family:var(--font-sans); padding:96px 40px 100px;
+    }
+    .edhero *{ box-sizing:border-box; }
+    .edhero__inner{
+      max-width:1220px; margin:0 auto;
+      display:grid; grid-template-columns:1.05fr .95fr; gap:64px; align-items:center;
+    }
+
+    .edhero__kick{
+      display:inline-flex; align-items:center; gap:.6em; width:fit-content;
+      font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--color-brand); background:var(--color-panel-2);
+      border:1px solid var(--color-line); border-radius:100px; padding:8px 16px;
+      animation:edhero-up .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .edhero__kick i{ width:7px; height:7px; border-radius:50%; background:var(--color-brand); }
+    .edhero__title{
+      font-family:var(--font-display); font-weight:700;
+      font-size:clamp(34px,4.6vw,58px); line-height:1.08; letter-spacing:-.025em;
+      margin:22px 0 20px;
+      animation:edhero-up .7s .08s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .edhero__title em{
+      font-style:italic; color:var(--color-brand); position:relative; white-space:nowrap;
+    }
+    .edhero__title em svg{
+      position:absolute; left:0; right:0; bottom:-10px; width:100%; height:12px;
+      color:var(--color-accent);
+    }
+    .edhero__lead{
+      color:var(--color-fg-2); font-size:clamp(16px,1.8vw,19px); line-height:1.65;
+      max-width:520px; margin:0 0 30px;
+      animation:edhero-up .7s .16s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .edhero__ctas{
+      display:flex; flex-wrap:wrap; align-items:center; gap:20px;
+      animation:edhero-up .7s .24s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .edhero__btn{
+      display:inline-flex; align-items:center; gap:.6em;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:#fff; font-weight:700; font-size:16px; border-radius:100px; padding:16px 30px;
+      text-decoration:none; box-shadow:0 30px 50px rgba(168,22,75,.15);
+      transition:transform .18s ease, box-shadow .2s ease;
+    }
+    .edhero__btn:hover{ transform:translateY(-2px); box-shadow:0 34px 56px rgba(168,22,75,.22); }
+    .edhero__btn svg{ transition:transform .18s ease; }
+    .edhero__btn:hover svg{ transform:translateX(3px); }
+    .edhero__ghost{
+      display:inline-flex; align-items:center; gap:.5em;
+      color:var(--color-fg); font-weight:700; font-size:15px; text-decoration:none;
+      border-bottom:2px solid var(--color-line-2); padding-bottom:2px;
+      transition:border-color .2s ease, color .2s ease;
+    }
+    .edhero__ghost:hover{ color:var(--color-brand); border-color:var(--color-brand); }
+    .edhero__proof{
+      display:flex; align-items:center; gap:14px; margin-top:34px;
+      animation:edhero-up .7s .32s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .edhero__faces{ display:flex; }
+    .edhero__faces span{
+      width:36px; height:36px; border-radius:50%; border:2px solid var(--color-ink);
+      display:grid; place-items:center; font-size:13px; font-weight:700; color:#fff;
+      background:linear-gradient(135deg, var(--color-brand-bright), var(--color-brand));
+      margin-left:-8px;
+    }
+    .edhero__faces span:first-child{ margin-left:0; }
+    .edhero__faces span:nth-child(2){ background:linear-gradient(135deg, var(--color-accent-bright), var(--color-accent)); }
+    .edhero__faces span:nth-child(3){ background:linear-gradient(135deg, #7B87E0, #4A56B5); }
+    .edhero__proof small{ color:var(--color-fg-2); font-size:13.5px; line-height:1.5; }
+    .edhero__proof small b{ color:var(--color-fg); }
+
+    /* Editorial photo composition */
+    .edhero__visual{ position:relative; animation:edhero-up .8s .2s cubic-bezier(.2,.7,.2,1) both; }
+    .edhero__photo{
+      width:100%; aspect-ratio:4/4.6; border-radius:22px; overflow:hidden; position:relative;
+      background:linear-gradient(150deg, var(--color-panel-2), #F4E4EA 55%, #EAD5DE);
+      box-shadow:0 50px 90px -40px rgb(40 44 75 / .35);
+    }
+    .edhero__photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .edhero__card{
+      position:absolute; background:var(--color-panel); border-radius:14px;
+      box-shadow:0 24px 50px -18px rgb(40 44 75 / .28);
+      padding:14px 18px; display:flex; align-items:center; gap:12px;
+      transition:transform .25s ease;
+    }
+    .edhero__card:hover{ transform:translateY(-4px); }
+    .edhero__card--tl{ top:26px; left:-30px; animation:edhero-float 5.5s ease-in-out 1.2s infinite alternate; }
+    .edhero__card--br{ bottom:30px; right:-24px; animation:edhero-float 6.5s ease-in-out 1.6s infinite alternate-reverse; }
+    .edhero__card i{
+      width:38px; height:38px; border-radius:10px; flex-shrink:0;
+      display:grid; place-items:center; color:#fff;
+      background:linear-gradient(135deg, var(--color-brand-bright), var(--color-brand));
+    }
+    .edhero__card--br i{ background:linear-gradient(135deg, var(--color-accent-bright), var(--color-accent)); }
+    .edhero__card b{ display:block; font-size:14.5px; }
+    .edhero__card small{ color:var(--color-fg-2); font-size:12px; }
+
+    @keyframes edhero-up{ from{ opacity:0; transform:translateY(18px);} to{ opacity:1; transform:translateY(0);} }
+    @keyframes edhero-float{ from{ transform:translateY(0);} to{ transform:translateY(-9px);} }
+
+    @media (max-width:1000px){
+      .edhero{ padding:70px 28px 80px; }
+      .edhero__inner{ grid-template-columns:1fr; gap:48px; }
+      .edhero__visual{ max-width:520px; margin:0 auto; }
+      .edhero__card--tl{ left:-8px; }
+      .edhero__card--br{ right:-6px; }
+    }
+    @media (max-width:600px){
+      .edhero{ padding:56px 18px 64px; }
+      .edhero__card{ padding:11px 14px; }
+      .edhero__card--tl{ top:14px; left:8px; }
+      .edhero__card--br{ bottom:14px; right:8px; }
+    }
+    @media (prefers-reduced-motion:reduce){
+      .edhero *, .edhero *::before, .edhero *::after{ animation:none !important; transition:none !important; }
+    }
+  </style>
+
+  <div class="edhero__inner">
+    <div class="edhero__copy">
+      <span class="edhero__kick"><i></i>Trusted by 1,200+ teams</span>
+      <h1 class="edhero__title">The work you've been putting off, <em>done this week<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 30 3, 60 3, 118 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em></h1>
+      <p class="edhero__lead">One system handles the plan, the build, and the boring last mile — so a finished result ships in days, not quarters. You bring the idea. It does the homework.</p>
+      <div class="edhero__ctas">
+        <a class="edhero__btn" href="#pricing">Start your project
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="edhero__ghost" href="#how">See how it works</a>
+      </div>
+      <div class="edhero__proof">
+        <div class="edhero__faces" aria-hidden="true"><span>A</span><span>J</span><span>M</span></div>
+        <small><b>4.9/5 from 1,120 reviews</b><br>"Shipped in a weekend what I'd postponed for a year."</small>
+      </div>
+    </div>
+
+    <div class="edhero__visual">
+      <div class="edhero__photo">
+        <img src="images/hero-editorial.jpg" alt="Team reviewing a finished project" onerror="this.remove()">
+      </div>
+      <div class="edhero__card edhero__card--tl">
+        <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <div><b>Project approved</b><small>first submission</small></div>
+      </div>
+      <div class="edhero__card edhero__card--br">
+        <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <div><b>Ready in 6 hours</b><small>hands-off build</small></div>
+      </div>
+    </div>
+  </div>
+</section>

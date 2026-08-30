@@ -1,0 +1,225 @@
+<section class="biz-work" aria-label="Selected Works">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .biz-work{
+      background:var(--color-panel);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:80px 40px;
+      display:flex;
+      justify-content:center;
+    }
+    .biz-work *{ box-sizing:border-box; }
+
+    .biz-work__inner{
+      width:100%;
+      max-width:1200px;
+    }
+
+    /* ---- Grid: 3 columns, last cell = heading block ---- */
+    .biz-work__grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:40px 30px;
+    }
+
+    /* ---- Project card ---- */
+    .biz-work__card{
+      display:flex;
+      flex-direction:column;
+      gap:22px;
+      text-decoration:none;
+      color:inherit;
+    }
+    .biz-work__thumb{
+      position:relative;
+      width:100%;
+      aspect-ratio:346 / 207;
+      border-radius:14px;
+      overflow:hidden;
+      background:var(--color-panel-2);
+      box-shadow:0 24px 48px rgb(122 79 79 / .07);
+      transition:transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease;
+    }
+    .biz-work__thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition:transform .5s cubic-bezier(.2,.7,.2,1);
+    }
+    .biz-work__card:hover .biz-work__thumb,
+    .biz-work__card:focus-visible .biz-work__thumb{
+      transform:translateY(-8px);
+      box-shadow:0 36px 64px rgb(122 79 79 / .18);
+    }
+    .biz-work__card:hover .biz-work__thumb img,
+    .biz-work__card:focus-visible .biz-work__thumb img{
+      transform:scale(1.06);
+    }
+    .biz-work__card:focus-visible{ outline:none; }
+    .biz-work__caption{
+      font-family:var(--font-display);
+      font-weight:500;
+      font-size:20px;
+      line-height:1.25;
+      color:var(--color-fg);
+      text-align:center;
+      margin:0;
+      transition:color .2s ease;
+    }
+    .biz-work__card:hover .biz-work__caption,
+    .biz-work__card:focus-visible .biz-work__caption{
+      color:var(--color-brand);
+    }
+
+    /* ---- Heading block (occupies last grid cell) ---- */
+    .biz-work__head{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;
+      gap:16px;
+      padding:8px 0;
+    }
+    .biz-work__eyebrow{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:16px;
+      letter-spacing:.5px;
+      color:var(--color-accent);
+      margin:0;
+    }
+    .biz-work__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:36px;
+      line-height:1.28;
+      letter-spacing:0.72px;
+      color:var(--color-fg);
+      margin:0;
+      max-width:350px;
+    }
+    .biz-work__more{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:12px;
+      padding:18px 34px;
+      border:1px solid var(--color-brand-bright);
+      border-radius:80px;
+      background:var(--color-panel);
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:14px;
+      color:var(--color-fg);
+      text-decoration:none;
+      cursor:pointer;
+      transition:background .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .biz-work__more svg{ transition:transform .2s ease; }
+    .biz-work__more:hover{
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:#fff;
+      border-color:transparent;
+      box-shadow:0 30px 50px color-mix(in srgb, var(--color-brand) 15%, transparent);
+    }
+    .biz-work__more:hover svg{ transform:translateX(4px); }
+    .biz-work__more:hover svg path{ stroke:#fff; }
+
+    /* ---- Entrance reveal ---- */
+    @keyframes biz-work-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .biz-work__grid > *{
+      animation:biz-work-rise .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .biz-work__grid > *:nth-child(1){ animation-delay:.05s; }
+    .biz-work__grid > *:nth-child(2){ animation-delay:.13s; }
+    .biz-work__grid > *:nth-child(3){ animation-delay:.21s; }
+    .biz-work__grid > *:nth-child(4){ animation-delay:.29s; }
+    .biz-work__grid > *:nth-child(5){ animation-delay:.37s; }
+    .biz-work__grid > *:nth-child(6){ animation-delay:.45s; }
+
+    @media (prefers-reduced-motion:reduce){
+      .biz-work__grid > *{ animation:none !important; }
+      .biz-work__thumb, .biz-work__thumb img, .biz-work__caption,
+      .biz-work__more, .biz-work__more svg{ transition:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .biz-work{ padding:64px 24px; }
+      .biz-work__grid{ grid-template-columns:repeat(2, 1fr); gap:36px 24px; }
+      .biz-work__title{ font-size:30px; }
+      .biz-work__head{ align-items:center; text-align:center; }
+      .biz-work__head .biz-work__title{ max-width:none; }
+    }
+    @media (max-width:600px){
+      .biz-work{ padding:48px 16px; }
+      .biz-work__grid{ grid-template-columns:1fr; gap:32px; }
+      .biz-work__caption{ font-size:18px; }
+      .biz-work__title{ font-size:26px; letter-spacing:.4px; }
+      .biz-work__head{ padding:8px 0 0; }
+    }
+  </style>
+
+  <div class="biz-work__inner">
+    <div class="biz-work__grid">
+      <a class="biz-work__card" href="#">
+        <div class="biz-work__thumb">
+          <img src="images/cosmetic-marketing.png" alt="Cosmetic Forcest Marketing project" width="346" height="207">
+        </div>
+        <p class="biz-work__caption">Cosmetic Forcest Marketing</p>
+      </a>
+
+      <a class="biz-work__card" href="#">
+        <div class="biz-work__thumb">
+          <img src="images/sales-analytic.png" alt="Sales Analytic project" width="346" height="207">
+        </div>
+        <p class="biz-work__caption">Sales Analytic</p>
+      </a>
+
+      <a class="biz-work__card" href="#">
+        <div class="biz-work__thumb">
+          <img src="images/fashion-store.png" alt="Fashion Store Mobile Apps project" width="346" height="207">
+        </div>
+        <p class="biz-work__caption">Fashion Store Mobile Apps</p>
+      </a>
+
+      <a class="biz-work__card" href="#">
+        <div class="biz-work__thumb">
+          <img src="images/laura-branding.png" alt="Laura&rsquo;s Clore Branding Identity project" width="346" height="207">
+        </div>
+        <p class="biz-work__caption">Laura&rsquo;s Clore Branding Identity</p>
+      </a>
+
+      <a class="biz-work__card" href="#">
+        <div class="biz-work__thumb">
+          <img src="images/seo-marketing.png" alt="SEO Marketing 4.0 project" width="346" height="207">
+        </div>
+        <p class="biz-work__caption">SEO Marketing 4.0</p>
+      </a>
+
+      <div class="biz-work__head">
+        <p class="biz-work__eyebrow">PROJECTS</p>
+        <h2 class="biz-work__title">Selected Works from Us</h2>
+        <a class="biz-work__more" href="#">
+          See More
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+            <path d="M1 6h13M9 1l5 5-5 5" stroke="#282C4B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

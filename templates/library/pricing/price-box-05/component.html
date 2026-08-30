@@ -1,0 +1,116 @@
+<section class="pxbprice" aria-label="Pricing" id="pricing">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+    .pxbprice{
+      position:relative; overflow:hidden; isolation:isolate;
+      background:var(--color-ink); color:var(--color-fg);
+      font-family:var(--font-sans); padding:110px 40px;
+    }
+    .pxbprice *{ box-sizing:border-box; }
+    .pxbprice__glow{
+      position:absolute; pointer-events:none; z-index:0; filter:blur(140px);
+      left:25%; right:25%; top:20%; height:400px;
+      background:radial-gradient(50% 80% at 50% 50%, color-mix(in srgb, var(--color-brand) 14%, transparent), transparent 70%);
+    }
+    .pxbprice > *:not(.pxbprice__glow){ position:relative; z-index:1; }
+    .pxbprice__inner{ max-width:1180px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:20px; }
+
+    .pxbprice__kick{
+      font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--color-fg-3);
+      animation:pxbprice-up .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .pxbprice__title{
+      font-family:var(--font-display); font-weight:700;
+      font-size:clamp(28px,3.8vw,42px); line-height:1.12; letter-spacing:-.02em;
+      text-align:center; margin:0;
+      animation:pxbprice-up .7s .06s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .pxbprice__title em{ font-style:normal; color:var(--color-brand-bright); }
+    .pxbprice__lead{
+      color:var(--color-fg-2); font-size:clamp(15px,1.7vw,18px); line-height:1.6;
+      text-align:center; max-width:620px; margin:0;
+      animation:pxbprice-up .7s .12s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .pxbprice__lead strong{ color:var(--color-fg); }
+
+    .pxbprice__box{
+      width:100%; max-width:520px; margin-top:22px; text-align:center;
+      background:linear-gradient(180deg, var(--color-panel-2), var(--color-panel));
+      border:1px solid var(--color-line-2); border-radius:24px; padding:44px 34px;
+      box-shadow:0 40px 90px -40px rgb(0 0 0 / .9), 0 0 80px -30px color-mix(in srgb, var(--color-brand) 24%, transparent);
+      animation:pxbprice-up .8s .18s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .pxbprice__product{
+      width:150px; height:196px; margin:0 auto 24px; position:relative;
+      border-radius:8px; display:grid; place-items:center;
+      background:linear-gradient(90deg, rgb(0 0 0 / .35) 0 13px, transparent 13px), linear-gradient(160deg, var(--color-ink-2), var(--color-ink));
+      border:1px solid var(--color-line);
+      box-shadow:0 30px 60px -24px rgb(0 0 0 / .8);
+      transition:transform .3s cubic-bezier(.2,.7,.2,1);
+    }
+    .pxbprice__box:hover .pxbprice__product{ transform:translateY(-6px) rotate(-1.5deg); }
+    .pxbprice__product b{
+      font-family:var(--font-display); font-weight:800; font-size:21px;
+      color:var(--color-brand-bright); text-shadow:0 0 22px color-mix(in srgb, var(--color-brand) 60%, transparent);
+    }
+    .pxbprice__vlabel{ font-size:12px; letter-spacing:.14em; color:var(--color-fg-3); font-weight:700; }
+    .pxbprice__strike{ font-family:var(--font-display); font-size:26px; color:var(--color-fg-3); text-decoration:line-through; margin:4px 0 18px; }
+    .pxbprice__today{ color:var(--color-fg-2); font-size:14px; margin:0; }
+    .pxbprice__price{ font-family:var(--font-display); font-size:clamp(56px,8vw,74px); font-weight:800; line-height:1; margin:6px 0; }
+    .pxbprice__sub{ font-size:13.5px; margin:0 0 18px; }
+    .pxbprice__sub span{ color:var(--color-fg-3); display:block; margin-top:3px; }
+    .pxbprice__social{ margin-bottom:22px; }
+    .pxbprice__social b{ color:var(--color-brand-bright); font-weight:700; letter-spacing:1px; }
+    .pxbprice__social small{ display:block; color:var(--color-fg-2); font-size:12.5px; margin-top:2px; }
+    .pxbprice__cta{
+      display:inline-flex; align-items:center; justify-content:center; gap:.6em; width:100%;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:#fff; font-weight:700; font-size:17px; border-radius:100px; padding:17px 30px;
+      text-decoration:none; box-shadow:0 24px 50px -14px color-mix(in srgb, var(--color-brand) 55%, transparent);
+      transition:transform .18s ease, filter .2s ease;
+    }
+    .pxbprice__cta:hover{ transform:translateY(-2px); filter:brightness(1.06); }
+    .pxbprice__cta svg{ transition:transform .18s ease; }
+    .pxbprice__cta:hover svg{ transform:translateX(3px); }
+    .pxbprice__trust{ display:flex; justify-content:center; flex-wrap:wrap; gap:8px 20px; margin-top:16px; font-size:12.5px; color:var(--color-fg-2); }
+
+    @keyframes pxbprice-up{ from{ opacity:0; transform:translateY(18px);} to{ opacity:1; transform:translateY(0);} }
+
+    @media (max-width:1000px){ .pxbprice{ padding:80px 28px; } }
+    @media (max-width:600px){
+      .pxbprice{ padding:64px 18px; }
+      .pxbprice__box{ padding:34px 22px; }
+    }
+    @media (prefers-reduced-motion:reduce){
+      .pxbprice *, .pxbprice *::before, .pxbprice *::after{ animation:none !important; transition:none !important; }
+    }
+  </style>
+
+  <div class="pxbprice__glow" aria-hidden="true"></div>
+  <div class="pxbprice__inner">
+    <span class="pxbprice__kick">Quick math before anything else</span>
+    <h2 class="pxbprice__title">Everything above adds up to <em>$6,064</em></h2>
+    <p class="pxbprice__lead">You won't pay anything close to that. It all ships in <strong>one box, for one small one-time price</strong> — see for yourself.</p>
+
+    <div class="pxbprice__box">
+      <div class="pxbprice__product" aria-hidden="true"><b>YourBrand</b></div>
+      <span class="pxbprice__vlabel">TOTAL VALUE</span>
+      <div class="pxbprice__strike">$6,064</div>
+      <p class="pxbprice__today">Today, all of it:</p>
+      <div class="pxbprice__price">$67</div>
+      <p class="pxbprice__sub">one-time payment · lifetime access<span>launch pricing — regular price $197</span></p>
+      <div class="pxbprice__social"><b>★★★★★ 5.0</b><small>from 1,120+ happy customers</small></div>
+      <a class="pxbprice__cta" href="#">Get Everything for $67
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="pxbprice__trust"><span>30-day money-back guarantee</span><span>instant access</span></div>
+    </div>
+  </div>
+</section>

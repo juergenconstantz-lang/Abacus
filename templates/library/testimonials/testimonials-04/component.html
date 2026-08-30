@@ -1,0 +1,267 @@
+<section class="tst4" aria-label="Featured testimonial">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .tst4{
+      position:relative;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:120px 40px;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .tst4 *{ box-sizing:border-box; }
+
+    /* Ambient brand glow behind the quote, isolated */
+    .tst4__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      top:-40px; left:50%;
+      width:760px; height:520px;
+      max-width:120vw;
+      transform:translateX(-50%);
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 24%, transparent), transparent 72%);
+      filter:blur(100px);
+    }
+    .tst4 > *:not(.tst4__glow){ position:relative; z-index:1; }
+
+    .tst4__inner{
+      max-width:920px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+    }
+
+    /* Decorative opening quote mark */
+    .tst4__mark{
+      display:block;
+      width:96px;
+      height:96px;
+      margin:0 auto 8px;
+      color:var(--color-brand);
+      opacity:.9;
+      filter:drop-shadow(0 8px 28px color-mix(in srgb, var(--color-brand) 40%, transparent));
+    }
+    .tst4__mark svg{ width:100%; height:100%; display:block; fill:currentColor; }
+
+    /* Star rating row */
+    .tst4__stars{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:28px;
+    }
+    .tst4__stars svg{ width:26px; height:26px; display:block; fill:var(--color-brand); }
+
+    /* Oversized pull-quote */
+    .tst4__quote{
+      margin:0 0 44px;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:clamp(26px, 3.4vw, 40px);
+      line-height:1.34;
+      letter-spacing:-0.5px;
+      color:var(--color-fg);
+      max-width:16em;
+    }
+
+    /* Person block */
+    .tst4__person{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:18px;
+    }
+    .tst4__avatar{
+      width:96px;
+      height:96px;
+      border-radius:50%;
+      object-fit:cover;
+      display:block;
+      border:3px solid color-mix(in srgb, var(--color-brand) 55%, transparent);
+      box-shadow:0 16px 40px rgba(0,0,0,.45), 0 0 0 6px color-mix(in srgb, var(--color-brand) 10%, transparent);
+    }
+    .tst4__meta{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+    }
+    .tst4__name{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:20px;
+      line-height:1.2;
+      color:var(--color-fg);
+    }
+    .tst4__role{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:16px;
+      line-height:1.4;
+      color:var(--color-fg-2);
+    }
+    .tst4__role b{ color:var(--color-fg); font-weight:700; }
+
+    /* Small company wordmark (styled text) */
+    .tst4__brandmark{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:4px;
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:15px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--color-fg-3);
+    }
+    .tst4__brandmark::before{
+      content:"";
+      width:14px; height:14px;
+      border-radius:4px;
+      background:linear-gradient(135deg, var(--color-brand-bright), var(--color-brand));
+      box-shadow:0 2px 8px color-mix(in srgb, var(--color-brand) 40%, transparent);
+    }
+
+    /* Controls: chevrons + dots */
+    .tst4__controls{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:28px;
+      margin-top:52px;
+    }
+    .tst4__chev{
+      width:46px;
+      height:46px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--color-line-2);
+      background:color-mix(in srgb, var(--color-fg) 4%, transparent);
+      color:var(--color-fg);
+      border-radius:50%;
+      cursor:pointer;
+      transition:color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .tst4__chev svg{ width:20px; height:20px; }
+    .tst4__chev:hover{
+      color:var(--color-brand-bright);
+      border-color:color-mix(in srgb, var(--color-brand) 50%, transparent);
+      background:color-mix(in srgb, var(--color-brand) 10%, transparent);
+      transform:translateY(-1px);
+    }
+    .tst4__chev:focus-visible{ outline:2px solid var(--color-brand); outline-offset:3px; }
+
+    .tst4__dots{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .tst4__dot{
+      width:8px; height:8px;
+      border-radius:50%;
+      background:var(--color-line-2);
+      transition:background .18s ease, width .18s ease;
+    }
+    .tst4__dot--active{
+      width:26px;
+      border-radius:100px;
+      background:linear-gradient(90deg, var(--color-brand-bright), var(--color-brand));
+    }
+
+    /* ---- Entrance reveal (on-load, staggered, ends visible) ---- */
+    @keyframes tst4-rise{
+      from{ opacity:0; transform:translateY(26px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes tst4-pop{
+      from{ opacity:0; transform:scale(.86); }
+      to{ opacity:1; transform:scale(1); }
+    }
+    .tst4__mark{ animation:tst4-pop .7s cubic-bezier(.2,.7,.2,1) both; }
+    .tst4__stars{ animation:tst4-rise .7s cubic-bezier(.2,.7,.2,1) .08s both; }
+    .tst4__quote{ animation:tst4-rise .8s cubic-bezier(.2,.7,.2,1) .16s both; }
+    .tst4__person{ animation:tst4-rise .8s cubic-bezier(.2,.7,.2,1) .28s both; }
+    .tst4__controls{ animation:tst4-rise .8s cubic-bezier(.2,.7,.2,1) .4s both; }
+
+    @media (prefers-reduced-motion:reduce){
+      .tst4__mark,.tst4__stars,.tst4__quote,.tst4__person,.tst4__controls{ animation:none !important; }
+      .tst4__chev,.tst4__dot{ transition:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .tst4{ padding:96px 28px; }
+      .tst4__mark{ width:80px; height:80px; }
+      .tst4__quote{ margin-bottom:36px; }
+    }
+    @media (max-width:640px){
+      .tst4{ padding:72px 18px; }
+      .tst4__mark{ width:64px; height:64px; }
+      .tst4__stars{ gap:6px; margin-bottom:22px; }
+      .tst4__stars svg{ width:22px; height:22px; }
+      .tst4__quote{ line-height:1.3; margin-bottom:32px; }
+      .tst4__avatar{ width:78px; height:78px; }
+      .tst4__controls{ gap:18px; margin-top:40px; }
+      .tst4__chev{ display:none; }
+    }
+  </style>
+
+  <div class="tst4__glow" aria-hidden="true"></div>
+
+  <div class="tst4__inner">
+    <span class="tst4__mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="M20 8C12.8 10.9 8 18 8 26.8V40h14V26H14.6c.4-4.6 2.8-8 7.4-10L20 8Zm20 0c-7.2 2.9-12 10-12 18.8V40h14V26h-7.4c.4-4.6 2.8-8 7.4-10L40 8Z"/></svg>
+    </span>
+
+    <div class="tst4__stars" role="img" aria-label="Rated 5 out of 5 stars">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.9 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.9 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.9 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.9 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.9 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
+    </div>
+
+    <blockquote class="tst4__quote">
+      Switching to this platform was the single best decision we made this year. Onboarding took an afternoon, and within a month our team was shipping twice as fast &mdash; with none of the chaos we&rsquo;d grown used to.
+    </blockquote>
+
+    <div class="tst4__person">
+      <img class="tst4__avatar" src="images/avatar-daniel.jpg" alt="Daniel Okafor" width="96" height="96">
+      <div class="tst4__meta">
+        <div class="tst4__name">Daniel Okafor</div>
+        <div class="tst4__role"><b>VP of Engineering</b> at Northwind Labs</div>
+        <div class="tst4__brandmark">Northwind</div>
+      </div>
+    </div>
+
+    <div class="tst4__controls">
+      <button type="button" class="tst4__chev" aria-label="Previous testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="tst4__dots" role="img" aria-label="Testimonial 1 of 4">
+        <span class="tst4__dot tst4__dot--active"></span>
+        <span class="tst4__dot"></span>
+        <span class="tst4__dot"></span>
+        <span class="tst4__dot"></span>
+      </div>
+      <button type="button" class="tst4__chev" aria-label="Next testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>

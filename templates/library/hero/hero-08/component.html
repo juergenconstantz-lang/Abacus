@@ -1,0 +1,440 @@
+<section class="vsl" aria-label="Video sales letter hero">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .vsl{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:56px 40px 88px;
+    }
+    .vsl *{ box-sizing:border-box; }
+
+    /* ambient brand glow behind the player */
+    .vsl__glow{
+      position:absolute;
+      left:50%; top:120px;
+      width:min(920px,86%); height:560px;
+      transform:translateX(-50%);
+      background:radial-gradient(closest-side,
+        color-mix(in srgb, var(--color-brand) 34%, transparent),
+        transparent 72%);
+      filter:blur(90px);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .vsl__inner{
+      position:relative;
+      z-index:1;
+      max-width:920px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+    }
+
+    /* ---- Urgency pill ---- */
+    .vsl__pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight:700;
+      font-size:13px;
+      line-height:1;
+      letter-spacing:.2px;
+      text-transform:uppercase;
+      color:var(--color-fg);
+      padding:8px 16px;
+      border-radius:9999px;
+      background:
+        linear-gradient(var(--color-ink-2),var(--color-ink-2)) padding-box,
+        linear-gradient(90deg, var(--color-brand), var(--color-accent)) border-box;
+      border:1.5px solid transparent;
+      white-space:nowrap;
+    }
+    .vsl__pill-dot{
+      width:8px; height:8px; border-radius:50%;
+      background:var(--color-brand);
+      box-shadow:0 0 0 0 color-mix(in srgb, var(--color-brand) 70%, transparent);
+      animation:vsl-blink 1.8s ease-out infinite;
+    }
+    .vsl__pill svg{ width:14px; height:14px; flex:0 0 auto; color:var(--color-fg-2); }
+
+    /* ---- Headline + sub ---- */
+    .vsl__h1{
+      margin:22px 0 0;
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:clamp(34px, 6vw, 58px);
+      line-height:1.06;
+      letter-spacing:-1.4px;
+      color:var(--color-fg);
+      max-width:16ch;
+    }
+    .vsl__h1 .vsl__accent{ color:var(--color-brand); }
+    .vsl__sub{
+      margin:18px 0 0;
+      font-size:clamp(16px, 2.4vw, 20px);
+      line-height:1.5;
+      color:var(--color-fg-2);
+      max-width:52ch;
+    }
+
+    /* ---- Video player ---- */
+    .vsl__player{
+      position:relative;
+      width:100%;
+      max-width:840px;
+      margin:44px auto 0;
+      border-radius:var(--radius);
+      border:1px solid var(--color-line);
+      background:var(--color-ink-2);
+      overflow:hidden;
+      box-shadow:0 40px 90px rgba(0,0,0,.5),
+                 0 0 0 1px rgb(255 255 255 / .02) inset;
+    }
+
+    /* browser / player chrome */
+    .vsl__chrome{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:12px 16px;
+      border-bottom:1px solid var(--color-line);
+      background:color-mix(in srgb, var(--color-panel) 60%, var(--color-ink-2));
+    }
+    .vsl__dots{ display:inline-flex; gap:7px; flex:0 0 auto; }
+    .vsl__dots i{ width:11px; height:11px; border-radius:50%; background:var(--color-line-2); }
+    .vsl__dots i:nth-child(1){ background:color-mix(in srgb, var(--color-brand) 70%, var(--color-line-2)); }
+    .vsl__dots i:nth-child(2){ background:color-mix(in srgb, var(--color-accent) 55%, var(--color-line-2)); }
+    .vsl__urlbar{
+      flex:1 1 auto;
+      min-width:0;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 12px;
+      border-radius:9999px;
+      background:var(--color-ink);
+      border:1px solid var(--color-line);
+      color:var(--color-fg-3);
+      font-size:12px;
+      overflow:hidden;
+    }
+    .vsl__urlbar svg{ width:12px; height:12px; flex:0 0 auto; }
+    .vsl__urlbar span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+    /* the 16:9 screen / poster */
+    .vsl__screen{
+      position:relative;
+      width:100%;
+      aspect-ratio:16 / 9;
+      overflow:hidden;
+      /* pure-CSS poster scene: layered gradients */
+      background:
+        radial-gradient(120% 80% at 22% 18%, color-mix(in srgb, var(--color-accent) 40%, transparent), transparent 60%),
+        radial-gradient(120% 90% at 82% 88%, color-mix(in srgb, var(--color-brand) 42%, transparent), transparent 58%),
+        linear-gradient(160deg, var(--color-panel-2) 0%, var(--color-ink) 82%);
+    }
+    /* soft floating shapes in the poster */
+    .vsl__shape{ position:absolute; border-radius:50%; pointer-events:none; filter:blur(2px); }
+    .vsl__shape--a{
+      width:34%; aspect-ratio:1; left:-6%; top:-14%;
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) 55%, transparent), transparent 70%);
+    }
+    .vsl__shape--b{
+      width:26%; aspect-ratio:1; right:6%; top:16%;
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand-bright) 55%, transparent), transparent 70%);
+    }
+    .vsl__shape--c{
+      width:40%; aspect-ratio:1; right:-8%; bottom:-20%;
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 45%, transparent), transparent 72%);
+    }
+    /* faint horizon line to read as a "scene" */
+    .vsl__screen::after{
+      content:"";
+      position:absolute; left:0; right:0; bottom:34%;
+      height:1px;
+      background:linear-gradient(90deg, transparent, var(--color-line-2), transparent);
+      pointer-events:none;
+    }
+
+    /* play button */
+    .vsl__play{
+      position:absolute;
+      left:50%; top:50%;
+      transform:translate(-50%,-50%);
+      width:92px; height:92px;
+      display:grid;
+      place-items:center;
+      border:none;
+      background:transparent;
+      cursor:pointer;
+      padding:0;
+      z-index:2;
+    }
+    .vsl__ring{
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      border:2px solid color-mix(in srgb, var(--color-brand) 70%, transparent);
+      /* pulses a few times on load, then settles */
+      animation:vsl-pulse 2s ease-out 3 forwards;
+    }
+    .vsl__disc{
+      position:relative;
+      width:72px; height:72px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(140deg, var(--color-brand-bright), var(--color-brand));
+      box-shadow:0 12px 30px color-mix(in srgb, var(--color-brand) 45%, transparent);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .vsl__disc svg{
+      width:28px; height:28px;
+      margin-left:4px; /* optically centre the triangle */
+      color:#fff;
+      display:block;
+    }
+    .vsl__play:hover .vsl__disc{
+      transform:scale(1.07);
+      box-shadow:0 16px 40px color-mix(in srgb, var(--color-brand) 60%, transparent);
+    }
+    .vsl__play:focus-visible{ outline:none; }
+    .vsl__play:focus-visible .vsl__disc{ outline:3px solid var(--color-brand-bright); outline-offset:4px; }
+
+    /* faux progress + timestamps */
+    .vsl__controls{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      z-index:2;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:14px 18px;
+      background:linear-gradient(0deg, rgb(0 0 0 / .55), transparent);
+      font-size:12px;
+      font-weight:500;
+      color:var(--color-fg);
+    }
+    .vsl__controls svg{ width:15px; height:15px; flex:0 0 auto; }
+    .vsl__bar{
+      position:relative;
+      flex:1 1 auto;
+      height:5px;
+      border-radius:9999px;
+      background:rgb(255 255 255 / .25);
+      overflow:hidden;
+    }
+    .vsl__bar-fill{
+      position:absolute;
+      inset:0 auto 0 0;
+      width:32%;
+      border-radius:9999px;
+      background:linear-gradient(90deg, var(--color-brand-bright), var(--color-brand));
+    }
+    .vsl__bar-fill::after{
+      content:"";
+      position:absolute; right:-4px; top:50%;
+      transform:translateY(-50%);
+      width:11px; height:11px; border-radius:50%;
+      background:#fff;
+      box-shadow:0 0 0 3px color-mix(in srgb, var(--color-brand) 55%, transparent);
+    }
+    .vsl__time{ flex:0 0 auto; font-variant-numeric:tabular-nums; color:var(--color-fg-2); }
+
+    /* ---- Actions below player ---- */
+    .vsl__actions{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:22px;
+      margin-top:40px;
+      width:100%;
+    }
+    .vsl__cta{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:19px;
+      line-height:1;
+      color:var(--color-fg);
+      padding:18px 40px;
+      border:none;
+      border-radius:100px;
+      cursor:pointer;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      box-shadow:0 18px 40px color-mix(in srgb, var(--color-brand) 42%, transparent);
+      transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .vsl__cta svg{ width:20px; height:20px; flex:0 0 auto; transition:transform .2s ease; }
+    .vsl__cta:hover{
+      transform:translateY(-2px);
+      filter:brightness(1.06);
+      box-shadow:0 24px 50px color-mix(in srgb, var(--color-brand) 55%, transparent);
+    }
+    .vsl__cta:hover svg{ transform:translateX(4px); }
+    .vsl__cta:focus-visible{ outline:2px solid var(--color-brand-bright); outline-offset:3px; }
+
+    .vsl__trust{
+      list-style:none;
+      margin:0; padding:0;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      align-items:center;
+      gap:10px 22px;
+    }
+    .vsl__trust li{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      font-size:14px;
+      font-weight:500;
+      color:var(--color-fg-2);
+      white-space:nowrap;
+    }
+    .vsl__trust svg{ width:16px; height:16px; flex:0 0 auto; color:var(--color-brand); }
+
+    .vsl__rating{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-size:14px;
+      color:var(--color-fg-3);
+    }
+    .vsl__stars{ display:inline-flex; gap:2px; }
+    .vsl__stars svg{ width:15px; height:15px; color:var(--color-accent-bright); }
+    .vsl__rating strong{ color:var(--color-fg-2); font-weight:700; }
+
+    /* ---- Keyframes ---- */
+    @keyframes vsl-rise{
+      from{ opacity:0; transform:translateY(26px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes vsl-pulse{
+      0%{ transform:scale(1); opacity:.7; }
+      70%{ transform:scale(1.7); opacity:0; }
+      100%{ transform:scale(1.7); opacity:0; }
+    }
+    @keyframes vsl-blink{
+      0%{ box-shadow:0 0 0 0 color-mix(in srgb, var(--color-brand) 70%, transparent); }
+      70%,100%{ box-shadow:0 0 0 7px transparent; }
+    }
+    .vsl__pill{ animation:vsl-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .vsl__h1{ animation:vsl-rise .7s cubic-bezier(.2,.7,.2,1) .08s both; }
+    .vsl__sub{ animation:vsl-rise .7s cubic-bezier(.2,.7,.2,1) .16s both; }
+    .vsl__player{ animation:vsl-rise .8s cubic-bezier(.2,.7,.2,1) .24s both; }
+    .vsl__actions{ animation:vsl-rise .8s cubic-bezier(.2,.7,.2,1) .34s both; }
+
+    @media (prefers-reduced-motion:reduce){
+      .vsl *{ animation:none !important; transition:none !important; }
+      .vsl__ring{ opacity:0; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .vsl{ padding:44px 24px 72px; }
+      .vsl__player{ margin-top:36px; }
+      .vsl__actions{ margin-top:34px; }
+    }
+    @media (max-width:600px){
+      .vsl{ padding:34px 16px 56px; }
+      .vsl__h1{ letter-spacing:-.8px; }
+      .vsl__player{ margin-top:28px; border-radius:14px; }
+      .vsl__chrome{ padding:10px 12px; gap:10px; }
+      .vsl__play{ width:74px; height:74px; }
+      .vsl__disc{ width:58px; height:58px; }
+      .vsl__disc svg{ width:22px; height:22px; }
+      .vsl__controls{ padding:10px 12px; gap:9px; }
+      .vsl__cta{ padding:16px 30px; font-size:17px; }
+      .vsl__actions{ gap:18px; }
+    }
+    @media (max-width:380px){
+      .vsl__urlbar{ display:none; }
+    }
+  </style>
+
+  <div class="vsl__glow" aria-hidden="true"></div>
+
+  <div class="vsl__inner">
+    <span class="vsl__pill">
+      <span class="vsl__pill-dot" aria-hidden="true"></span>
+      Free training
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      12 min
+    </span>
+
+    <h1 class="vsl__h1">The exact system to book clients <span class="vsl__accent">in your first 30 days</span></h1>
+    <p class="vsl__sub">Watch this free 12-minute training and copy the same framework 12,000+ students used to land paying clients &mdash; no audience required.</p>
+
+    <div class="vsl__player">
+      <div class="vsl__chrome">
+        <span class="vsl__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="vsl__urlbar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>watch.clientmethod.com/free-training</span>
+        </span>
+      </div>
+
+      <div class="vsl__screen">
+        <span class="vsl__shape vsl__shape--a" aria-hidden="true"></span>
+        <span class="vsl__shape vsl__shape--b" aria-hidden="true"></span>
+        <span class="vsl__shape vsl__shape--c" aria-hidden="true"></span>
+
+        <button type="button" class="vsl__play" aria-label="Play the free training video">
+          <span class="vsl__ring" aria-hidden="true"></span>
+          <span class="vsl__disc">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.5-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5Z"/></svg>
+          </span>
+        </button>
+
+        <div class="vsl__controls" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.5-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5Z"/></svg>
+          <span class="vsl__time">0:00</span>
+          <span class="vsl__bar"><span class="vsl__bar-fill"></span></span>
+          <span class="vsl__time">12:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vsl__actions">
+      <button type="button" class="vsl__cta btn-filled">
+        Get instant access
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+
+      <ul class="vsl__trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No credit card</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Instant access</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>30-day guarantee</li>
+      </ul>
+
+      <div class="vsl__rating">
+        <span class="vsl__stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.8 6.1 20.8l1.2-6.6L2.5 9.6l6.6-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.8 6.1 20.8l1.2-6.6L2.5 9.6l6.6-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.8 6.1 20.8l1.2-6.6L2.5 9.6l6.6-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.8 6.1 20.8l1.2-6.6L2.5 9.6l6.6-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.8 6.1 20.8l1.2-6.6L2.5 9.6l6.6-.9L12 2Z"/></svg>
+        </span>
+        <span>Loved by <strong>12,000+ students</strong></span>
+      </div>
+    </div>
+  </div>
+</section>

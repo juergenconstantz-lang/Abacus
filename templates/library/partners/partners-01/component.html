@@ -1,0 +1,165 @@
+<section class="biz-partners" aria-label="Trusted by">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .biz-partners{
+      position:relative;
+      background:var(--color-panel);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:56px 0;
+      overflow:hidden;
+    }
+    .biz-partners *{ box-sizing:border-box; }
+
+    /* soft glow behind the featured logo */
+    .biz-partners__glow{
+      position:absolute;
+      top:50%; left:50%;
+      width:min(560px, 80%); height:220px;
+      transform:translate(-50%,-50%);
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 6%, transparent), transparent 72%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .biz-partners__inner{
+      position:relative;
+      z-index:1;
+      max-width:1280px;
+      margin:0 auto;
+      padding:0 40px;
+    }
+
+    .biz-partners__eyebrow{
+      margin:0 0 32px;
+      text-align:center;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      color:var(--color-fg-3);
+      animation:biz-partners-rise .6s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    .biz-partners__row{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:32px;
+      flex-wrap:wrap;
+    }
+
+    .biz-partners__item{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:1 1 auto;
+      min-width:0;
+      animation:biz-partners-rise .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .biz-partners__item:nth-child(1){ animation-delay:.06s; }
+    .biz-partners__item:nth-child(2){ animation-delay:.14s; }
+    .biz-partners__item:nth-child(3){ animation-delay:.22s; }
+    .biz-partners__item:nth-child(4){ animation-delay:.30s; }
+
+    .biz-partners__logo{
+      height:32px;
+      width:auto;
+      max-width:100%;
+      display:block;
+      filter:grayscale(1) opacity(.55);
+      transition:filter .3s ease, transform .3s ease;
+    }
+    .biz-partners__item:hover .biz-partners__logo{
+      filter:grayscale(0) opacity(1);
+      transform:translateY(-2px);
+    }
+
+    /* featured logo sits on a white card with subtle shadow (per Figma) */
+    .biz-partners__item--card{
+      flex:0 0 auto;
+      padding:18px 28px;
+      background:var(--color-panel);
+      border-radius:12px;
+      box-shadow:40px 0 70px rgba(121,121,121,.05), -40px 100px 70px rgba(121,121,121,.05), 0 8px 30px rgba(40,44,75,.06);
+      transition:transform .3s ease, box-shadow .3s ease;
+    }
+    .biz-partners__item--card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 18px 44px rgba(40,44,75,.12);
+    }
+    .biz-partners__item--card .biz-partners__logo{
+      filter:none;
+      transform:none;
+    }
+
+    @keyframes biz-partners-rise{
+      from{ opacity:0; transform:translateY(16px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    /* Tablet */
+    @media (max-width:1000px){
+      .biz-partners{ padding:48px 0; }
+      .biz-partners__inner{ padding:0 24px; }
+      .biz-partners__row{ gap:28px 40px; justify-content:center; }
+      .biz-partners__item{ flex:0 0 auto; }
+    }
+
+    /* Mobile: wrap to 2 rows, centered, no overflow */
+    @media (max-width:600px){
+      .biz-partners{ padding:40px 0; }
+      .biz-partners__inner{ padding:0 20px; }
+      .biz-partners__row{
+        gap:24px 32px;
+        justify-content:center;
+      }
+      .biz-partners__item{
+        flex:0 0 calc(50% - 16px);
+      }
+      .biz-partners__logo{ height:26px; }
+      .biz-partners__item--card{ padding:14px 20px; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .biz-partners__eyebrow,
+      .biz-partners__item{ animation:none; }
+      .biz-partners__logo,
+      .biz-partners__item--card{ transition:none; }
+      .biz-partners__item:hover .biz-partners__logo,
+      .biz-partners__item--card:hover{ transform:none; }
+    }
+  </style>
+
+  <div class="biz-partners__glow" aria-hidden="true"></div>
+
+  <div class="biz-partners__inner">
+    <p class="biz-partners__eyebrow">Trusted by teams worldwide</p>
+
+    <ul class="biz-partners__row">
+      <li class="biz-partners__item">
+        <img class="biz-partners__logo" src="images/slack.svg" alt="Slack" width="135" height="34" loading="lazy">
+      </li>
+      <li class="biz-partners__item">
+        <img class="biz-partners__logo" src="images/prudential.svg" alt="Prudential" width="176" height="37" loading="lazy">
+      </li>
+      <li class="biz-partners__item biz-partners__item--card">
+        <img class="biz-partners__logo" src="images/microsoft.svg" alt="Microsoft" width="126" height="27" loading="lazy">
+      </li>
+      <li class="biz-partners__item">
+        <img class="biz-partners__logo" src="images/zoover.svg" alt="Zoover" width="158" height="33" loading="lazy">
+      </li>
+    </ul>
+  </div>
+</section>

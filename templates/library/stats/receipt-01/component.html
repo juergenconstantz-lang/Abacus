@@ -1,0 +1,128 @@
+<section class="rcstats" aria-label="The cost of waiting">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+    .rcstats{
+      --rc-paper:#F6F3EC; --rc-paper-ink:#33322C; --rc-stamp:#C0392B;
+      --rc-mono:ui-monospace,'Courier New',monospace;
+      position:relative; overflow:hidden; isolation:isolate;
+      background:var(--color-ink); color:var(--color-fg);
+      font-family:var(--font-sans); padding:110px 40px;
+    }
+    .rcstats *{ box-sizing:border-box; }
+    .rcstats__inner{ max-width:1180px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:22px; }
+
+    .rcstats__title{
+      font-family:var(--font-display); font-weight:700;
+      font-size:clamp(28px,3.6vw,40px); line-height:1.15; letter-spacing:-.02em;
+      text-align:center; margin:0;
+      animation:rcstats-up .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .rcstats__lead{
+      color:var(--color-fg-2); font-size:clamp(15px,1.7vw,18px); line-height:1.6;
+      text-align:center; max-width:640px; margin:0;
+      animation:rcstats-up .7s .08s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    .rcstats__receipt{
+      width:min(360px,100%); background:var(--rc-paper); color:var(--rc-paper-ink);
+      margin-top:22px; padding:38px 28px 22px; position:relative;
+      box-shadow:0 30px 60px -24px rgb(0 0 0 / .8);
+      animation:rcstats-up .8s .16s cubic-bezier(.2,.7,.2,1) both;
+      transition:transform .25s ease;
+    }
+    .rcstats__receipt:hover{ transform:rotate(-.6deg) translateY(-3px); }
+    /* zigzag torn edges */
+    .rcstats__receipt::before, .rcstats__receipt::after{
+      content:""; position:absolute; left:0; right:0; height:10px;
+      background-image:radial-gradient(circle at 6px -2px, transparent 6px, var(--rc-paper) 6px);
+      background-size:12px 10px;
+    }
+    .rcstats__receipt::before{ top:-9px; transform:scaleY(-1); }
+    .rcstats__receipt::after{ bottom:-9px; }
+    .rcstats__tape{
+      position:absolute; top:-13px; left:50%; transform:translateX(-50%) rotate(-3deg);
+      width:104px; height:26px; background:color-mix(in srgb, var(--color-brand) 42%, #fff 18%);
+      opacity:.55;
+    }
+    .rcstats__receipt h3{
+      font-family:var(--rc-mono); font-size:13px; font-weight:700; letter-spacing:.02em;
+      text-align:center; margin:0 0 4px;
+    }
+    .rcstats__receipt small{ display:block; font-family:var(--rc-mono); font-size:11.5px; text-align:center; color:#7a776b; margin-bottom:18px; }
+    .rcstats__rows{ font-family:var(--rc-mono); font-size:12.5px; line-height:2.1; }
+    .rcstats__row{ display:flex; justify-content:space-between; gap:10px; }
+    .rcstats__row span:first-child{ white-space:nowrap; }
+    .rcstats__row span:last-child{ text-align:right; }
+    .rcstats__hr{ border:none; border-top:1px dashed #b9b4a4; margin:10px 0; }
+    .rcstats__total{ font-weight:700; }
+    .rcstats__note{ font-family:var(--rc-mono); font-size:10.5px; text-align:center; color:#7a776b; margin:14px 0 0; line-height:1.7; }
+    .rcstats__stamp{
+      position:absolute; top:64px; left:50%; transform:translateX(-50%) rotate(-8deg);
+      color:var(--rc-stamp); border:2px solid var(--rc-stamp); border-radius:4px;
+      padding:3px 10px; font-family:var(--rc-mono); font-weight:700; font-size:13px; opacity:.72;
+    }
+    .rcstats__barcode{
+      height:34px; margin-top:12px;
+      background:repeating-linear-gradient(90deg, #2a2a24 0 2px, transparent 2px 4px, #2a2a24 4px 5px, transparent 5px 9px);
+    }
+
+    .rcstats__kick{
+      margin-top:26px; text-align:center;
+      animation:rcstats-up .7s .3s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .rcstats__kick small{
+      display:block; font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      color:var(--color-fg-3); margin-bottom:10px;
+    }
+    .rcstats__kick strong{
+      font-family:var(--font-display); font-weight:700; font-size:clamp(24px,3.2vw,34px);
+      color:var(--color-brand-bright);
+    }
+    .rcstats__chevrons{ color:var(--color-brand-bright); font-size:22px; line-height:.85; font-weight:700; opacity:.8; margin-top:12px; }
+
+    @keyframes rcstats-up{ from{ opacity:0; transform:translateY(18px);} to{ opacity:1; transform:translateY(0);} }
+
+    @media (max-width:1000px){ .rcstats{ padding:80px 28px; } }
+    @media (max-width:600px){ .rcstats{ padding:64px 18px; } }
+    @media (prefers-reduced-motion:reduce){
+      .rcstats *, .rcstats *::before, .rcstats *::after{ animation:none !important; transition:none !important; }
+    }
+  </style>
+
+  <div class="rcstats__inner">
+    <h2 class="rcstats__title">Waiting feels free. It isn't.</h2>
+    <p class="rcstats__lead">Nobody sends an invoice for "I'll start someday" — so the cost stays invisible. But every month the project sits unfinished, the same bill quietly prints itself:</p>
+
+    <div class="rcstats__receipt">
+      <span class="rcstats__tape" aria-hidden="true"></span>
+      <h3>*** THE "SOMEDAY" RECEIPT ***</h3>
+      <small>what waiting pays out, monthly</small>
+      <div class="rcstats__rows">
+        <div class="rcstats__row"><span>Momentum</span><span>none</span></div>
+        <div class="rcstats__row"><span>Results</span><span>none</span></div>
+        <div class="rcstats__row"><span>Returns</span><span>$0.00</span></div>
+        <div class="rcstats__row"><span>Your spot</span><span>taken by others</span></div>
+      </div>
+      <hr class="rcstats__hr">
+      <div class="rcstats__rows rcstats__total">
+        <div class="rcstats__row"><span>TOTAL EARNED</span><span>$0.00</span></div>
+      </div>
+      <p class="rcstats__note">* this receipt reprints itself every month<br>until you start *</p>
+      <span class="rcstats__stamp">STILL WAITING</span>
+      <div class="rcstats__barcode" aria-hidden="true"></div>
+    </div>
+
+    <div class="rcstats__kick">
+      <small>But this bill is optional</small>
+      <strong>There's a faster route</strong>
+      <div class="rcstats__chevrons" aria-hidden="true">⌄<br>⌄</div>
+    </div>
+  </div>
+</section>

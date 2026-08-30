@@ -1,0 +1,279 @@
+<section class="biz-tst" aria-label="Testimonials">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .biz-tst{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      font-family:var(--font-sans);
+      color:var(--color-fg);
+      /* soft warm-white wash mirroring the Figma section fill */
+      background:
+        radial-gradient(120% 90% at 78% 30%, var(--color-ink-2) 0%, rgba(255,244,247,0) 55%),
+        linear-gradient(180deg, #FFFFFF 0%, #FFFBFC 60%, #FDF6F8 100%);
+      padding:64px 40px 96px;
+    }
+
+    .biz-tst__inner{
+      position:relative;
+      max-width:1170px;
+      margin:0 auto;
+    }
+
+    /* ---- Header ---- */
+    .biz-tst__eyebrow{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:16px;
+      line-height:1;
+      letter-spacing:.06em;
+      color:var(--color-accent);
+      margin:0 0 14px;
+      text-transform:uppercase;
+    }
+    .biz-tst__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:36px;
+      line-height:1.28;
+      letter-spacing:.72px;
+      color:var(--color-fg);
+      margin:0;
+    }
+
+    /* ---- Stage: map + floating card ---- */
+    .biz-tst__stage{
+      position:relative;
+      margin-top:8px;
+      min-height:620px;
+    }
+
+    /* World map graphic */
+    .biz-tst__map{
+      position:absolute;
+      top:40px;
+      left:-2%;
+      width:92%;
+      height:auto;
+      z-index:0;
+      pointer-events:none;
+      user-select:none;
+    }
+
+    /* Pulsing location pins layered over the map */
+    .biz-tst__pins{
+      position:absolute;
+      top:40px;
+      left:-2%;
+      width:92%;
+      height:auto;
+      z-index:1;
+      pointer-events:none;
+      aspect-ratio:1244 / 831;
+    }
+    .biz-tst__pin{
+      position:absolute;
+      width:1.15%;
+      aspect-ratio:1;
+      border-radius:50%;
+      transform:translate(-50%,-50%);
+    }
+    .biz-tst__pin::after{
+      content:"";
+      position:absolute;
+      inset:-3px;
+      border-radius:50%;
+      border:1.5px solid currentColor;
+      opacity:0;
+      animation:biz-tst-pulse 2.8s ease-out infinite;
+    }
+    .biz-tst__pin--brand{ background:var(--color-brand); color:var(--color-brand); }
+    .biz-tst__pin--accent{ background:var(--color-accent); color:var(--color-accent); }
+    .biz-tst__pin--ink{ background:var(--color-fg); color:var(--color-fg); }
+
+    @keyframes biz-tst-pulse{
+      0%{ transform:scale(.6); opacity:.9; }
+      70%{ transform:scale(2.6); opacity:0; }
+      100%{ transform:scale(2.6); opacity:0; }
+    }
+
+    /* ---- Testimonial card ---- */
+    .biz-tst__card{
+      position:relative;
+      z-index:2;
+      margin-left:auto;
+      width:534px;
+      max-width:100%;
+      background:var(--color-panel);
+      padding:30px 30px 34px;
+      box-shadow:40px 0 70px rgba(123,67,67,.07), -40px 100px 70px rgba(122,79,79,.07);
+    }
+    .biz-tst__quote-mark{
+      display:block;
+      width:39px;
+      height:auto;
+      color:var(--color-brand);
+      margin-bottom:16px;
+    }
+    .biz-tst__quote{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:18px;
+      line-height:1.778;
+      color:var(--color-fg-2);
+      margin:0 0 34px;
+      max-width:474px;
+    }
+    .biz-tst__person{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+    .biz-tst__avatar{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      object-fit:cover;
+      flex:0 0 auto;
+      display:block;
+    }
+    .biz-tst__name{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:22px;
+      line-height:1.2;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .biz-tst__role{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:14px;
+      line-height:1.3;
+      color:var(--color-fg-3);
+      margin:4px 0 0;
+    }
+
+    /* ---- Entrance reveal (staggered, plays once) ---- */
+    @keyframes biz-tst-rise{
+      from{ opacity:0; transform:translateY(26px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes biz-tst-fade{
+      from{ opacity:0; }
+      to{ opacity:1; }
+    }
+    .biz-tst__eyebrow{ animation:biz-tst-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .biz-tst__title{ animation:biz-tst-rise .7s cubic-bezier(.2,.7,.2,1) .08s both; }
+    .biz-tst__map{ animation:biz-tst-fade 1s ease .2s both; }
+    .biz-tst__card{ animation:biz-tst-rise .8s cubic-bezier(.2,.7,.2,1) .28s both; }
+    .biz-tst__card:hover{ transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .biz-tst{ padding:52px 28px 72px; }
+      .biz-tst__title{ font-size:30px; }
+      .biz-tst__stage{ min-height:0; margin-top:24px; }
+      /* stack: map on top, card below, card overlaps the map's lower edge */
+      .biz-tst__map-wrap{ position:relative; width:100%; }
+      .biz-tst__map{
+        position:relative;
+        top:auto; left:auto;
+        width:100%;
+        margin:0 auto;
+        display:block;
+      }
+      /* pins overlay the map, matching its box exactly */
+      .biz-tst__pins{
+        top:0; left:0;
+        width:100%;
+        height:100%;
+      }
+      .biz-tst__card{
+        margin:-40px auto 0;
+        width:534px;
+      }
+    }
+    @media (max-width:600px){
+      .biz-tst{ padding:40px 16px 56px; }
+      .biz-tst__title{ font-size:24px; line-height:1.25; }
+      .biz-tst__eyebrow{ font-size:14px; }
+      .biz-tst__card{
+        margin-top:-24px;
+        padding:24px 22px 26px;
+      }
+      .biz-tst__quote{ font-size:16px; line-height:1.7; margin-bottom:24px; }
+      .biz-tst__name{ font-size:20px; }
+      .biz-tst__quote-mark{ width:34px; }
+    }
+
+    /* ---- Accessibility: honour reduced-motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .biz-tst__eyebrow,.biz-tst__title,.biz-tst__map,.biz-tst__card{ animation:none !important; }
+      .biz-tst__pin::after{ animation:none !important; }
+      .biz-tst__card{ transition:none !important; }
+    }
+  </style>
+
+  <div class="biz-tst__inner">
+    <!-- Header -->
+    <p class="biz-tst__eyebrow">Testimonial</p>
+    <h2 class="biz-tst__title">What Our<br>Customer&rsquo;s Say</h2>
+
+    <!-- Stage -->
+    <div class="biz-tst__stage">
+      <div class="biz-tst__map-wrap">
+        <img class="biz-tst__map" src="images/world-map.png" alt="World map showing customer locations" width="1244" height="831">
+        <!-- Pulsing location pins (percentages relative to the map) -->
+        <div class="biz-tst__pins" aria-hidden="true">
+          <span class="biz-tst__pin biz-tst__pin--brand" style="left:34%;top:5%"></span>
+          <span class="biz-tst__pin biz-tst__pin--brand" style="left:29%;top:16%"></span>
+          <span class="biz-tst__pin biz-tst__pin--brand" style="left:17%;top:22%"></span>
+          <span class="biz-tst__pin biz-tst__pin--accent" style="left:22%;top:22%"></span>
+          <span class="biz-tst__pin biz-tst__pin--ink" style="left:24%;top:26%"></span>
+          <span class="biz-tst__pin biz-tst__pin--accent" style="left:26%;top:31%"></span>
+          <span class="biz-tst__pin biz-tst__pin--ink" style="left:22%;top:29%"></span>
+          <span class="biz-tst__pin biz-tst__pin--ink" style="left:52%;top:24%"></span>
+          <span class="biz-tst__pin biz-tst__pin--ink" style="left:50%;top:31%"></span>
+          <span class="biz-tst__pin biz-tst__pin--accent" style="left:53%;top:32%"></span>
+          <span class="biz-tst__pin biz-tst__pin--brand" style="left:45%;top:39%"></span>
+          <span class="biz-tst__pin biz-tst__pin--brand" style="left:57%;top:39%"></span>
+          <span class="biz-tst__pin biz-tst__pin--accent" style="left:53%;top:45%"></span>
+          <span class="biz-tst__pin biz-tst__pin--accent" style="left:56%;top:51%"></span>
+          <span class="biz-tst__pin biz-tst__pin--brand" style="left:31%;top:53%"></span>
+          <span class="biz-tst__pin biz-tst__pin--accent" style="left:34%;top:60%"></span>
+          <span class="biz-tst__pin biz-tst__pin--brand" style="left:29%;top:73%"></span>
+          <span class="biz-tst__pin biz-tst__pin--brand" style="left:52%;top:63%"></span>
+          <span class="biz-tst__pin biz-tst__pin--brand" style="left:79%;top:54%"></span>
+          <span class="biz-tst__pin biz-tst__pin--accent" style="left:84%;top:73%"></span>
+          <span class="biz-tst__pin biz-tst__pin--accent" style="left:81%;top:76%"></span>
+        </div>
+      </div>
+
+      <!-- Testimonial card -->
+      <figure class="biz-tst__card">
+        <svg class="biz-tst__quote-mark" viewBox="0 0 39 29" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M17 29V15.5C17 6.94 10.06 0 1.5 0H0v6.5h1.5C6.47 6.5 10.5 10.53 10.5 15.5V17H2v12h15Zm22 0V15.5C39 6.94 32.06 0 23.5 0H22v6.5h1.5C28.47 6.5 32.5 10.53 32.5 15.5V17H24v12h15Z"/>
+        </svg>
+        <blockquote class="biz-tst__quote">
+          I really like the team for example, a relationship-focused performance expectation might be that the employee sustain collegial working relationships with her peers, subordinates and customers.
+        </blockquote>
+        <figcaption class="biz-tst__person">
+          <img class="biz-tst__avatar" src="images/avatar.png" alt="Gloria Jessica" width="60" height="60">
+          <div>
+            <p class="biz-tst__name">Gloria Jessica</p>
+            <p class="biz-tst__role">Product Designer</p>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

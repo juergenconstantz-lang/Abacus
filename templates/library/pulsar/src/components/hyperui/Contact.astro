@@ -1,0 +1,59 @@
+---
+// Tokenized from HyperUI (MIT) — marketing/contact-forms/1.html. Category: contact.
+// Palette remapped to the shared token contract; content is placeholder.
+---
+<!doctype html>
+<html lang="en" class="dark font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="p-6">
+    <form
+      action="#"
+      class="mx-auto max-w-md space-y-4 rounded-lg border border-line bg-ink p-6"
+    >
+      <div>
+        <label class="block text-sm font-medium text-fg" for="name">Name</label>
+
+        <input
+          class="mt-1 w-full rounded-lg border-line focus:border-brand focus:outline-none"
+          id="name"
+          type="text"
+          placeholder="Your name"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-fg" for="email">Email</label>
+
+        <input
+          class="mt-1 w-full rounded-lg border-line focus:border-brand focus:outline-none"
+          id="email"
+          type="email"
+          placeholder="Your email"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-fg" for="message">Message</label>
+
+        <textarea
+          class="mt-1 w-full resize-none rounded-lg border-line focus:border-brand focus:outline-none"
+          id="message"
+          rows="4"
+          placeholder="Your message"
+        ></textarea>
+      </div>
+
+      <button
+        class="block w-full rounded-lg border border-brand bg-brand px-12 py-3 text-sm font-medium text-fg transition-colors hover:bg-transparent hover:text-brand"
+        type="submit"
+      >
+        Send Message
+      </button>
+    </form>
+  </body>
+</html>

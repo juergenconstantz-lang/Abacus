@@ -1,0 +1,61 @@
+<section class="tk2mq" aria-label="Highlights ticker">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+    .tk2mq{
+      position:relative; overflow:hidden;
+      background:var(--color-ink); font-family:var(--font-sans);
+      padding:34px 0;
+    }
+    .tk2mq *{ box-sizing:border-box; }
+    .tk2mq__band{
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:#fff; transform:rotate(-1.4deg) scale(1.02);
+      padding:13px 0; overflow:hidden;
+      box-shadow:0 18px 40px -18px color-mix(in srgb, var(--color-brand) 55%, transparent);
+    }
+    .tk2mq__track{
+      display:flex; align-items:center; gap:28px; white-space:nowrap; width:max-content;
+      font-family:var(--font-display); font-weight:800; font-size:14px; letter-spacing:.07em;
+      animation:tk2mq-scroll 38s linear infinite;
+    }
+    .tk2mq__band:hover .tk2mq__track{ animation-play-state:paused; }
+    .tk2mq__track svg{ flex-shrink:0; opacity:.65; }
+    @keyframes tk2mq-scroll{ to{ transform:translateX(-50%); } }
+    @media (prefers-reduced-motion:reduce){
+      .tk2mq *{ animation:none !important; }
+      .tk2mq__band{ transform:none; }
+    }
+  </style>
+
+  <div class="tk2mq__band">
+    <div class="tk2mq__track">
+      <span>RESULTS ARE LIVE RIGHT NOW</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.6-6.2 4.6 2.4-7.4L2 9.4h7.6z"/></svg>
+      <span>APPROVED ON THE FIRST TRY</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.6-6.2 4.6 2.4-7.4L2 9.4h7.6z"/></svg>
+      <span>NO EXPERIENCE NEEDED</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.6-6.2 4.6 2.4-7.4L2 9.4h7.6z"/></svg>
+      <span>ONE-TIME PRICE — NO SUBSCRIPTION, EVER</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.6-6.2 4.6 2.4-7.4L2 9.4h7.6z"/></svg>
+      <span>FROM BLANK IDEA TO DONE IN HOURS</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.6-6.2 4.6 2.4-7.4L2 9.4h7.6z"/></svg>
+      <span>RESULTS ARE LIVE RIGHT NOW</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.6-6.2 4.6 2.4-7.4L2 9.4h7.6z"/></svg>
+      <span>APPROVED ON THE FIRST TRY</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.6-6.2 4.6 2.4-7.4L2 9.4h7.6z"/></svg>
+      <span>NO EXPERIENCE NEEDED</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.6-6.2 4.6 2.4-7.4L2 9.4h7.6z"/></svg>
+      <span>ONE-TIME PRICE — NO SUBSCRIPTION, EVER</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.6-6.2 4.6 2.4-7.4L2 9.4h7.6z"/></svg>
+      <span>FROM BLANK IDEA TO DONE IN HOURS</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.6-6.2 4.6 2.4-7.4L2 9.4h7.6z"/></svg>
+    </div>
+  </div>
+</section>

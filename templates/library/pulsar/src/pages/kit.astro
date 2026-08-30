@@ -1,0 +1,29 @@
+---
+// Library kitchen-sink: every catalogued section, from BOTH sources, under ONE
+// design system (the shared token contract). Used to verify the whole library
+// builds and to eyeball cohesion. Not a user page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import LogoCloud from '../components/home/LogoCloud.astro';
+import Features from '../components/home/Features.astro';
+import CodeShowcase from '../components/home/CodeShowcase.astro';
+import Observability from '../components/home/Observability.astro';
+import Steps from '../components/astrowind/Steps.astro';
+import Pricing from '../components/home/Pricing.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import Faq from '../components/astrowind/Faq.astro';
+import CTA from '../components/home/CTA.astro';
+---
+
+<BaseLayout title="Component library — kitchen sink">
+  <Hero />
+  <LogoCloud />
+  <Features />
+  <CodeShowcase />
+  <Observability />
+  <Steps />
+  <Pricing />
+  <Testimonials />
+  <Faq />
+  <CTA />
+</BaseLayout>

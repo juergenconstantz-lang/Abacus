@@ -1,0 +1,335 @@
+<section class="optin" aria-label="Register for the free masterclass">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .optin{
+      position:relative;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .optin *{ box-sizing:border-box; }
+
+    /* ambient brand glow behind the form */
+    .optin__glow{
+      position:absolute;
+      top:-140px; right:-80px;
+      width:720px; height:520px;
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 24%, transparent), transparent 72%);
+      filter:blur(90px);
+      pointer-events:none;
+      z-index:0;
+    }
+    .optin__inner{
+      position:relative;
+      z-index:1;
+      max-width:1160px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:64px;
+      align-items:center;
+    }
+
+    /* ---- Left: the pitch ---- */
+    .optin__copy{ min-width:0; }
+    .optin__eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin:0 0 20px;
+      padding:7px 14px;
+      border:1px solid var(--color-line-2);
+      border-radius:100px;
+      background:color-mix(in srgb, var(--color-brand) 12%, transparent);
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:.75rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--color-brand-bright);
+    }
+    .optin__eyebrow svg{ width:14px; height:14px; display:block; flex:none; }
+    .optin__title{
+      margin:0 0 16px;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:44px;
+      line-height:1.1;
+      letter-spacing:-0.6px;
+      color:var(--color-fg);
+      max-width:16ch;
+    }
+    .optin__sub{
+      margin:0 0 28px;
+      font-size:1.0625rem;
+      line-height:1.5;
+      color:var(--color-fg-2);
+      max-width:44ch;
+    }
+    .optin__list{
+      list-style:none;
+      margin:0 0 28px;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .optin__item{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      font-size:1rem;
+      line-height:1.4;
+      color:var(--color-fg);
+    }
+    .optin__check{
+      width:22px; height:22px;
+      flex:none;
+      margin-top:1px;
+      display:grid;
+      place-items:center;
+      border-radius:100px;
+      background:color-mix(in srgb, var(--color-brand) 18%, transparent);
+      color:var(--color-brand-bright);
+    }
+    .optin__check svg{ width:13px; height:13px; display:block; stroke-width:2.4; }
+    .optin__when{
+      display:inline-flex;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+      padding:12px 18px;
+      border:1px solid var(--color-line);
+      border-radius:12px;
+      background:var(--color-ink-2);
+      font-size:.9375rem;
+      font-weight:500;
+      color:var(--color-fg-2);
+    }
+    .optin__when-piece{ display:inline-flex; align-items:center; gap:8px; }
+    .optin__when svg{ width:17px; height:17px; display:block; flex:none; color:var(--color-accent-bright); }
+
+    /* ---- Right: the form card ---- */
+    .optin__card{
+      position:relative;
+      background:linear-gradient(180deg, var(--color-panel), var(--color-panel-2));
+      border:1px solid color-mix(in srgb, var(--color-brand) 30%, var(--color-line-2));
+      border-radius:var(--radius);
+      padding:36px;
+      box-shadow:0 40px 80px rgba(0,0,0,.4), 0 0 0 1px var(--color-line) inset,
+                 0 0 60px color-mix(in srgb, var(--color-brand) 14%, transparent);
+      min-width:0;
+    }
+    .optin__card-label{
+      margin:0 0 6px;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:1.375rem;
+      letter-spacing:-0.3px;
+      color:var(--color-fg);
+    }
+    .optin__card-hint{
+      margin:0 0 24px;
+      font-size:.9375rem;
+      line-height:1.45;
+      color:var(--color-fg-3);
+    }
+    .optin__form{ display:flex; flex-direction:column; gap:14px; }
+    .optin__field{ display:flex; flex-direction:column; gap:7px; }
+    .optin__field-label{
+      font-size:.8125rem;
+      font-weight:700;
+      letter-spacing:.02em;
+      color:var(--color-fg-2);
+    }
+    .optin__input{
+      width:100%;
+      padding:14px 16px;
+      border:1px solid var(--color-line-2);
+      border-radius:12px;
+      background:var(--color-ink-2);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      font-size:1rem;
+      line-height:1.3;
+      transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .optin__input::placeholder{ color:var(--color-fg-3); }
+    .optin__input:hover{ border-color:color-mix(in srgb, var(--color-brand) 34%, var(--color-line-2)); }
+    .optin__input:focus{
+      outline:none;
+      border-color:var(--color-brand);
+      box-shadow:0 0 0 3px color-mix(in srgb, var(--color-brand) 32%, transparent);
+      background:color-mix(in srgb, var(--color-brand) 6%, var(--color-ink-2));
+    }
+    .optin__btn-filled{
+      margin-top:6px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      width:100%;
+      padding:16px 28px;
+      border:0;
+      border-radius:100px;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:var(--color-ink);
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:1.0625rem;
+      line-height:1;
+      white-space:nowrap;
+      cursor:pointer;
+      box-shadow:0 30px 50px rgba(168,22,75,.25);
+      transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .optin__btn-filled svg{ width:18px; height:18px; flex:none; }
+    .optin__btn-filled:hover{
+      transform:translateY(-2px);
+      filter:brightness(1.05);
+      box-shadow:0 34px 56px rgba(168,22,75,.32);
+    }
+    .optin__btn-filled:active{ transform:translateY(0); }
+    .optin__btn-filled:focus-visible{ outline:2px solid var(--color-brand-bright); outline-offset:3px; }
+    .optin__privacy{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin:14px 0 0;
+      font-size:.8125rem;
+      line-height:1.4;
+      color:var(--color-fg-3);
+    }
+    .optin__privacy svg{ width:14px; height:14px; display:block; flex:none; color:var(--color-fg-2); }
+    .optin__proof{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-top:20px;
+      padding-top:18px;
+      border-top:1px solid var(--color-line);
+      font-size:.875rem;
+      font-weight:500;
+      color:var(--color-fg-2);
+    }
+    .optin__dot{
+      width:8px; height:8px;
+      flex:none;
+      border-radius:100px;
+      background:var(--color-brand-bright);
+      box-shadow:0 0 0 4px color-mix(in srgb, var(--color-brand) 22%, transparent);
+    }
+    .optin__proof b{ color:var(--color-fg); font-weight:700; }
+
+    /* ---- Entrance reveal (on-load, staggered, ends visible) ---- */
+    @keyframes optin-rise{
+      from{ opacity:0; transform:translateY(24px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .optin__copy{ animation:optin-rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay:.06s; }
+    .optin__card{ animation:optin-rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay:.2s; }
+
+    @media (prefers-reduced-motion:reduce){
+      .optin__copy,.optin__card{ animation:none !important; }
+      .optin__input,.optin__btn-filled{ transition:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .optin{ padding:72px 24px; }
+      .optin__inner{ gap:44px; }
+      .optin__title{ font-size:36px; }
+    }
+    @media (max-width:820px){
+      .optin__inner{ grid-template-columns:1fr; gap:36px; }
+      .optin__title{ max-width:none; }
+      .optin__sub{ max-width:none; }
+    }
+    @media (max-width:600px){
+      .optin{ padding:56px 16px; }
+      .optin__title{ font-size:30px; letter-spacing:-0.4px; }
+      .optin__sub{ font-size:1rem; }
+      .optin__card{ padding:26px 20px; }
+      .optin__when{ gap:12px; }
+    }
+  </style>
+
+  <div class="optin__glow" aria-hidden="true"></div>
+
+  <div class="optin__inner">
+    <div class="optin__copy">
+      <span class="optin__eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2"/></svg>
+        Free live training
+      </span>
+      <h2 class="optin__title">Register for the free masterclass</h2>
+      <p class="optin__sub">A hands&#8209;on session where we build the exact system used to turn one offer into predictable, repeatable revenue &mdash; no fluff, no pitch&#8209;fest.</p>
+
+      <ul class="optin__list">
+        <li class="optin__item">
+          <span class="optin__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span>The 3&#8209;part framework for an offer people actually buy</span>
+        </li>
+        <li class="optin__item">
+          <span class="optin__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span>How to fill a launch without a big audience or ad budget</span>
+        </li>
+        <li class="optin__item">
+          <span class="optin__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span>The one metric that tells you it&#8217;s working &mdash; live walkthrough</span>
+        </li>
+      </ul>
+
+      <div class="optin__when">
+        <span class="optin__when-piece">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+          Thursday
+        </span>
+        <span class="optin__when-piece">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          7pm &middot; 45 min
+        </span>
+      </div>
+    </div>
+
+    <div class="optin__card">
+      <p class="optin__card-label">Save your seat</p>
+      <p class="optin__card-hint">Enter your details and we&#8217;ll send the joining link plus the replay.</p>
+
+      <form class="optin__form" action="#" method="post" novalidate>
+        <div class="optin__field">
+          <label class="optin__field-label" for="optin-name">First name</label>
+          <input class="optin__input" type="text" id="optin-name" name="name" placeholder="Jordan" autocomplete="given-name">
+        </div>
+        <div class="optin__field">
+          <label class="optin__field-label" for="optin-email">Email address</label>
+          <input class="optin__input" type="email" id="optin-email" name="email" placeholder="you@email.com" autocomplete="email" required>
+        </div>
+        <button class="optin__btn-filled" type="submit">
+          Save my seat
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="optin__privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          No spam, ever. Unsubscribe in one click.
+        </p>
+      </form>
+
+      <div class="optin__proof">
+        <span class="optin__dot" aria-hidden="true"></span>
+        <span>Join <b>2,300+</b> registered &middot; a few seats left</span>
+      </div>
+    </div>
+  </div>
+</section>
