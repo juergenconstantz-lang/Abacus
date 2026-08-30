@@ -1,0 +1,271 @@
+<footer class="offer-footer" aria-label="Site footer">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-footer{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:80px;
+      padding:32px 0 0;
+      isolation:isolate;
+    }
+    .offer-footer *{ box-sizing:border-box; }
+
+    /* Ambient glow behind the cards (echoes the pink radial in each card) */
+    .offer-footer__glow{
+      position:absolute;
+      left:50%; top:120px;
+      width:80%; height:420px;
+      transform:translateX(-50%);
+      background:radial-gradient(60% 100% at 50% 0%, color-mix(in srgb, var(--color-brand) 22%, transparent), color-mix(in srgb, var(--color-brand) 0%, transparent) 70%);
+      filter:blur(80px);
+      pointer-events:none;
+      z-index:0;
+    }
+    .offer-footer > *:not(.offer-footer__glow){ position:relative; z-index:1; }
+
+    /* Shared centred container */
+    .offer-footer__inner{
+      width:100%;
+      max-width:1360px;
+      margin:0 auto;
+      padding:0 40px;
+    }
+
+    /* ---- Top bar ---- */
+    .offer-footer__bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      flex-wrap:wrap;
+    }
+    .offer-footer__copyright{
+      display:flex;
+      align-items:center;
+      gap:28px;
+      flex-wrap:wrap;
+      margin:0;
+      font-size:17px;
+      line-height:1.35;
+    }
+    .offer-footer__copyright > span{
+      font-weight:700;
+      color:var(--color-fg);
+      white-space:nowrap;
+    }
+    .offer-footer__copyright a{
+      font-weight:400;
+      color:var(--color-fg-2);
+      text-decoration:none;
+      white-space:nowrap;
+      transition:color .15s ease;
+    }
+    .offer-footer__copyright a:hover{ color:var(--color-brand-bright); }
+
+    .offer-footer__social{
+      display:flex;
+      align-items:center;
+      gap:24px;
+      flex:0 0 auto;
+    }
+    .offer-footer__social a{
+      display:inline-flex;
+      color:var(--color-fg);
+      transition:color .15s ease, transform .15s ease;
+    }
+    .offer-footer__social a:hover{ color:var(--color-brand-bright); transform:translateY(-2px); }
+    .offer-footer__social svg{ width:24px; height:24px; display:block; }
+
+    /* ---- Value-proposition cards ---- */
+    .offer-footer__cards{
+      display:flex;
+      gap:32px;
+      justify-content:center;
+      align-items:stretch;
+      width:100%;
+      max-width:1360px;
+      margin:0 auto;
+      padding:0 40px;
+      overflow-x:auto;
+      scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+      scroll-snap-type:x mandatory;
+    }
+    .offer-footer__cards::-webkit-scrollbar{ display:none; }
+
+    .offer-footer__card{
+      position:relative;
+      flex:0 0 300px;
+      min-height:376px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:40px;
+      padding:24px;
+      border-radius:24px;
+      border:1.5px solid var(--color-line-2);
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 6%, transparent), color-mix(in srgb, var(--color-brand) 0%, transparent) 60%),
+        linear-gradient(180deg, rgba(210,210,210,.10), rgba(60,60,66,.06));
+      box-shadow:0 10px 20px rgba(0,0,0,.35);
+      scroll-snap-align:center;
+      overflow:hidden;
+      transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease;
+    }
+    /* soft pink glow rising from the bottom of each card */
+    .offer-footer__card::after{
+      content:"";
+      position:absolute;
+      left:50%; bottom:0;
+      width:120%; height:60%;
+      transform:translateX(-50%);
+      background:radial-gradient(50% 100% at 50% 100%, color-mix(in srgb, var(--color-brand) 28%, transparent), color-mix(in srgb, var(--color-brand) 0%, transparent) 70%);
+      pointer-events:none;
+      z-index:0;
+    }
+    .offer-footer__card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 22px 40px rgba(0,0,0,.45);
+      border-color:var(--color-brand);
+    }
+    .offer-footer__card > *{ position:relative; z-index:1; }
+    .offer-footer__card-icon{
+      width:144px; height:144px;
+      flex:0 0 auto;
+    }
+    .offer-footer__card-icon img,
+    .offer-footer__card-icon .offer-footer__card-icon-img{
+      width:100%; height:100%; display:block;
+      background:var(--color-brand);
+      -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+      -webkit-mask-position:center; mask-position:center;
+      -webkit-mask-size:100% 100%; mask-size:100% 100%;
+    }
+    .offer-footer__card-text{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      text-align:center;
+      width:100%;
+    }
+    .offer-footer__card-title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:24px;
+      line-height:1;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-footer__card-copy{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:20px;
+      line-height:1.2;
+      color:var(--color-fg-2);
+      margin:0;
+    }
+
+    /* ---- Big wordmark ---- */
+    .offer-footer__wordmark{
+      width:100%;
+      margin-top:0;
+      display:block;
+    }
+    .offer-footer__wordmark img{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    /* ---- Entrance reveal (staggered, plays once) ---- */
+    @keyframes offer-footer-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-footer__bar{ animation:offer-footer-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-footer__card{ animation:offer-footer-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-footer__card:nth-child(1){ animation-delay:.08s; }
+    .offer-footer__card:nth-child(2){ animation-delay:.16s; }
+    .offer-footer__card:nth-child(3){ animation-delay:.24s; }
+    .offer-footer__card:nth-child(4){ animation-delay:.32s; }
+    .offer-footer__wordmark{ animation:offer-footer-rise .8s cubic-bezier(.2,.7,.2,1) .4s both; }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-footer{ gap:56px; padding:24px 0 0; }
+      .offer-footer__inner{ padding:0 20px; }
+      .offer-footer__cards{ padding:0 20px; justify-content:flex-start; gap:20px; }
+      .offer-footer__card{ flex-basis:280px; min-height:340px; }
+      .offer-footer__copyright{ font-size:15px; gap:20px; }
+    }
+    @media (max-width:560px){
+      .offer-footer{ gap:40px; }
+      .offer-footer__bar{ flex-direction:column; align-items:flex-start; gap:20px; }
+      .offer-footer__social{ gap:20px; }
+      .offer-footer__cards{ padding:0 16px; gap:16px; }
+      .offer-footer__card{ flex-basis:78vw; min-height:320px; padding:20px; }
+      .offer-footer__card-icon{ width:112px; height:112px; }
+      .offer-footer__card-title{ font-size:22px; }
+      .offer-footer__card-copy{ font-size:18px; }
+    }
+
+    /* ---- Accessibility: honour reduced-motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .offer-footer__bar,
+      .offer-footer__card,
+      .offer-footer__wordmark{ animation:none !important; }
+      .offer-footer__card,
+      .offer-footer__social a{ transition:none; }
+    }
+  </style>
+
+  <div class="offer-footer__glow" aria-hidden="true"></div>
+
+  <!-- Top bar: copyright + legal links / social icons -->
+  <div class="offer-footer__inner">
+    <div class="offer-footer__bar">
+      <p class="offer-footer__copyright">
+        <span>Copyright &copy; 2023 DIVADSGN. All rights reserved</span>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Use</a>
+      </p>
+      <nav class="offer-footer__social" aria-label="Social media">
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.5 8.5H13c-.6 0-1 .4-1 1V12h2.5l-.4 2.5H12V21"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 5.8a8.3 8.3 0 0 1-2.4.7 4.1 4.1 0 0 0 1.8-2.3 8.3 8.3 0 0 1-2.6 1 4.1 4.1 0 0 0-7 3.8A11.7 11.7 0 0 1 3.4 4.7a4.1 4.1 0 0 0 1.3 5.5A4 4 0 0 1 2.8 9.7v.05a4.1 4.1 0 0 0 3.3 4 4.1 4.1 0 0 1-1.9.1 4.1 4.1 0 0 0 3.8 2.9A8.3 8.3 0 0 1 2 18.4a11.7 11.7 0 0 0 6.3 1.8c7.5 0 11.7-6.3 11.7-11.7v-.5A8.3 8.3 0 0 0 22 5.8Z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" aria-label="Dribbble">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 6.5c3.5 4 8.5 6 14 6M3 12.5c5-1 10 0 13.5 3M8.5 3c4 4.5 6 9.5 6 15.5"/></svg>
+        </a>
+        <a href="#" aria-label="Behance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5.2c1.5 0 2.6.9 2.6 2.3 0 1.1-.7 1.8-1.6 2 1.1.2 1.9 1 1.9 2.3 0 1.6-1.2 2.6-3 2.6H2Zm1.9 1.5v2.2h2.8c.8 0 1.3-.4 1.3-1.1 0-.7-.5-1.1-1.3-1.1Zm0 3.5v2.4h3c.9 0 1.4-.5 1.4-1.2 0-.8-.5-1.2-1.4-1.2ZM14 8.2h5M18.5 16.6c-2.2 0-3.6-1.5-3.6-3.7s1.4-3.8 3.5-3.8c2.2 0 3.5 1.6 3.5 4v.4h-5.2c.1 1.2.8 1.9 1.9 1.9.8 0 1.4-.3 1.7-1h1.5c-.4 1.4-1.6 2.2-3.3 2.2Zm-1.7-4.4h3.5c-.1-1-.7-1.7-1.7-1.7s-1.6.6-1.8 1.7Z"/></svg>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Oversized wordmark -->
+  <div class="offer-footer__wordmark" aria-hidden="true">
+    <img src="images/divadsgn.svg" alt="DIVADSGN" width="1452" height="227">
+  </div>
+</footer>

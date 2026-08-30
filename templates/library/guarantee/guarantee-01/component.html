@@ -1,0 +1,248 @@
+<section class="guar" aria-label="Money-back guarantee">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .guar{
+      position:relative;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .guar *{ box-sizing:border-box; }
+
+    /* soft ambient brand glow behind the panel */
+    .guar__glow{
+      position:absolute;
+      top:50%; left:50%;
+      width:760px; height:520px;
+      transform:translate(-50%,-50%);
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 24%, transparent), transparent 72%);
+      filter:blur(90px);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .guar__inner{
+      position:relative;
+      z-index:1;
+      max-width:1000px;
+      margin:0 auto;
+    }
+
+    /* ---- Panel ---- */
+    .guar__panel{
+      display:flex;
+      align-items:center;
+      gap:52px;
+      padding:52px 56px;
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, var(--color-panel), var(--color-panel-2));
+      border:1px solid color-mix(in srgb, var(--color-brand) 34%, var(--color-line-2));
+      box-shadow:0 40px 80px rgba(0,0,0,.4), inset 0 1px 0 rgb(236 236 236 / .06);
+    }
+
+    /* ---- Seal ---- */
+    .guar__seal{
+      flex:0 0 auto;
+      position:relative;
+      width:180px; height:180px;
+      display:grid;
+      place-items:center;
+      color:var(--color-brand-bright);
+    }
+    .guar__seal svg{
+      width:180px; height:180px;
+      display:block;
+      filter:drop-shadow(0 10px 26px color-mix(in srgb, var(--color-brand) 45%, transparent));
+    }
+    .guar__seal-center{
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      pointer-events:none;
+    }
+    .guar__seal-days{
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:38px;
+      line-height:.9;
+      letter-spacing:-1px;
+      color:var(--color-fg);
+    }
+    .guar__seal-lbl{
+      display:block;
+      margin-top:6px;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:12px;
+      letter-spacing:3px;
+      color:var(--color-brand-bright);
+    }
+
+    /* ---- Copy ---- */
+    .guar__copy{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      min-width:0;
+    }
+    .guar__eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      align-self:flex-start;
+      padding:6px 14px;
+      border-radius:100px;
+      background:color-mix(in srgb, var(--color-brand) 16%, transparent);
+      border:1px solid color-mix(in srgb, var(--color-brand) 34%, transparent);
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:12px;
+      letter-spacing:1.4px;
+      text-transform:uppercase;
+      color:var(--color-brand-bright);
+    }
+    .guar__eyebrow svg{ width:15px; height:15px; display:block; stroke:currentColor; }
+    .guar__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:34px;
+      line-height:1.14;
+      letter-spacing:-0.6px;
+      color:var(--color-fg);
+    }
+    .guar__lead{
+      margin:0;
+      font-size:17px;
+      line-height:1.5;
+      letter-spacing:-0.17px;
+      color:var(--color-fg-2);
+      max-width:46ch;
+    }
+
+    /* ---- Trust row ---- */
+    .guar__trust{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px 20px;
+      margin-top:6px;
+      padding:0;
+      list-style:none;
+    }
+    .guar__trust li{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:14px;
+      font-weight:500;
+      color:var(--color-fg);
+    }
+    .guar__trust svg{
+      width:18px; height:18px;
+      flex:0 0 auto;
+      stroke:var(--color-brand-bright);
+      stroke-width:2.4;
+    }
+
+    /* ---- Entrance reveal (ends visible) ---- */
+    @keyframes guar-rise{
+      from{ opacity:0; transform:translateY(26px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes guar-seal-pop{
+      0%{ opacity:0; transform:scale(.6) rotate(-24deg); }
+      60%{ opacity:1; transform:scale(1.06) rotate(4deg); }
+      100%{ opacity:1; transform:scale(1) rotate(0); }
+    }
+    .guar__panel{ animation:guar-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .guar__seal{ animation:guar-seal-pop .9s cubic-bezier(.2,.8,.2,1) .15s both; }
+    .guar__eyebrow{ animation:guar-rise .6s cubic-bezier(.2,.7,.2,1) .25s both; }
+    .guar__title{ animation:guar-rise .6s cubic-bezier(.2,.7,.2,1) .33s both; }
+    .guar__lead{ animation:guar-rise .6s cubic-bezier(.2,.7,.2,1) .41s both; }
+    .guar__trust{ animation:guar-rise .6s cubic-bezier(.2,.7,.2,1) .49s both; }
+
+    @media (prefers-reduced-motion:reduce){
+      .guar__panel,.guar__seal,.guar__eyebrow,.guar__title,.guar__lead,.guar__trust{ animation:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .guar{ padding:72px 24px; }
+      .guar__panel{ gap:40px; padding:44px 40px; }
+      .guar__title{ font-size:29px; }
+    }
+    @media (max-width:700px){
+      .guar{ padding:56px 16px; }
+      .guar__panel{
+        flex-direction:column;
+        text-align:center;
+        gap:28px;
+        padding:40px 24px;
+      }
+      .guar__copy{ align-items:center; }
+      .guar__lead{ font-size:16px; }
+      .guar__trust{ justify-content:center; }
+      .guar__title{ font-size:26px; letter-spacing:-0.3px; }
+    }
+    @media (max-width:390px){
+      .guar__seal, .guar__seal svg{ width:150px; height:150px; }
+      .guar__seal-days{ font-size:32px; }
+    }
+  </style>
+
+  <div class="guar__glow" aria-hidden="true"></div>
+
+  <div class="guar__inner">
+    <div class="guar__panel">
+      <div class="guar__seal" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- ribbon tails -->
+          <path d="M74 150 L58 194 L82 180 L92 200 L104 158" fill="currentColor" opacity=".9"/>
+          <path d="M126 150 L142 194 L118 180 L108 200 L96 158" fill="currentColor" opacity=".9"/>
+          <!-- rosette petals: two rotated squares forming a starburst -->
+          <g stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="color-mix(in srgb, currentColor 14%, transparent)">
+            <path d="M100 14 L128 40 L164 46 L170 82 L196 100 L170 118 L164 154 L128 160 L100 186 L72 160 L36 154 L30 118 L4 100 L30 82 L36 46 L72 40 Z"/>
+          </g>
+          <!-- inner medal disc -->
+          <circle cx="100" cy="100" r="62" fill="var(--color-panel)" stroke="currentColor" stroke-width="3"/>
+          <circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5" opacity=".7"/>
+          <!-- small check mark accent above center text -->
+          <path d="M84 78 l10 10 l22 -24" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <div class="guar__seal-center">
+          <div>
+            <span class="guar__seal-days">30-DAY</span>
+            <span class="guar__seal-lbl">GUARANTEE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="guar__copy">
+        <span class="guar__eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+          Risk-free enrollment
+        </span>
+        <h2 class="guar__title">Your success is guaranteed &mdash; or your money back.</h2>
+        <p class="guar__lead">Enroll today and put the entire program to the test. If you follow the lessons and don&rsquo;t see results within 30 days, email us for a full refund. The risk is entirely on us.</p>
+        <ul class="guar__trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No questions asked</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Full refund</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Keep the bonuses</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

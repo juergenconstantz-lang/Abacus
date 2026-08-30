@@ -1,0 +1,296 @@
+<section class="fitq" aria-label="Is this right for you?">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .fitq{
+      position:relative;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .fitq *{ box-sizing:border-box; }
+
+    /* ambient brand glow biased toward the "for you" side */
+    .fitq__glow{
+      position:absolute;
+      top:-140px; left:38%;
+      width:760px; height:520px;
+      max-width:100%;
+      transform:translateX(-50%);
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 24%, transparent), transparent 72%);
+      filter:blur(96px);
+      pointer-events:none;
+      z-index:0;
+    }
+    .fitq__inner{
+      position:relative;
+      z-index:1;
+      max-width:1120px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:56px;
+    }
+
+    /* ---- Header ---- */
+    .fitq__head{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:16px;
+    }
+    .fitq__eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 15px;
+      border:1px solid var(--color-line-2);
+      border-radius:100px;
+      background:color-mix(in srgb, var(--color-brand) 8%, transparent);
+      color:var(--color-brand-bright);
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:12.5px;
+      letter-spacing:1.4px;
+      text-transform:uppercase;
+    }
+    .fitq__eyebrow svg{ width:14px; height:14px; display:block; stroke:currentColor; }
+    .fitq__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:42px;
+      line-height:1.12;
+      letter-spacing:-0.7px;
+      color:var(--color-fg);
+      max-width:15ch;
+    }
+    .fitq__sub{
+      margin:0;
+      max-width:56ch;
+      font-size:17px;
+      line-height:1.5;
+      letter-spacing:-0.17px;
+      color:var(--color-fg-2);
+    }
+
+    /* ---- Cards grid ---- */
+    .fitq__grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:28px;
+      align-items:stretch;
+    }
+    .fitq__card{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+      padding:36px;
+      border-radius:var(--radius);
+      transition:transform .28s cubic-bezier(.2,.7,.2,1), border-color .28s ease, box-shadow .28s ease;
+    }
+    /* favored "for you" card */
+    .fitq__card--yes{
+      background:linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 9%, var(--color-panel)) 0%, var(--color-panel) 72%);
+      border:1px solid color-mix(in srgb, var(--color-brand) 42%, transparent);
+      box-shadow:0 30px 60px -28px color-mix(in srgb, var(--color-brand) 55%, transparent);
+    }
+    .fitq__card--yes:hover{
+      transform:translateY(-4px);
+      border-color:color-mix(in srgb, var(--color-brand) 60%, transparent);
+      box-shadow:0 38px 70px -26px color-mix(in srgb, var(--color-brand) 62%, transparent);
+    }
+    /* muted "not for you" card */
+    .fitq__card--no{
+      background:var(--color-ink-2);
+      border:1px solid var(--color-line);
+    }
+    .fitq__card--no:hover{
+      transform:translateY(-4px);
+      border-color:var(--color-line-2);
+    }
+
+    .fitq__card-head{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .fitq__badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:44px; height:44px;
+      flex:0 0 auto;
+      border-radius:12px;
+    }
+    .fitq__badge svg{ width:24px; height:24px; display:block; }
+    .fitq__badge--yes{
+      background:color-mix(in srgb, var(--color-brand) 18%, transparent);
+      color:var(--color-brand-bright);
+      box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 40%, transparent);
+    }
+    .fitq__badge--yes svg{ stroke:currentColor; }
+    .fitq__badge--no{
+      background:color-mix(in srgb, var(--color-fg) 6%, transparent);
+      color:var(--color-fg-3);
+      box-shadow:inset 0 0 0 1px var(--color-line-2);
+    }
+    .fitq__badge--no svg{ stroke:currentColor; }
+    .fitq__card-title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:22px;
+      line-height:1.2;
+      letter-spacing:-0.3px;
+    }
+    .fitq__card--yes .fitq__card-title{ color:var(--color-fg); }
+    .fitq__card--no .fitq__card-title{ color:var(--color-fg-2); }
+
+    .fitq__list{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .fitq__item{
+      display:flex;
+      align-items:flex-start;
+      gap:13px;
+      font-size:15.5px;
+      line-height:1.45;
+      letter-spacing:-0.15px;
+    }
+    .fitq__card--yes .fitq__item{ color:var(--color-fg); }
+    .fitq__card--no .fitq__item{ color:var(--color-fg-3); }
+    .fitq__ic{
+      width:22px; height:22px;
+      flex:0 0 auto;
+      display:block;
+      margin-top:1px;
+    }
+    .fitq__ic--yes{ color:var(--color-brand-bright); stroke:currentColor; }
+    .fitq__ic--no{ color:var(--color-fg-3); stroke:currentColor; }
+
+    /* ---- Entrance reveal (on-load, staggered, ends visible) ---- */
+    @keyframes fitq-rise{
+      from{ opacity:0; transform:translateY(26px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .fitq__eyebrow,.fitq__title,.fitq__sub,.fitq__card{
+      animation:fitq-rise .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .fitq__eyebrow{ animation-delay:.05s; }
+    .fitq__title{ animation-delay:.13s; }
+    .fitq__sub{ animation-delay:.21s; }
+    .fitq__card--yes{ animation-delay:.30s; }
+    .fitq__card--no{ animation-delay:.40s; }
+
+    @media (prefers-reduced-motion:reduce){
+      .fitq__eyebrow,.fitq__title,.fitq__sub,.fitq__card{ animation:none !important; }
+      .fitq__card{ transition:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .fitq{ padding:76px 24px; }
+      .fitq__inner{ gap:44px; }
+      .fitq__title{ font-size:34px; }
+      .fitq__grid{ gap:20px; }
+      .fitq__card{ padding:28px; }
+    }
+    @media (max-width:760px){
+      .fitq{ padding:60px 16px; }
+      .fitq__inner{ gap:36px; }
+      .fitq__title{ font-size:28px; letter-spacing:-0.4px; }
+      .fitq__sub{ font-size:15.5px; }
+      .fitq__grid{ grid-template-columns:1fr; gap:16px; }
+      .fitq__card{ padding:24px; }
+      .fitq__card-title{ font-size:20px; }
+    }
+  </style>
+
+  <div class="fitq__glow" aria-hidden="true"></div>
+
+  <div class="fitq__inner">
+    <div class="fitq__head">
+      <span class="fitq__eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg>
+        A quick gut-check
+      </span>
+      <h2 class="fitq__title">Is this right for you?</h2>
+      <p class="fitq__sub">Be honest with yourself for a second. This program works incredibly well for the right person &mdash; and not at all for the wrong one. Here&rsquo;s how to tell which one you are.</p>
+    </div>
+
+    <div class="fitq__grid">
+      <!-- FOR YOU -->
+      <div class="fitq__card fitq__card--yes">
+        <div class="fitq__card-head">
+          <span class="fitq__badge fitq__badge--yes" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 12.5l2 2 4.5-5"/><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/></svg>
+          </span>
+          <h3 class="fitq__card-title">This is for you if&hellip;</h3>
+        </div>
+        <ul class="fitq__list">
+          <li class="fitq__item">
+            <svg class="fitq__ic fitq__ic--yes" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.2 2.2 4.8-5.4"/></svg>
+            <span>You&rsquo;re ready to actually do the work &mdash; not just collect another course that sits unopened.</span>
+          </li>
+          <li class="fitq__item">
+            <svg class="fitq__ic fitq__ic--yes" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.2 2.2 4.8-5.4"/></svg>
+            <span>You want a clear, proven system instead of piecing together random advice from the internet.</span>
+          </li>
+          <li class="fitq__item">
+            <svg class="fitq__ic fitq__ic--yes" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.2 2.2 4.8-5.4"/></svg>
+            <span>You&rsquo;re willing to be coached and adjust when the results tell you something isn&rsquo;t working.</span>
+          </li>
+          <li class="fitq__item">
+            <svg class="fitq__ic fitq__ic--yes" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.2 2.2 4.8-5.4"/></svg>
+            <span>You&rsquo;re serious about real results in the next 90 days, not &ldquo;someday.&rdquo;</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- NOT FOR YOU -->
+      <div class="fitq__card fitq__card--no">
+        <div class="fitq__card-head">
+          <span class="fitq__badge fitq__badge--no" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/><circle cx="12" cy="12" r="9"/></svg>
+          </span>
+          <h3 class="fitq__card-title">This is NOT for you if&hellip;</h3>
+        </div>
+        <ul class="fitq__list">
+          <li class="fitq__item">
+            <svg class="fitq__ic fitq__ic--no" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
+            <span>You&rsquo;re hunting for an overnight shortcut and expect results without putting in the reps.</span>
+          </li>
+          <li class="fitq__item">
+            <svg class="fitq__ic fitq__ic--no" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
+            <span>You&rsquo;d rather keep researching forever than commit to a plan and follow it through.</span>
+          </li>
+          <li class="fitq__item">
+            <svg class="fitq__ic fitq__ic--no" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
+            <span>You already have everything working and aren&rsquo;t looking to change a thing.</span>
+          </li>
+          <li class="fitq__item">
+            <svg class="fitq__ic fitq__ic--no" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
+            <span>You blame outside circumstances instead of owning what&rsquo;s in your control.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
