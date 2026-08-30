@@ -7,6 +7,11 @@
 !/README.md
 !/.gitignore
 !/.claude/
+!/CLAUDE.md
+!/DESIGNSYSTEM.md
+!/LICENSE
+!/global.css
+!/.env.local.example
 
 # Inside .claude, only track the installed skills content.
 /.claude/*
