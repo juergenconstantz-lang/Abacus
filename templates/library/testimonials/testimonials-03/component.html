@@ -1,0 +1,446 @@
+<section class="tst3" aria-label="Testimonials">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .tst3{
+      position:relative;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:80px 40px 96px;
+      isolation:isolate;
+    }
+    .tst3 *{ box-sizing:border-box; }
+
+    .tst3__inner{
+      max-width:1280px;
+      margin:0 auto;
+    }
+
+    /* ---- Section heading ---- */
+    .tst3__head{
+      text-align:center;
+      max-width:640px;
+      margin:0 auto 56px;
+      animation:tst3-rise .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .tst3__eyebrow{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:14px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--color-brand);
+      margin:0 0 12px;
+    }
+    .tst3__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:44px;
+      line-height:1.14;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .tst3__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:19px;
+      line-height:1.5;
+      color:var(--color-fg-2);
+      margin:16px 0 0;
+    }
+
+    /* ---- Masonry wall (CSS columns) ---- */
+    .tst3__wall{
+      position:relative;
+      column-count:4;
+      column-gap:24px;
+      /* collapsed height reveals ~2 rows; expands via .is-open */
+      max-height:760px;
+      overflow:hidden;
+      transition:max-height .6s cubic-bezier(.2,.7,.2,1);
+    }
+    .tst3__wall.is-open{
+      max-height:4000px;
+    }
+
+    /* fade veil over the bottom of the collapsed wall */
+    .tst3__veil{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      height:340px;
+      background:linear-gradient(180deg, rgba(255,255,255,0) 0%, var(--color-ink) 78%);
+      pointer-events:none;
+      z-index:2;
+      transition:opacity .4s ease;
+    }
+    .tst3__wall.is-open + .tst3__veil{ opacity:0; }
+
+    /* ---- Card ---- */
+    .tst3__card{
+      break-inside:avoid;
+      -webkit-column-break-inside:avoid;
+      page-break-inside:avoid;
+      display:block;
+      width:100%;
+      margin:0 0 24px;
+      padding:24px;
+      background:var(--color-panel);
+      border:2px solid var(--color-line-2);
+      border-radius:var(--radius);
+      box-shadow:0 10px 30px rgba(40,44,75,.05);
+      transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease;
+      animation:tst3-rise .6s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .tst3__card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 24px 48px rgba(40,44,75,.12);
+      border-color:var(--color-brand-bright);
+    }
+    /* stagger the first visible cards */
+    .tst3__card:nth-child(1){ animation-delay:.05s; }
+    .tst3__card:nth-child(2){ animation-delay:.10s; }
+    .tst3__card:nth-child(3){ animation-delay:.15s; }
+    .tst3__card:nth-child(4){ animation-delay:.20s; }
+    .tst3__card:nth-child(5){ animation-delay:.25s; }
+    .tst3__card:nth-child(6){ animation-delay:.30s; }
+    .tst3__card:nth-child(7){ animation-delay:.35s; }
+    .tst3__card:nth-child(8){ animation-delay:.40s; }
+
+    /* ---- Card header (avatar + name + handle) ---- */
+    .tst3__author{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:16px;
+    }
+    .tst3__avatar{
+      flex:0 0 auto;
+      width:52px;
+      height:52px;
+      border-radius:9999px;
+      border:2px solid var(--color-line-2);
+      object-fit:cover;
+      background:var(--color-panel-2);
+    }
+    .tst3__meta{
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+    }
+    .tst3__name{
+      font-family:var(--font-sans);
+      font-weight:500;
+      font-size:18px;
+      line-height:1.25;
+      color:var(--color-fg);
+    }
+    .tst3__handle{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:15px;
+      line-height:1.4;
+      color:var(--color-fg-3);
+    }
+
+    /* ---- Quote ---- */
+    .tst3__quote{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:18px;
+      line-height:1.45;
+      color:var(--color-fg);
+      margin:0;
+      white-space:pre-line;
+    }
+    .tst3__quote a{
+      color:var(--color-brand);
+      text-decoration:none;
+      font-weight:500;
+    }
+    .tst3__quote a:hover{ text-decoration:underline; }
+
+    /* ---- Card footer (time + stats) ---- */
+    .tst3__foot{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:18px;
+    }
+    .tst3__time{
+      display:flex;
+      gap:18px;
+      font-size:14px;
+      color:var(--color-fg-3);
+    }
+    .tst3__stats{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+    .tst3__stat{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      font-size:15px;
+      color:var(--color-fg-3);
+    }
+    .tst3__stat svg{
+      display:block;
+      width:18px;
+      height:18px;
+      fill:currentColor;
+    }
+
+    /* ---- Show more control ---- */
+    .tst3__more{
+      display:flex;
+      justify-content:center;
+      margin-top:40px;
+      position:relative;
+      z-index:3;
+    }
+    .tst3__btn{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:16px;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      color:#fff;
+      padding:17px 36px;
+      border:none;
+      cursor:pointer;
+      border-radius:100px;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      box-shadow:0 30px 50px color-mix(in srgb, var(--color-brand) 15%, transparent);
+      transition:transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    }
+    .tst3__btn:hover{ transform:translateY(-2px); filter:brightness(1.05); box-shadow:0 34px 56px color-mix(in srgb, var(--color-brand) 22%, transparent); }
+    .tst3__btn:active{ transform:translateY(0); }
+    .tst3__btn .tst3__plus{ transition:transform .3s ease; display:inline-block; }
+    .tst3__btn[aria-expanded="true"] .tst3__plus{ transform:rotate(45deg); }
+
+    /* ---- Entrance ---- */
+    @keyframes tst3-rise{
+      from{ opacity:0; transform:translateY(24px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    /* ---- Reduced motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .tst3__head,.tst3__card{ animation:none !important; }
+      .tst3__card,.tst3__btn,.tst3__wall,.tst3__veil{ transition:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .tst3{ padding:64px 24px 80px; }
+      .tst3__wall{ column-count:2; max-height:900px; }
+      .tst3__title{ font-size:34px; }
+    }
+    @media (max-width:600px){
+      .tst3{ padding:52px 16px 64px; }
+      .tst3__wall{ column-count:1; column-gap:0; max-height:820px; }
+      .tst3__veil{ height:260px; }
+      .tst3__title{ font-size:28px; }
+      .tst3__sub{ font-size:17px; }
+      .tst3__card{ padding:20px; }
+      .tst3__quote{ font-size:17px; }
+    }
+  </style>
+
+  <div class="tst3__inner">
+    <div class="tst3__head">
+      <p class="tst3__eyebrow">Loved by builders</p>
+      <h2 class="tst3__title">Don&rsquo;t take our word for it</h2>
+      <p class="tst3__sub">Here&rsquo;s what the community is saying &mdash; unfiltered, straight from the timeline.</p>
+    </div>
+
+    <div class="tst3__wall" id="tst3-wall">
+
+      <!-- 1 -->
+      <figure class="tst3__card">
+        <div class="tst3__author">
+          <img class="tst3__avatar" src="images/rauchg.png" alt="Guillermo Rauch" width="52" height="52">
+          <div class="tst3__meta">
+            <span class="tst3__name">Guillermo Rauch</span>
+            <span class="tst3__handle">@rauchg</span>
+          </div>
+        </div>
+        <blockquote class="tst3__quote">Coolest domain. Check
+Coolest mission. Check
+Coolest product. Check</blockquote>
+        <figcaption class="tst3__foot">
+          <div class="tst3__time"><span>5:48 PM</span><span>Sep 15, 2021</span></div>
+          <div class="tst3__stats">
+            <span class="tst3__stat" aria-label="36 retweets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3v3H8a3 3 0 0 0-3 3v4H2l4 5 4-5H7V9a1 1 0 0 1 1-1h9v3l4-4-4-4Zm0 18v-3h-1l-4-5H8v2h3v3a3 3 0 0 0 3 3h3v-3Z" opacity="0"/><path d="M7 7h10V4l5 5-5 5v-3H8a1 1 0 0 0-1 1v3h2l-4 5-4-5h3v-3a3 3 0 0 1 3-3Z"/></svg>36</span>
+            <span class="tst3__stat" aria-label="likes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.8-10-9.3C.6 8.6 2.2 5 5.6 5c2 0 3.4 1.2 4.4 2.6C11 6.2 12.4 5 14.4 5 17.8 5 19.4 8.6 22 11.7 19.5 16.2 12 21 12 21Z"/></svg></span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <!-- 2 -->
+      <figure class="tst3__card">
+        <div class="tst3__author">
+          <img class="tst3__avatar" src="images/mg.png" alt="Matt Galligan" width="52" height="52">
+          <div class="tst3__meta">
+            <span class="tst3__name">Matt Galligan</span>
+            <span class="tst3__handle">@mg</span>
+          </div>
+        </div>
+        <blockquote class="tst3__quote">The more tools I use like <a href="#">@logseq</a> <a href="#">@raycastapp</a> and <a href="#">@calcom</a> the more I believe in the power of an extension platform. Being able to tailor a tool to fit my needs is huge.
+
+So: can we please do the above for an email app, contacts app?</blockquote>
+      </figure>
+
+      <!-- 3 -->
+      <figure class="tst3__card">
+        <div class="tst3__author">
+          <img class="tst3__avatar" src="images/thomaspaulmann.png" alt="Thomas Paul Mann" width="52" height="52">
+          <div class="tst3__meta">
+            <span class="tst3__name">Thomas Paul Mann</span>
+            <span class="tst3__handle">@thomaspaulmann</span>
+          </div>
+        </div>
+        <blockquote class="tst3__quote">I&rsquo;m already rocking the new <a href="#">@calcom</a> extension to coordinate my meetings &#128526;</blockquote>
+        <figcaption class="tst3__foot">
+          <div class="tst3__time"><span>6:19 AM</span><span>Sep 7, 2022</span></div>
+          <div class="tst3__stats">
+            <span class="tst3__stat" aria-label="3 retweets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10V4l5 5-5 5v-3H8a1 1 0 0 0-1 1v3h2l-4 5-4-5h3v-3a3 3 0 0 1 3-3Z"/></svg>3</span>
+            <span class="tst3__stat" aria-label="likes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.8-10-9.3C.6 8.6 2.2 5 5.6 5c2 0 3.4 1.2 4.4 2.6C11 6.2 12.4 5 14.4 5 17.8 5 19.4 8.6 22 11.7 19.5 16.2 12 21 12 21Z"/></svg></span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <!-- 4 -->
+      <figure class="tst3__card">
+        <div class="tst3__author">
+          <img class="tst3__avatar" src="images/farhajmayan.png" alt="Farhaj Mayoon" width="52" height="52">
+          <div class="tst3__meta">
+            <span class="tst3__name">Farhaj May00n (in Dilli &#127470;&#127475;)</span>
+            <span class="tst3__handle">@farhajmayan</span>
+          </div>
+        </div>
+        <blockquote class="tst3__quote">As of today I&rsquo;m officially a <a href="#">@calcom</a> maxi. The product is epic. <a href="#">@peer_rich</a> where can I buy merch??</blockquote>
+        <figcaption class="tst3__foot">
+          <div class="tst3__time"><span>6:31 AM</span><span>Feb 17, 2022</span></div>
+          <div class="tst3__stats">
+            <span class="tst3__stat" aria-label="3 retweets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10V4l5 5-5 5v-3H8a1 1 0 0 0-1 1v3h2l-4 5-4-5h3v-3a3 3 0 0 1 3-3Z"/></svg>3</span>
+            <span class="tst3__stat" aria-label="likes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.8-10-9.3C.6 8.6 2.2 5 5.6 5c2 0 3.4 1.2 4.4 2.6C11 6.2 12.4 5 14.4 5 17.8 5 19.4 8.6 22 11.7 19.5 16.2 12 21 12 21Z"/></svg></span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <!-- 5 -->
+      <figure class="tst3__card">
+        <div class="tst3__author">
+          <img class="tst3__avatar" src="images/thisiskp.png" alt="KP" width="52" height="52">
+          <div class="tst3__meta">
+            <span class="tst3__name">KP</span>
+            <span class="tst3__handle">@thisiskp_</span>
+          </div>
+        </div>
+        <blockquote class="tst3__quote">SaaS is eating the world
+
+And Open Source is eating SaaS for breakfast
+
+A lot of alternatives are rising up
+
+Here are a few:
+
+Calendly - <a href="#">@calcom</a>
+Airtable - <a href="#">@baserow</a>
+Zapier - <a href="#">@n8n_io</a>
+
+What else?</blockquote>
+        <figcaption class="tst3__foot">
+          <div class="tst3__time"><span>12:27 PM</span><span>Jun 21, 2022</span></div>
+          <div class="tst3__stats">
+            <span class="tst3__stat" aria-label="9 retweets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10V4l5 5-5 5v-3H8a1 1 0 0 0-1 1v3h2l-4 5-4-5h3v-3a3 3 0 0 1 3-3Z"/></svg>9</span>
+            <span class="tst3__stat" aria-label="likes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.8-10-9.3C.6 8.6 2.2 5 5.6 5c2 0 3.4 1.2 4.4 2.6C11 6.2 12.4 5 14.4 5 17.8 5 19.4 8.6 22 11.7 19.5 16.2 12 21 12 21Z"/></svg></span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <!-- 6 -->
+      <figure class="tst3__card">
+        <div class="tst3__author">
+          <img class="tst3__avatar" src="images/jhooks.png" alt="joel" width="52" height="52">
+          <div class="tst3__meta">
+            <span class="tst3__name">joel &#9928;</span>
+            <span class="tst3__handle">@jhooks</span>
+          </div>
+        </div>
+        <blockquote class="tst3__quote">Booking a call used to be three emails and a guessing game. With <a href="#">@calcom</a> it&rsquo;s one link. Wild how much friction that removes.</blockquote>
+        <figcaption class="tst3__foot">
+          <div class="tst3__time"><span>9:02 AM</span><span>Mar 3, 2022</span></div>
+          <div class="tst3__stats">
+            <span class="tst3__stat" aria-label="5 retweets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10V4l5 5-5 5v-3H8a1 1 0 0 0-1 1v3h2l-4 5-4-5h3v-3a3 3 0 0 1 3-3Z"/></svg>5</span>
+            <span class="tst3__stat" aria-label="likes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.8-10-9.3C.6 8.6 2.2 5 5.6 5c2 0 3.4 1.2 4.4 2.6C11 6.2 12.4 5 14.4 5 17.8 5 19.4 8.6 22 11.7 19.5 16.2 12 21 12 21Z"/></svg></span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <!-- 7 -->
+      <figure class="tst3__card">
+        <div class="tst3__author">
+          <img class="tst3__avatar" src="images/5harath.png" alt="Sharath" width="52" height="52">
+          <div class="tst3__meta">
+            <span class="tst3__name">Sharath</span>
+            <span class="tst3__handle">@5harath</span>
+          </div>
+        </div>
+        <blockquote class="tst3__quote">Probably the first calendar app in web3 space!
+
+Great work <a href="#">@peer_rich</a> and <a href="#">@calcom</a> team!</blockquote>
+        <figcaption class="tst3__foot">
+          <div class="tst3__time"><span>1:51 PM</span><span>Feb 8, 2022</span></div>
+          <div class="tst3__stats">
+            <span class="tst3__stat" aria-label="2 retweets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10V4l5 5-5 5v-3H8a1 1 0 0 0-1 1v3h2l-4 5-4-5h3v-3a3 3 0 0 1 3-3Z"/></svg>2</span>
+            <span class="tst3__stat" aria-label="likes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.8-10-9.3C.6 8.6 2.2 5 5.6 5c2 0 3.4 1.2 4.4 2.6C11 6.2 12.4 5 14.4 5 17.8 5 19.4 8.6 22 11.7 19.5 16.2 12 21 12 21Z"/></svg></span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <!-- 8 -->
+      <figure class="tst3__card">
+        <div class="tst3__author">
+          <img class="tst3__avatar" src="images/mr_wormhole.png" alt="Talha Altinel" width="52" height="52">
+          <div class="tst3__meta">
+            <span class="tst3__name">Talha Altinel</span>
+            <span class="tst3__handle">@mr_wormhole</span>
+          </div>
+        </div>
+        <blockquote class="tst3__quote">I am amazed by <a href="#">@calcom</a> (Calendso)&rsquo;s success, I was quite pessimistic that it would take off as a project in 2020 but here we are using Calendso and trying to self-host with improved documentation &#129315;&#129315;</blockquote>
+      </figure>
+
+    </div>
+    <div class="tst3__veil" aria-hidden="true"></div>
+
+    <div class="tst3__more">
+      <button type="button" class="tst3__btn" id="tst3-btn" aria-controls="tst3-wall" aria-expanded="false">
+        Show more <span class="tst3__plus" aria-hidden="true">+</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var btn = document.getElementById('tst3-btn');
+      var wall = document.getElementById('tst3-wall');
+      if(!btn || !wall) return;
+      btn.addEventListener('click', function(){
+        var open = wall.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.childNodes[0].nodeValue = open ? 'Show less ' : 'Show more ';
+      });
+    })();
+  </script>
+</section>

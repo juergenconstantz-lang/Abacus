@@ -1,0 +1,246 @@
+<section class="guar2" aria-label="Risk-free money-back guarantee">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .guar2{
+      position:relative;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .guar2 *{ box-sizing:border-box; }
+
+    /* soft ambient brand glow behind the banner */
+    .guar2__glow{
+      position:absolute;
+      top:50%; left:50%;
+      width:820px; height:460px;
+      transform:translate(-50%,-50%);
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 22%, transparent), transparent 72%);
+      filter:blur(90px);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .guar2__inner{
+      position:relative;
+      z-index:1;
+      max-width:1080px;
+      margin:0 auto;
+    }
+
+    /* ---- Banner panel ---- */
+    .guar2__panel{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:26px;
+      padding:56px 56px 48px;
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, var(--color-panel), var(--color-panel-2));
+      border:1px solid color-mix(in srgb, var(--color-brand) 30%, var(--color-line-2));
+      box-shadow:0 40px 90px rgba(0,0,0,.42),
+                 0 0 60px color-mix(in srgb, var(--color-brand) 14%, transparent),
+                 inset 0 1px 0 rgb(236 236 236 / .06);
+    }
+
+    /* ---- Shield badge ---- */
+    .guar2__badge{
+      flex:0 0 auto;
+      width:72px; height:72px;
+      display:grid;
+      place-items:center;
+      color:var(--color-brand-bright);
+    }
+    .guar2__badge svg{
+      width:72px; height:72px;
+      display:block;
+      filter:drop-shadow(0 10px 22px color-mix(in srgb, var(--color-brand) 45%, transparent));
+    }
+
+    /* ---- Head copy ---- */
+    .guar2__head{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+      max-width:640px;
+    }
+    .guar2__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:36px;
+      line-height:1.12;
+      letter-spacing:-0.7px;
+      color:var(--color-fg);
+    }
+    .guar2__lead{
+      margin:0;
+      font-size:17px;
+      line-height:1.55;
+      letter-spacing:-0.17px;
+      color:var(--color-fg-2);
+      max-width:52ch;
+    }
+
+    /* ---- Reassurance columns ---- */
+    .guar2__cols{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      width:100%;
+      margin-top:14px;
+      padding-top:32px;
+      border-top:1px solid var(--color-line);
+    }
+    .guar2__col{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      padding:4px 28px;
+      position:relative;
+    }
+    /* dividers between columns on desktop */
+    .guar2__col + .guar2__col::before{
+      content:"";
+      position:absolute;
+      left:0; top:50%;
+      transform:translateY(-50%);
+      width:1px; height:76px;
+      background:var(--color-line);
+    }
+    .guar2__col-icon{
+      display:grid;
+      place-items:center;
+      width:44px; height:44px;
+      border-radius:12px;
+      background:color-mix(in srgb, var(--color-brand) 14%, transparent);
+      border:1px solid color-mix(in srgb, var(--color-brand) 26%, transparent);
+      color:var(--color-brand-bright);
+    }
+    .guar2__col-icon svg{
+      width:22px; height:22px;
+      display:block;
+      stroke:currentColor;
+      stroke-width:2;
+      fill:none;
+    }
+    .guar2__col-title{
+      margin:0;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:17px;
+      line-height:1.3;
+      letter-spacing:-0.2px;
+      color:var(--color-fg);
+    }
+    .guar2__col-body{
+      margin:0;
+      font-size:14px;
+      line-height:1.45;
+      letter-spacing:-0.14px;
+      color:var(--color-fg-3);
+    }
+
+    /* ---- Entrance reveal (on-load, staggered, ends visible) ---- */
+    @keyframes guar2-rise{
+      from{ opacity:0; transform:translateY(24px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes guar2-badge-pop{
+      0%{ opacity:0; transform:scale(.6) rotate(-16deg); }
+      60%{ opacity:1; transform:scale(1.08) rotate(3deg); }
+      100%{ opacity:1; transform:scale(1) rotate(0); }
+    }
+    .guar2__panel{ animation:guar2-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .guar2__badge{ animation:guar2-badge-pop .85s cubic-bezier(.2,.8,.2,1) .15s both; }
+    .guar2__title{ animation:guar2-rise .6s cubic-bezier(.2,.7,.2,1) .26s both; }
+    .guar2__lead{ animation:guar2-rise .6s cubic-bezier(.2,.7,.2,1) .34s both; }
+    .guar2__col{ animation:guar2-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .guar2__col:nth-child(1){ animation-delay:.44s; }
+    .guar2__col:nth-child(2){ animation-delay:.52s; }
+    .guar2__col:nth-child(3){ animation-delay:.60s; }
+
+    @media (prefers-reduced-motion:reduce){
+      .guar2__panel,.guar2__badge,.guar2__title,.guar2__lead,.guar2__col{ animation:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .guar2{ padding:72px 24px; }
+      .guar2__panel{ padding:48px 40px 40px; gap:24px; }
+      .guar2__title{ font-size:31px; }
+      .guar2__col{ padding:4px 18px; }
+    }
+    @media (max-width:680px){
+      .guar2{ padding:56px 16px; }
+      .guar2__panel{ padding:40px 22px 34px; gap:22px; }
+      .guar2__title{ font-size:26px; letter-spacing:-0.4px; }
+      .guar2__lead{ font-size:16px; }
+      .guar2__cols{
+        grid-template-columns:1fr;
+        gap:26px;
+        padding-top:28px;
+      }
+      .guar2__col{ padding:0; }
+      .guar2__col + .guar2__col::before{ display:none; }
+    }
+  </style>
+
+  <div class="guar2__glow" aria-hidden="true"></div>
+
+  <div class="guar2__inner">
+    <div class="guar2__panel">
+      <div class="guar2__badge" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 4 6 11v13c0 11.5 7.8 18.2 18 21 10.2-2.8 18-9.5 18-21V11L24 4Z"
+                fill="color-mix(in srgb, currentColor 16%, transparent)"
+                stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M16 24.5 21.5 30 33 18" stroke="currentColor" stroke-width="3.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="guar2__head">
+        <h2 class="guar2__title">Try it risk&#8209;free for 30 days</h2>
+        <p class="guar2__lead">Enroll today and put the whole program to work. If it isn&rsquo;t right for you, one email gets you every cent back &mdash; the risk sits entirely with us, never you.</p>
+      </div>
+
+      <div class="guar2__cols">
+        <div class="guar2__col">
+          <span class="guar2__col-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M3 10l2.4-5.2a2 2 0 0 1 1.8-1.2h9.6a2 2 0 0 1 1.8 1.2L21 10M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9M12 14v3M9.5 15.5h5"/></svg>
+          </span>
+          <h3 class="guar2__col-title">Full refund</h3>
+          <p class="guar2__col-body">Every dollar back, fast.</p>
+        </div>
+        <div class="guar2__col">
+          <span class="guar2__col-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-11.8 7.8L4 21l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.4 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.6 2.6-2.6 2.6"/><path d="M12 16.2h.01"/></svg>
+          </span>
+          <h3 class="guar2__col-title">No questions asked</h3>
+          <p class="guar2__col-body">No forms, no hoops.</p>
+        </div>
+        <div class="guar2__col">
+          <span class="guar2__col-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8"/><path d="M2.5 7.5h19a1 1 0 0 1 1 1V12a0 0 0 0 1 0 0H1.5a0 0 0 0 1 0 0V8.5a1 1 0 0 1 1-1Z"/><path d="M12 7.5v13.5"/><path d="M12 7.5S10.5 3 7.8 3a2.4 2.4 0 0 0 0 4.5H12Zm0 0S13.5 3 16.2 3a2.4 2.4 0 0 1 0 4.5H12Z"/></svg>
+          </span>
+          <h3 class="guar2__col-title">Keep the bonuses</h3>
+          <p class="guar2__col-body">Yours to keep, either way.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

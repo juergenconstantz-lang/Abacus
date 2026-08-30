@@ -1,0 +1,242 @@
+<section class="stat2" aria-label="By the numbers">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .stat2{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:104px 40px;
+      isolation:isolate;
+    }
+    .stat2 *{ box-sizing:border-box; }
+
+    /* subtle ambient brand glow, isolated */
+    .stat2__glow{
+      position:absolute;
+      bottom:-220px; left:50%;
+      width:860px; height:520px;
+      transform:translateX(-50%);
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 24%, transparent), transparent 72%);
+      filter:blur(110px);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .stat2__inner{
+      position:relative;
+      z-index:1;
+      max-width:1200px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:64px;
+    }
+
+    /* ---- Heading ---- */
+    .stat2__head{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:14px;
+    }
+    .stat2__eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:1.4px;
+      text-transform:uppercase;
+      color:var(--color-brand);
+    }
+    .stat2__eyebrow::before{
+      content:"";
+      width:24px; height:1px;
+      background:linear-gradient(90deg, transparent, var(--color-brand));
+    }
+    .stat2__eyebrow::after{
+      content:"";
+      width:24px; height:1px;
+      background:linear-gradient(90deg, var(--color-brand), transparent);
+    }
+    .stat2__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:clamp(30px, 4.4vw, 46px);
+      line-height:1.12;
+      letter-spacing:-1px;
+      color:var(--color-fg);
+      max-width:720px;
+    }
+
+    /* ---- Metrics row ---- */
+    .stat2__row{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      align-items:start;
+    }
+    .stat2__metric{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:14px;
+      padding:6px 28px;
+    }
+    /* vertical hairline dividers between metrics (desktop) */
+    .stat2__metric:not(:last-child)::after{
+      content:"";
+      position:absolute;
+      top:8%; right:0;
+      width:1px; height:84%;
+      background:linear-gradient(180deg, transparent, var(--color-line-2), transparent);
+    }
+
+    .stat2__num{
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:clamp(44px, 6.6vw, 72px);
+      line-height:.95;
+      letter-spacing:-2px;
+      background:linear-gradient(135deg, var(--color-brand-bright), var(--color-brand));
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      color:var(--color-brand);
+    }
+    .stat2__metric--alt .stat2__num{
+      background:linear-gradient(135deg, var(--color-accent-bright), var(--color-accent));
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      color:var(--color-accent);
+    }
+    .stat2__label{
+      margin:0;
+      font-size:15px;
+      line-height:1.4;
+      letter-spacing:-.1px;
+      color:var(--color-fg-2);
+      max-width:220px;
+    }
+    .stat2__trend{
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:-.1px;
+      color:var(--color-brand);
+    }
+    .stat2__metric--alt .stat2__trend{ color:var(--color-accent); }
+    .stat2__trend svg{
+      width:13px; height:13px;
+      display:block;
+      flex:0 0 auto;
+      stroke:currentColor;
+      stroke-width:2.4;
+    }
+
+    /* ---- Entrance reveal (on-load, staggered, ends visible) ---- */
+    @keyframes stat2-rise{
+      from{ opacity:0; transform:translateY(26px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .stat2__head{ animation:stat2-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .stat2__metric{ animation:stat2-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .stat2__metric:nth-child(1){ animation-delay:.14s; }
+    .stat2__metric:nth-child(2){ animation-delay:.24s; }
+    .stat2__metric:nth-child(3){ animation-delay:.34s; }
+    .stat2__metric:nth-child(4){ animation-delay:.44s; }
+
+    @media (prefers-reduced-motion:reduce){
+      .stat2__head,.stat2__metric{ animation:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .stat2{ padding:80px 24px; }
+      .stat2__inner{ gap:52px; }
+      .stat2__metric{ padding:6px 18px; }
+    }
+    @media (max-width:760px){
+      .stat2{ padding:64px 18px; }
+      .stat2__inner{ gap:44px; }
+      .stat2__row{
+        grid-template-columns:repeat(2, 1fr);
+        gap:44px 12px;
+      }
+      /* hide vertical dividers on mobile */
+      .stat2__metric::after{ display:none !important; }
+      .stat2__metric{ padding:0 8px; gap:10px; }
+      .stat2__label{ font-size:14px; }
+    }
+    @media (max-width:400px){
+      .stat2{ padding:56px 14px; }
+      .stat2__row{ gap:38px 8px; }
+      .stat2__metric{ padding:0 4px; }
+    }
+  </style>
+
+  <div class="stat2__glow" aria-hidden="true"></div>
+
+  <div class="stat2__inner">
+
+    <div class="stat2__head">
+      <span class="stat2__eyebrow">By the numbers</span>
+      <h2 class="stat2__title">Momentum you can measure, quarter after quarter.</h2>
+    </div>
+
+    <div class="stat2__row">
+      <div class="stat2__metric">
+        <div class="stat2__num">248</div>
+        <p class="stat2__label">Deals closed across every pipeline stage</p>
+        <span class="stat2__trend">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          +32%
+        </span>
+      </div>
+
+      <div class="stat2__metric stat2__metric--alt">
+        <div class="stat2__num">$12M</div>
+        <p class="stat2__label">Pipeline value tracked in real time</p>
+        <span class="stat2__trend">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          +18%
+        </span>
+      </div>
+
+      <div class="stat2__metric">
+        <div class="stat2__num">150+</div>
+        <p class="stat2__label">Teams building on the data model</p>
+        <span class="stat2__trend">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          +9%
+        </span>
+      </div>
+
+      <div class="stat2__metric stat2__metric--alt">
+        <div class="stat2__num">99.9%</div>
+        <p class="stat2__label">Uptime backed by our platform SLA</p>
+        <span class="stat2__trend">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          +4%
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>

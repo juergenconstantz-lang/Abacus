@@ -1,0 +1,234 @@
+<section class="feat2" aria-label="Shared Inbox feature">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .feat2{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:88px 40px 96px;
+    }
+    .feat2 *{ box-sizing:border-box; }
+
+    /* Soft brand glow across the top &mdash; decorative, kept out of flow */
+    .feat2__glow{
+      position:absolute;
+      left:50%;
+      top:-160px;
+      width:1200px;
+      max-width:130%;
+      height:520px;
+      transform:translateX(-50%);
+      background:radial-gradient(ellipse at 50% 0%,
+        color-mix(in srgb, var(--color-brand) 16%, transparent) 0%,
+        color-mix(in srgb, var(--color-brand) 6%, transparent) 40%,
+        transparent 72%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .feat2__inner{
+      position:relative;
+      z-index:1;
+      max-width:1240px;
+      margin:0 auto;
+    }
+
+    /* ---- Header / copy block ---- */
+    .feat2__head{
+      max-width:900px;
+      margin:0 auto;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:20px;
+    }
+    .feat2__eyebrow{
+      display:inline-block;
+      padding:7px 18px;
+      border-radius:100px;
+      background:linear-gradient(94deg, var(--color-panel-2) 0%, color-mix(in srgb, var(--color-brand) 22%, var(--color-panel-2)) 100%);
+      color:var(--color-brand);
+      font-weight:700;
+      font-size:.8125rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      line-height:1;
+    }
+    .feat2__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:clamp(2rem, 1.1rem + 3.6vw, 4rem);
+      line-height:1.05;
+      letter-spacing:-0.5px;
+      color:var(--color-fg);
+    }
+    .feat2__sub{
+      margin:0;
+      max-width:640px;
+      font-size:clamp(1.0625rem, 1rem + .35vw, 1.375rem);
+      line-height:1.55;
+      color:var(--color-fg-2);
+    }
+    .feat2__link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:4px;
+      color:var(--color-brand);
+      font-weight:700;
+      font-size:.9375rem;
+      text-decoration:none;
+      transition:color .2s ease;
+    }
+    .feat2__link svg{
+      width:16px; height:16px;
+      transition:transform .25s ease;
+    }
+    .feat2__link:hover{ color:var(--color-brand-bright); }
+    .feat2__link:hover svg{ transform:translateX(4px); }
+    .feat2__link:focus-visible{ outline:2px solid var(--color-brand); outline-offset:4px; border-radius:6px; }
+
+    /* ---- Product screenshot in a tinted panel ---- */
+    .feat2__media{
+      margin:56px 0 0;
+      padding:clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px) 0;
+      border-radius:calc(var(--radius) * 1.5);
+      background:linear-gradient(180deg, var(--color-panel-2) 0%, color-mix(in srgb, var(--color-brand) 6%, var(--color-panel-2)) 100%);
+      border:1px solid var(--color-line);
+      overflow:hidden;
+    }
+    .feat2__media img{
+      display:block;
+      width:100%;
+      height:auto;
+      border-radius:var(--radius) var(--radius) 0 0;
+      box-shadow:0 30px 50px rgba(168,22,75,.15);
+    }
+
+    /* ---- Benefit row ---- */
+    .feat2__benefits{
+      list-style:none;
+      margin:44px 0 0;
+      padding:0;
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:24px;
+    }
+    .feat2__benefit{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      font-size:1rem;
+      letter-spacing:.02em;
+      color:var(--color-fg);
+    }
+    .feat2__check{
+      flex:none;
+      width:24px; height:24px;
+      color:var(--color-brand);
+    }
+
+    /* ---- Entrance animation (on-load, ends visible) ---- */
+    @keyframes feat2-rise{
+      from{ opacity:0; transform:translateY(22px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .feat2__eyebrow,
+    .feat2__title,
+    .feat2__sub,
+    .feat2__link,
+    .feat2__media,
+    .feat2__benefit{
+      animation:feat2-rise .7s cubic-bezier(.22,.61,.36,1) both;
+    }
+    .feat2__eyebrow{ animation-delay:.02s; }
+    .feat2__title{ animation-delay:.08s; }
+    .feat2__sub{ animation-delay:.16s; }
+    .feat2__link{ animation-delay:.22s; }
+    .feat2__media{ animation-delay:.28s; }
+    .feat2__benefit:nth-child(1){ animation-delay:.36s; }
+    .feat2__benefit:nth-child(2){ animation-delay:.44s; }
+    .feat2__benefit:nth-child(3){ animation-delay:.52s; }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .feat2{ padding:72px 28px 80px; }
+      .feat2__media{ margin-top:44px; }
+    }
+    @media (max-width:600px){
+      .feat2{ padding:56px 20px 64px; }
+      .feat2__head{ gap:16px; }
+      .feat2__media{ margin-top:36px; padding:12px 12px 0; }
+      .feat2__benefits{
+        grid-template-columns:1fr;
+        gap:16px;
+        margin-top:32px;
+        max-width:320px;
+        margin-inline:auto;
+      }
+      .feat2__benefit{ justify-content:flex-start; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .feat2__eyebrow,.feat2__title,.feat2__sub,.feat2__link,.feat2__media,.feat2__benefit{
+        animation:none;
+      }
+      .feat2__link svg{ transition:none; }
+    }
+  </style>
+
+  <div class="feat2__glow" aria-hidden="true"></div>
+
+  <div class="feat2__inner">
+    <div class="feat2__head">
+      <span class="feat2__eyebrow">Inbox</span>
+      <h2 class="feat2__title">Maximize team productivity with the world's fastest shared Inbox</h2>
+      <p class="feat2__sub">Our AI-enhanced Inbox is lightning fast, easy-to-use, and optimized for efficiency&mdash;with everything a modern support team needs.</p>
+      <a class="feat2__link" href="#">
+        Learn more about our Inbox
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+    </div>
+
+    <figure class="feat2__media">
+      <img src="images/inbox-ui.png" alt="Shared Inbox showing a prioritized conversation list and an AI-assisted reply to a customer" loading="lazy" decoding="async">
+    </figure>
+
+    <ul class="feat2__benefits">
+      <li class="feat2__benefit">
+        <svg class="feat2__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+        </svg>
+        Faster customer resolutions
+      </li>
+      <li class="feat2__benefit">
+        <svg class="feat2__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+        </svg>
+        Prevent team burnout
+      </li>
+      <li class="feat2__benefit">
+        <svg class="feat2__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+        </svg>
+        Lower your costs
+      </li>
+    </ul>
+  </div>
+</section>

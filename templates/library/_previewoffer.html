@@ -1,0 +1,2935 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>DIVA DSGN — offer landing</title><style>*{margin:0}body{background:#1E1414}</style></head><body><header class="offer-nav" data-offer-nav aria-label="Site header">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(30,20,20,.72);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--color-line);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      animation:offer-nav-drop .6s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .offer-nav *{ box-sizing:border-box; }
+    .offer-nav__inner{
+      max-width:1360px;
+      margin:0 auto;
+      padding:16px 40px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    /* Brand */
+    .offer-nav__brand{ display:inline-flex; align-items:center; flex:0 0 auto; }
+    .offer-nav__logo{ height:26px; width:auto; display:block; }
+
+    /* Links */
+    .offer-nav__links{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+    .offer-nav__links a{
+      font-weight:700;
+      font-size:17px;
+      line-height:1;
+      color:var(--color-fg);
+      text-decoration:none;
+      padding:10px 16px;
+      border-radius:100px;
+      white-space:nowrap;
+      transition:color .15s ease, background .15s ease;
+    }
+    .offer-nav__links a:hover{ color:var(--color-brand-bright); background:rgba(236,236,236,.06); }
+
+    /* CTA */
+    .offer-nav__cta{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:16px;
+      line-height:1;
+      color:var(--color-fg);
+      padding:12px 22px;
+      border:none;
+      cursor:pointer;
+      border-radius:100px;
+      background:linear-gradient(-79deg, var(--color-brand) 5%, rgba(255,83,107,.58) 103%);
+      box-shadow:0 2px 4px rgba(0,0,0,.25);
+      white-space:nowrap;
+      flex:0 0 auto;
+      transition:filter .15s ease, transform .15s ease;
+    }
+    .offer-nav__cta:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+
+    /* Burger (mobile only) */
+    .offer-nav__burger{
+      display:none;
+      width:44px; height:44px;
+      margin:-8px -8px -8px 0;
+      align-items:center; justify-content:center;
+      background:none; border:none; cursor:pointer; color:var(--color-fg);
+      border-radius:12px;
+    }
+    .offer-nav__burger svg{ width:24px; height:24px; }
+    .offer-nav__burger .offer-nav__x{ display:none; }
+    .offer-nav[data-open] .offer-nav__burger .offer-nav__bars{ display:none; }
+    .offer-nav[data-open] .offer-nav__burger .offer-nav__x{ display:block; }
+
+    /* Mobile drop panel */
+    .offer-nav__panel{
+      display:none;
+      border-top:1px solid var(--color-line);
+      background:rgba(30,20,20,.96);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      padding:12px 20px 20px;
+    }
+    .offer-nav[data-open] .offer-nav__panel{ display:block; animation:offer-nav-drop .3s ease both; }
+    .offer-nav__panel ul{ list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; }
+    .offer-nav__panel a{
+      display:flex; align-items:center; min-height:48px;
+      padding:0 12px; border-radius:12px;
+      font-weight:700; font-size:18px; color:var(--color-fg); text-decoration:none;
+      transition:background .15s ease;
+    }
+    .offer-nav__panel a:hover{ background:rgba(236,236,236,.06); }
+    .offer-nav__panel .offer-nav__cta{ width:100%; margin-top:4px; padding:16px; font-size:18px; }
+
+    @keyframes offer-nav-drop{ from{ opacity:0; transform:translateY(-12px); } to{ opacity:1; transform:translateY(0); } }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .offer-nav__inner{ padding:14px 20px; }
+      .offer-nav__links--desktop{ display:none; }
+      .offer-nav__inner .offer-nav__cta{ display:none; }
+      .offer-nav__burger{ display:inline-flex; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .offer-nav, .offer-nav[data-open] .offer-nav__panel{ animation:none; }
+      .offer-nav__cta{ transition:filter .15s ease; }
+    }
+  </style>
+
+  <div class="offer-nav__inner">
+    <a class="offer-nav__brand" href="#top" aria-label="DIVA DSGN home">
+      <img class="offer-nav__logo" src="nav/nav-01/images/logo.svg" alt="DIVA DSGN" width="163" height="26">
+    </a>
+
+    <nav class="offer-nav__links--desktop" aria-label="Primary">
+      <ul class="offer-nav__links">
+        <li><a href="#works">Works</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="offer-nav__cta">Book 15-min call</button>
+
+    <button type="button" class="offer-nav__burger" data-offer-nav-toggle
+            aria-expanded="false" aria-controls="offer-nav-panel" aria-label="Open menu">
+      <svg class="offer-nav__bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="offer-nav__x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="offer-nav__panel" id="offer-nav-panel">
+    <ul>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <button type="button" class="offer-nav__cta">Book 15-min call</button>
+  </div>
+
+  <script>
+    (function(){
+      var root = document.currentScript.closest('[data-offer-nav]');
+      if(!root) return;
+      var btn = root.querySelector('[data-offer-nav-toggle]');
+      var open = false;
+      function set(v){ open=v; root.toggleAttribute('data-open', v); btn.setAttribute('aria-expanded', String(v)); btn.setAttribute('aria-label', v?'Close menu':'Open menu'); }
+      btn.addEventListener('click', function(){ set(!open); });
+      root.querySelector('.offer-nav__panel').addEventListener('click', function(e){ if(e.target.closest('a,button')) set(false); });
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape' && open) set(false); });
+    })();
+  </script>
+</header>
+<section class="offer-hero" aria-label="Hero">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-hero{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:60px;
+      padding:32px 40px 120px;
+      isolation:isolate;
+    }
+
+    /* Background image overlay */
+    .offer-hero__bg{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      opacity:.2;
+      pointer-events:none;
+      z-index:0;
+    }
+    /* Ambient color glows (from the Figma "Red"/"Blue" blurred blobs) */
+    .offer-hero__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      filter:blur(128px);
+    }
+    .offer-hero__glow--red{
+      left:9%; right:9%; top:640px; height:442px;
+      background:linear-gradient(180deg, rgba(255,0,36,.55) 9%, rgba(255,83,107,0) 100%);
+      mix-blend-mode:screen;
+    }
+    .offer-hero__glow--blue{
+      left:9%; right:9%; bottom:-120px; height:520px;
+      background:linear-gradient(180deg, rgba(188,244,248,0) 9%, rgba(2,210,223,.35) 100%);
+      mix-blend-mode:screen;
+    }
+
+    .offer-hero > *:not(.offer-hero__bg):not(.offer-hero__glow){ position:relative; z-index:1; }
+
+    /* ---- Text block ---- */
+    .offer-hero__text{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:32px;
+      text-align:center;
+      max-width:100%;
+    }
+    .offer-hero__headings{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+    }
+    .offer-hero__h1{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:64px;
+      line-height:80px;
+      color:var(--color-fg);
+      max-width:945px;
+      margin:0;
+    }
+    .offer-hero__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:36px;
+      line-height:49px;
+      color:var(--color-fg-2);
+      max-width:791px;
+      margin:0;
+    }
+
+    /* ---- CTA ---- */
+    .offer-hero__cta{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:24px;
+    }
+    .offer-hero__btn-filled{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg);
+      padding:16px 24px;
+      border:none;
+      cursor:pointer;
+      border-radius:100px;
+      background:linear-gradient(-79deg, var(--color-brand) 5%, rgba(255,83,107,.58) 103%);
+      box-shadow:0 2px 4px rgba(0,0,0,.25);
+      white-space:nowrap;
+      transition:filter .15s ease;
+    }
+    .offer-hero__btn-filled:hover{ filter:brightness(1.08); }
+    .offer-hero__slots{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+    }
+    .offer-hero__slots img{ width:24px; height:24px; }
+    .offer-hero__slots span{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:#fff;
+      white-space:nowrap;
+    }
+
+    /* ---- Carousel panel ---- */
+    .offer-hero__carousel{
+      position:relative;
+      border:1.5px solid var(--color-brand);
+      border-radius:24px;
+      overflow:hidden;
+      padding:24px 0 60px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:60px;
+      max-width:100%;
+      background:linear-gradient(180deg, rgba(213,213,213,.06), rgba(60,60,66,.10));
+    }
+    .offer-hero__rows{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+      width:100%;
+    }
+    .offer-hero__row{
+      position:relative;
+      height:280px;
+      width:100%;
+      max-width:100%;
+      overflow:hidden;
+      /* soft fade at both edges so the marquee melts in/out */
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+      mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+    }
+    .offer-hero__track{
+      display:flex;
+      gap:72px;
+      height:280px;
+      width:max-content;
+      will-change:transform;
+    }
+    /* auto-scrolling marquee — alternating direction + varied speed per row */
+    .offer-hero__track--a{ animation:offer-marquee-l 44s linear infinite; }
+    .offer-hero__track--b{ animation:offer-marquee-r 56s linear infinite; }
+    .offer-hero__track--c{ animation:offer-marquee-l 50s linear infinite; }
+    /* pause when the visitor hovers a row */
+    .offer-hero__row:hover .offer-hero__track{ animation-play-state:paused; }
+    @keyframes offer-marquee-l{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    @keyframes offer-marquee-r{ from{transform:translateX(-50%);} to{transform:translateX(0);} }
+
+    .offer-hero__card{
+      position:relative;
+      width:346px;
+      height:256px;
+      margin-top:24px;
+      flex:0 0 auto;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:0 -2px 31px rgba(0,0,0,.14),0 -.576px 11.3px rgba(0,0,0,.08),
+                 0 -.216px 5.5px rgba(0,0,0,.06),0 -.045px 2.7px rgba(0,0,0,.06),
+                 0 .021px 1.1px rgba(0,0,0,.05);
+      background:var(--color-panel-2);
+      transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease;
+    }
+    .offer-hero__card:hover{
+      transform:translateY(-6px) scale(1.015);
+      box-shadow:0 18px 48px rgba(0,0,0,.35);
+    }
+    .offer-hero__card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:top center;
+      display:block;
+    }
+
+    .offer-hero__btn-vibrant{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg);
+      padding:16px 24px;
+      border:none;
+      cursor:pointer;
+      border-radius:100px;
+      background:rgba(120,120,128,.35);
+      backdrop-filter:blur(8px);
+      white-space:nowrap;
+      transition:background .15s ease;
+    }
+    .offer-hero__btn-vibrant:hover{ background:rgba(150,150,160,.5); }
+
+    /* ---- Entrance reveal (plays once on load, staggered) ---- */
+    @keyframes offer-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-hero__text{ animation:offer-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-hero__carousel{ animation:offer-rise .8s cubic-bezier(.2,.7,.2,1) .12s both; }
+
+    /* ---- Accessibility: honour reduced-motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .offer-hero__track{ animation:none !important; }
+      .offer-hero__text,.offer-hero__carousel{ animation:none !important; }
+      .offer-hero__card{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-hero{ padding:24px 20px 80px; gap:40px; }
+      .offer-hero__h1{ font-size:44px; line-height:52px; }
+      .offer-hero__sub{ font-size:24px; line-height:34px; }
+      .offer-hero__row{ height:220px; }
+      .offer-hero__track{ height:220px; gap:40px; }
+      .offer-hero__card{ width:280px; height:200px; }
+    }
+    @media (max-width:560px){
+      .offer-hero{ gap:32px; padding:20px 16px 64px; }
+      .offer-hero__h1{ font-size:32px; line-height:40px; }
+      .offer-hero__sub{ font-size:18px; line-height:26px; }
+      .offer-hero__carousel{ gap:32px; padding:20px 0 40px; }
+      .offer-hero__rows{ gap:16px; }
+      .offer-hero__card{ width:220px; height:160px; }
+      .offer-hero__row{ height:180px; }
+      .offer-hero__track{ height:180px; gap:24px; }
+    }
+  </style>
+
+  <img class="offer-hero__bg" src="offer/hero-01/images/hero-bg.png" alt="" width="1440" height="1762" aria-hidden="true">
+  <div class="offer-hero__glow offer-hero__glow--red" aria-hidden="true"></div>
+  <div class="offer-hero__glow offer-hero__glow--blue" aria-hidden="true"></div>
+
+  <!-- Text -->
+  <div class="offer-hero__text">
+    <div class="offer-hero__headings">
+      <h1 class="offer-hero__h1">One fixed fee a month gets you unlimited design goodness.</h1>
+      <p class="offer-hero__sub">Feel free to ask for changes a bazillion times &mdash;we&rsquo;ve got you covered!</p>
+    </div>
+    <div class="offer-hero__cta">
+      <button type="button" class="offer-hero__btn-filled">Book 15-min call</button>
+      <div class="offer-hero__slots">
+        <img src="offer/hero-01/images/sandclock.svg" alt="" width="24" height="24" aria-hidden="true">
+        <span>2 slots remaining</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carousel -->
+  <div class="offer-hero__carousel">
+    <div class="offer-hero__rows">
+      <div class="offer-hero__row">
+        <div class="offer-hero__track offer-hero__track--a">
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-0.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-1.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-2.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-3.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-0.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-1.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-2.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-3.png" alt="" width="346" height="256"></div>
+        </div>
+      </div>
+      <div class="offer-hero__row">
+        <div class="offer-hero__track offer-hero__track--b">
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-4.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-5.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-6.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-7.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-4.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-5.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-6.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-7.png" alt="" width="346" height="256"></div>
+        </div>
+      </div>
+      <div class="offer-hero__row">
+        <div class="offer-hero__track offer-hero__track--c">
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-8.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-9.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-10.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card"><img src="offer/hero-01/images/pic-11.png" alt="Portfolio project" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-8.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-9.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-10.png" alt="" width="346" height="256"></div>
+          <div class="offer-hero__card" aria-hidden="true"><img src="offer/hero-01/images/pic-11.png" alt="" width="346" height="256"></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="offer-hero__btn-vibrant">View recent works</button>
+  </div>
+</section>
+<section class="offer-features" aria-label="Value proposition">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-features{
+      position:relative;
+      overflow:hidden;
+      background:#0B0F1E;
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:80px 40px 100px;
+      isolation:isolate;
+    }
+    .offer-features *{ box-sizing:border-box; }
+
+    /* ---- Decorative arc / horizon glow (rebuilt from the Figma ellipse pattern) ---- */
+    .offer-features__bg{
+      position:absolute;
+      left:50%;
+      top:180px;
+      width:1793px;
+      height:1793px;
+      transform:translateX(-50%);
+      border-radius:50%;
+      pointer-events:none;
+      z-index:0;
+      /* a large dark sphere sitting low, its rim catching an accent-blue light */
+      background:
+        radial-gradient(circle at 50% 0%, rgba(85,129,255,.55) 0%, rgba(85,129,255,.12) 5%, rgba(85,129,255,0) 12%),
+        radial-gradient(circle at 50% 50%, #141a30 0%, #0d1122 60%, #0B0F1E 72%);
+      box-shadow:0 0 120px 20px rgba(85,129,255,.10) inset;
+    }
+    .offer-features__bg::before{
+      /* crisp rim highlight along the top edge of the sphere */
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      padding:2px;
+      background:linear-gradient(180deg, rgba(133,168,255,.9), rgba(85,129,255,0) 14%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+    }
+    /* soft coloured aura just above the horizon */
+    .offer-features__aura{
+      position:absolute;
+      left:50%; top:120px;
+      width:900px; height:360px;
+      transform:translateX(-50%);
+      background:radial-gradient(ellipse at 50% 100%, rgba(85,129,255,.35), rgba(85,129,255,0) 70%);
+      filter:blur(40px);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .offer-features > *:not(.offer-features__bg):not(.offer-features__aura){ position:relative; z-index:1; }
+
+    .offer-features__inner{
+      max-width:1360px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:200px;
+    }
+
+    /* ---- Featured-by logo strip ---- */
+    .offer-features__featured{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:40px;
+      width:100%;
+      padding:40px 0;
+    }
+    .offer-features__featured-label{
+      margin:0;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:24px;
+      line-height:24px;
+      color:var(--color-fg);
+      text-align:center;
+    }
+    .offer-features__logos{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      gap:40px 80px;
+      width:100%;
+    }
+    .offer-features__logo{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      height:45px;
+      opacity:.9;
+      transition:opacity .2s ease, transform .2s ease;
+    }
+    .offer-features__logo:hover{ opacity:1; transform:translateY(-2px); }
+    .offer-features__logo img{ display:block; height:45px; width:auto; }
+    .offer-features__logo--framer .offer-features__logo-mark{ height:45px; }
+    .offer-features__logo--framer .offer-features__logo-word{ height:32px; }
+    .offer-features__logo--ui8 .offer-features__logo-mark{ height:45px; }
+    .offer-features__logo--ui8 .offer-features__logo-word{ height:39px; }
+
+    /* ---- Heading block ---- */
+    .offer-features__head{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      text-align:center;
+      color:var(--color-fg);
+    }
+    .offer-features__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:64px;
+    }
+    .offer-features__subtitle{
+      margin:0;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      max-width:840px;
+      color:var(--color-fg);
+    }
+
+    /* ---- Body: heading + card grid ---- */
+    .offer-features__body{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:120px;
+      width:100%;
+    }
+
+    /* ---- Card grid ---- */
+    .offer-features__grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 384px));
+      gap:24px;
+      justify-content:center;
+      width:100%;
+    }
+    .offer-features__card{
+      position:relative;
+      min-height:376px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:48px;
+      padding:24px;
+      border:1.5px solid var(--color-accent);
+      border-radius:24px;
+      overflow:hidden;
+      isolation:isolate;
+      box-shadow:0 10px 20px rgba(0,0,0,.35);
+      /* glassy blue-tinted surface with a soft glow rising from the bottom-centre */
+      background:
+        radial-gradient(120% 60% at 50% 118%, rgba(72,96,203,.85) 0%, rgba(118,136,216,.35) 30%, rgba(164,176,229,.12) 55%, rgba(255,255,255,0) 80%),
+        linear-gradient(180deg, rgba(210,210,210,.08), rgba(72,96,203,.10));
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease;
+    }
+    .offer-features__card:hover{
+      transform:translateY(-6px);
+      border-color:var(--color-accent-bright);
+      box-shadow:0 20px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(117,151,255,.3);
+    }
+    .offer-features__icon{
+      width:144px;
+      height:144px;
+      flex:0 0 auto;
+      display:block;
+    }
+    .offer-features__card-text{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      text-align:center;
+      width:100%;
+    }
+    .offer-features__card-title{
+      margin:0;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:24px;
+      line-height:24px;
+      color:var(--color-fg);
+    }
+    .offer-features__card-desc{
+      margin:0;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg-2);
+    }
+
+    /* ---- Entrance reveal (plays once on load, staggered) ---- */
+    @keyframes offer-features-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-features__featured{ animation:offer-features-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-features__head{ animation:offer-features-rise .7s cubic-bezier(.2,.7,.2,1) .1s both; }
+    .offer-features__card{ animation:offer-features-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-features__card:nth-child(1){ animation-delay:.18s; }
+    .offer-features__card:nth-child(2){ animation-delay:.26s; }
+    .offer-features__card:nth-child(3){ animation-delay:.34s; }
+    .offer-features__card:nth-child(4){ animation-delay:.42s; }
+    .offer-features__card:nth-child(5){ animation-delay:.50s; }
+    .offer-features__card:nth-child(6){ animation-delay:.58s; }
+
+    /* ---- Accessibility: honour reduced-motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .offer-features__featured,
+      .offer-features__head,
+      .offer-features__card{ animation:none !important; }
+      .offer-features__card,
+      .offer-features__logo{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-features{ padding:64px 24px 80px; }
+      .offer-features__inner{ gap:140px; }
+      .offer-features__body{ gap:80px; }
+      .offer-features__grid{ grid-template-columns:repeat(2, minmax(0, 340px)); }
+      .offer-features__title{ font-size:40px; line-height:52px; }
+      .offer-features__subtitle{ font-size:20px; line-height:30px; }
+      .offer-features__logos{ gap:32px 56px; }
+      .offer-features__bg{ width:1400px; height:1400px; top:160px; }
+    }
+    @media (max-width:560px){
+      .offer-features{ padding:48px 16px 64px; }
+      .offer-features__inner{ gap:96px; }
+      .offer-features__featured{ gap:28px; padding:24px 0; }
+      .offer-features__featured-label{ font-size:20px; }
+      .offer-features__logos{ gap:24px 36px; }
+      .offer-features__logo,
+      .offer-features__logo img{ height:34px; }
+      .offer-features__logo--framer .offer-features__logo-word{ height:24px; }
+      .offer-features__logo--framer .offer-features__logo-mark{ height:34px; }
+      .offer-features__logo--ui8 .offer-features__logo-word{ height:30px; }
+      .offer-features__logo--ui8 .offer-features__logo-mark{ height:34px; }
+      .offer-features__body{ gap:56px; }
+      .offer-features__title{ font-size:30px; line-height:40px; }
+      .offer-features__subtitle{ font-size:18px; line-height:27px; }
+      .offer-features__grid{ grid-template-columns:minmax(0, 384px); }
+      .offer-features__card{ min-height:0; gap:32px; padding:28px 24px; }
+      .offer-features__icon{ width:120px; height:120px; }
+      .offer-features__bg{ width:900px; height:900px; top:120px; }
+      .offer-features__aura{ width:560px; }
+    }
+  </style>
+
+  <div class="offer-features__bg" aria-hidden="true"></div>
+  <div class="offer-features__aura" aria-hidden="true"></div>
+
+  <div class="offer-features__inner">
+
+    <!-- Featured-by logo strip -->
+    <div class="offer-features__featured">
+      <p class="offer-features__featured-label">Our works has been featured by</p>
+      <div class="offer-features__logos">
+        <span class="offer-features__logo offer-features__logo--figma">
+          <img src="features/features-01/images/logo-figma.svg" alt="Figma" width="126" height="45">
+        </span>
+        <span class="offer-features__logo offer-features__logo--framer">
+          <img class="offer-features__logo-mark" src="features/features-01/images/logo-framer-b.svg" alt="" aria-hidden="true" width="30" height="45">
+          <img class="offer-features__logo-word" src="features/features-01/images/logo-framer-a.svg" alt="Framer" width="142" height="32">
+        </span>
+        <span class="offer-features__logo offer-features__logo--webflow">
+          <img src="features/features-01/images/logo-webflow.png" alt="Webflow" width="270" height="45">
+        </span>
+        <span class="offer-features__logo offer-features__logo--ui8">
+          <img class="offer-features__logo-mark" src="features/features-01/images/logo-ui8-a.png" alt="" aria-hidden="true" width="45" height="45">
+          <img class="offer-features__logo-word" src="features/features-01/images/logo-ui8-b.svg" alt="UI8" width="80" height="39">
+        </span>
+        <span class="offer-features__logo offer-features__logo--dribbble">
+          <img src="features/features-01/images/logo-dribbble.svg" alt="Dribbble" width="162" height="45">
+        </span>
+      </div>
+    </div>
+
+    <!-- Heading + cards -->
+    <div class="offer-features__body">
+      <div class="offer-features__head">
+        <h2 class="offer-features__title">Awesome Membership Perks</h2>
+        <p class="offer-features__subtitle">With a DIVADSGN subscription, you&rsquo;ll get stress-free design like magic, delivering consistent quality at a steady price.</p>
+      </div>
+
+      <div class="offer-features__grid">
+        <article class="offer-features__card">
+          <img class="offer-features__icon" src="features/features-01/images/icon-top.svg" alt="" aria-hidden="true" width="144" height="144">
+          <div class="offer-features__card-text">
+            <h3 class="offer-features__card-title">Top Quality</h3>
+            <p class="offer-features__card-desc">A design wizard that delivers top-notch masterpieces whenever you crave it!</p>
+          </div>
+        </article>
+
+        <article class="offer-features__card">
+          <img class="offer-features__icon" src="features/features-01/images/icon-fast.svg" alt="" aria-hidden="true" width="144" height="144">
+          <div class="offer-features__card-text">
+            <h3 class="offer-features__card-title">Super Speedy</h3>
+            <p class="offer-features__card-desc">Transform your design into review-ready perfection in only a 3-5 business days, on average.</p>
+          </div>
+        </article>
+
+        <article class="offer-features__card">
+          <img class="offer-features__icon" src="features/features-01/images/icon-flat.svg" alt="" aria-hidden="true" width="144" height="144">
+          <div class="offer-features__card-text">
+            <h3 class="offer-features__card-title">Fix Monthly Rate</h3>
+            <p class="offer-features__card-desc">No more hidden fees or surprise charges &mdash; you&rsquo;ll pay the exact same amount every single month.</p>
+          </div>
+        </article>
+
+        <article class="offer-features__card">
+          <img class="offer-features__icon" src="features/features-01/images/icon-flexible.svg" alt="" aria-hidden="true" width="144" height="144">
+          <div class="offer-features__card-text">
+            <h3 class="offer-features__card-title">Flexible</h3>
+            <p class="offer-features__card-desc">Upgrade, downgrade, cancel, or hit pause of subscription services, always ready to accommodate your ever-changing needs.</p>
+          </div>
+        </article>
+
+        <article class="offer-features__card">
+          <img class="offer-features__icon" src="features/features-01/images/icon-trello.svg" alt="" aria-hidden="true" width="144" height="144">
+          <div class="offer-features__card-text">
+            <h3 class="offer-features__card-title">Trello Collabs</h3>
+            <p class="offer-features__card-desc">Invite us to your Trello board, and we&rsquo;ll be your ultimate collaboration BFFs. Working alongside you like we&rsquo;re in the same boat.</p>
+          </div>
+        </article>
+
+        <article class="offer-features__card">
+          <img class="offer-features__icon" src="features/features-01/images/icon-guard.svg" alt="" aria-hidden="true" width="144" height="144">
+          <div class="offer-features__card-text">
+            <h3 class="offer-features__card-title">Money-back guarantee</h3>
+            <p class="offer-features__card-desc">We&rsquo;re pretty sure this won&rsquo;t happen, but if it doesn&rsquo;t tickle your fancy within a week, we&rsquo;ll gladly give your money back!</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="offer-how" aria-label="How it works">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-how{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px 112px;
+      isolation:isolate;
+    }
+    .offer-how *{ box-sizing:border-box; }
+
+    /* Ambient glows echoing the blue/coral accents in the mockups */
+    .offer-how__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      filter:blur(130px);
+    }
+    .offer-how__glow--blue{
+      left:-6%; top:34%; width:640px; height:640px;
+      background:radial-gradient(circle, rgba(85,129,255,.20) 0%, rgba(85,129,255,0) 68%);
+    }
+    .offer-how__glow--coral{
+      right:-6%; bottom:2%; width:620px; height:620px;
+      background:radial-gradient(circle, rgba(255,83,107,.16) 0%, rgba(255,83,107,0) 68%);
+    }
+
+    .offer-how > *:not(.offer-how__glow){ position:relative; z-index:1; }
+
+    .offer-how__inner{
+      max-width:1360px;
+      margin:0 auto;
+    }
+
+    /* ---- Heading ---- */
+    .offer-how__head{
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      margin-bottom:88px;
+    }
+    .offer-how__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:64px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-how__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg-2);
+      max-width:720px;
+      margin:0;
+    }
+
+    /* ---- Steps ---- */
+    .offer-how__steps{
+      display:flex;
+      flex-direction:column;
+      gap:56px;
+    }
+    .offer-how__step{
+      display:grid;
+      grid-template-columns:437px 1fr;
+      align-items:center;
+      gap:120px;
+    }
+    /* Alternate row 2: text on the left, media on the right */
+    .offer-how__step--reverse{
+      grid-template-columns:1fr 437px;
+    }
+    .offer-how__step--reverse .offer-how__media{ order:2; }
+    .offer-how__step--reverse .offer-how__copy{ order:1; }
+
+    /* ---- Media (the rendered Trello/mockup cards) ---- */
+    .offer-how__media{
+      position:relative;
+      display:flex;
+      justify-content:center;
+    }
+    .offer-how__media img{
+      display:block;
+      width:100%;
+      max-width:477px;
+      height:auto;
+      border-radius:24px;
+      transition:transform .4s cubic-bezier(.2,.7,.2,1);
+    }
+    .offer-how__step:hover .offer-how__media img{
+      transform:translateY(-6px) scale(1.015);
+    }
+
+    /* ---- Copy ---- */
+    .offer-how__copy{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      max-width:643px;
+    }
+    .offer-how__step-title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:36px;
+      line-height:49px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-how__step-desc{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg-2);
+      margin:0;
+    }
+
+    /* ---- Entrance reveal (staggered, once on load) ---- */
+    @keyframes offer-how-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-how__head{ animation:offer-how-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-how__step{ animation:offer-how-rise .75s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-how__step:nth-of-type(1){ animation-delay:.12s; }
+    .offer-how__step:nth-of-type(2){ animation-delay:.26s; }
+    .offer-how__step:nth-of-type(3){ animation-delay:.40s; }
+    /* the media inside each step drifts up a touch after the row settles */
+    @keyframes offer-how-float{
+      from{ transform:translateY(14px); }
+      to{ transform:translateY(0); }
+    }
+    .offer-how__media img{ animation:offer-how-float .9s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-how__step:nth-of-type(1) .offer-how__media img{ animation-delay:.30s; }
+    .offer-how__step:nth-of-type(2) .offer-how__media img{ animation-delay:.44s; }
+    .offer-how__step:nth-of-type(3) .offer-how__media img{ animation-delay:.58s; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion:reduce){
+      .offer-how__head,
+      .offer-how__step,
+      .offer-how__media img{ animation:none !important; }
+      .offer-how__media img{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-how{ padding:64px 24px 80px; }
+      .offer-how__head{ margin-bottom:56px; }
+      .offer-how__title{ font-size:36px; line-height:44px; }
+      .offer-how__sub{ font-size:18px; line-height:26px; }
+      .offer-how__steps{ gap:48px; }
+      .offer-how__step,
+      .offer-how__step--reverse{
+        grid-template-columns:1fr;
+        gap:28px;
+        justify-items:center;
+        text-align:center;
+      }
+      /* media always sits above the copy when stacked */
+      .offer-how__step .offer-how__media,
+      .offer-how__step--reverse .offer-how__media{ order:1; }
+      .offer-how__step .offer-how__copy,
+      .offer-how__step--reverse .offer-how__copy{ order:2; align-items:center; }
+      .offer-how__media img{ max-width:400px; }
+      .offer-how__step-title{ font-size:28px; line-height:36px; }
+      .offer-how__step-desc{ font-size:18px; line-height:26px; }
+    }
+    @media (max-width:560px){
+      .offer-how{ padding:48px 16px 64px; }
+      .offer-how__title{ font-size:28px; line-height:36px; }
+      .offer-how__steps{ gap:40px; }
+      .offer-how__media img{ max-width:100%; }
+      .offer-how__step-title{ font-size:24px; line-height:32px; }
+    }
+  </style>
+
+  <div class="offer-how__glow offer-how__glow--blue" aria-hidden="true"></div>
+  <div class="offer-how__glow offer-how__glow--coral" aria-hidden="true"></div>
+
+  <div class="offer-how__inner">
+    <div class="offer-how__head">
+      <h2 class="offer-how__title">How does DIVADSGN work?</h2>
+      <p class="offer-how__sub">You can effortlessly throw in, organize, and keep tabs on all your requests using your very own Trello board.</p>
+    </div>
+
+    <div class="offer-how__steps">
+
+      <!-- Step 1 — media left, copy right -->
+      <div class="offer-how__step">
+        <div class="offer-how__media">
+          <img src="how-it-works/how-it-works-01/images/step-1-requests.png" alt="A Trello board named &ldquo;Design requests&rdquo; with cards for a landing page design and a social media post." width="477" height="392">
+        </div>
+        <div class="offer-how__copy">
+          <h3 class="offer-how__step-title">Sign up and make request</h3>
+          <p class="offer-how__step-desc">After completing the sign-up process, you&rsquo;ll be granted access to your very own Trello board where you can freely submit endless design requests.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 — copy left, media right -->
+      <div class="offer-how__step offer-how__step--reverse">
+        <div class="offer-how__media">
+          <img src="how-it-works/how-it-works-01/images/step-2-working.png" alt="A landing page mockup titled &ldquo;Redefining Work Dynamics&rdquo; with two live cursors labelled Designer 1 and Designer 2 collaborating." width="477" height="392">
+        </div>
+        <div class="offer-how__copy">
+          <h3 class="offer-how__step-title">Working on design</h3>
+          <p class="offer-how__step-desc">Our team is committed to gettin&rsquo; it done, with an impressive turnaround time of just 3 working days per request.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 — media left, copy right -->
+      <div class="offer-how__step">
+        <div class="offer-how__media">
+          <img src="how-it-works/how-it-works-01/images/step-3-revise.png" alt="A Trello board named &ldquo;Revise&rdquo; with checklist items for an image for the hero section, changing the font size, and footer style." width="477" height="392">
+        </div>
+        <div class="offer-how__copy">
+          <h3 class="offer-how__step-title">Revise &amp; perfect</h3>
+          <p class="offer-how__step-desc">Review the work, drop your notes right on the board, and we&rsquo;ll polish every detail until it&rsquo;s exactly what you envisioned.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="offer-cd" data-offer-countdown aria-label="Limited-time offer countdown">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+    .offer-cd *{ box-sizing:border-box; }
+    .offer-cd{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px;
+      isolation:isolate;
+    }
+    /* ambient brand glow, slow pulse */
+    .offer-cd__glow{
+      position:absolute; left:50%; top:50%; width:820px; height:420px;
+      transform:translate(-50%,-50%);
+      background:radial-gradient(50% 50% at 50% 50%, rgba(255,83,107,.30), rgba(255,83,107,0) 70%);
+      filter:blur(40px); pointer-events:none; z-index:0;
+      animation:offer-cd-pulse 4.5s ease-in-out infinite;
+    }
+    .offer-cd > *:not(.offer-cd__glow){ position:relative; z-index:1; }
+
+    .offer-cd__inner{
+      max-width:900px; margin:0 auto;
+      display:flex; flex-direction:column; align-items:center; gap:28px; text-align:center;
+    }
+    .offer-cd__eyebrow{
+      display:inline-flex; align-items:center; gap:8px;
+      font-weight:700; font-size:14px; letter-spacing:.14em; text-transform:uppercase;
+      color:var(--color-brand-bright);
+      border:1px solid var(--color-line-2); border-radius:100px; padding:8px 16px;
+      background:rgba(255,83,107,.08);
+    }
+    .offer-cd__eyebrow svg{ width:16px; height:16px; }
+    .offer-cd__title{
+      font-family:var(--font-display); font-weight:800; font-size:44px; line-height:1.1;
+      margin:0; max-width:16ch;
+    }
+    .offer-cd__title em{ color:var(--color-brand); font-style:normal; }
+
+    /* timer */
+    .offer-cd__timer{ display:flex; align-items:stretch; gap:14px; margin-top:4px; }
+    .offer-cd__cell{
+      display:flex; flex-direction:column; align-items:center; gap:10px;
+      min-width:120px; padding:22px 18px;
+      background:linear-gradient(180deg, var(--color-panel-2), var(--color-panel));
+      border:1px solid var(--color-line-2); border-radius:20px;
+      box-shadow:0 18px 40px rgba(0,0,0,.35);
+    }
+    .offer-cd__num{
+      font-family:var(--font-display); font-weight:800; font-size:56px; line-height:1;
+      font-variant-numeric:tabular-nums; letter-spacing:-.02em;
+      display:inline-block; will-change:transform;
+    }
+    .offer-cd__num.tick{ animation:offer-cd-tick .45s cubic-bezier(.2,.7,.2,1); }
+    .offer-cd__label{
+      font-weight:700; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--color-fg-3);
+    }
+    .offer-cd__sep{
+      align-self:center; font-family:var(--font-display); font-weight:800; font-size:44px;
+      color:var(--color-fg-3); line-height:1; padding-bottom:18px;
+    }
+
+    .offer-cd__cta{
+      font-family:var(--font-sans); font-weight:700; font-size:18px; color:var(--color-fg);
+      padding:16px 30px; border:none; cursor:pointer; border-radius:100px;
+      background:linear-gradient(-79deg, var(--color-brand) 5%, rgba(255,83,107,.58) 103%);
+      box-shadow:0 8px 24px rgba(255,83,107,.35);
+      transition:filter .15s ease, transform .15s ease;
+    }
+    .offer-cd__cta:hover{ filter:brightness(1.08); transform:translateY(-2px); }
+    .offer-cd__note{ font-size:15px; color:var(--color-fg-2); margin:0; }
+    .offer-cd__note b{ color:var(--color-fg); }
+
+    /* entrance */
+    @keyframes offer-cd-rise{ from{opacity:0; transform:translateY(26px);} to{opacity:1; transform:translateY(0);} }
+    @keyframes offer-cd-tick{ 0%{transform:translateY(-6px) scale(1.12); opacity:.6;} 100%{transform:translateY(0) scale(1); opacity:1;} }
+    @keyframes offer-cd-pulse{ 0%,100%{opacity:.6; transform:translate(-50%,-50%) scale(1);} 50%{opacity:1; transform:translate(-50%,-50%) scale(1.06);} }
+    .offer-cd__inner > *{ animation:offer-cd-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-cd__eyebrow{ animation-delay:.04s; }
+    .offer-cd__title{ animation-delay:.10s; }
+    .offer-cd__timer{ animation-delay:.18s; }
+    .offer-cd__cta{ animation-delay:.26s; }
+    .offer-cd__note{ animation-delay:.32s; }
+
+    /* responsive */
+    @media (max-width:760px){
+      .offer-cd{ padding:64px 20px; }
+      .offer-cd__title{ font-size:32px; }
+      .offer-cd__timer{ gap:8px; }
+      .offer-cd__cell{ min-width:0; flex:1 1 0; padding:16px 8px; }
+      .offer-cd__num{ font-size:40px; }
+      .offer-cd__sep{ display:none; }
+    }
+    @media (max-width:400px){
+      .offer-cd__num{ font-size:32px; }
+      .offer-cd__label{ font-size:10px; letter-spacing:.10em; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .offer-cd__glow{ animation:none; }
+      .offer-cd__inner > *{ animation:none; }
+      .offer-cd__num.tick{ animation:none; }
+      .offer-cd__cta{ transition:filter .15s ease; }
+    }
+  </style>
+
+  <div class="offer-cd__glow" aria-hidden="true"></div>
+
+  <div class="offer-cd__inner">
+    <span class="offer-cd__eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Limited-time launch offer
+    </span>
+
+    <h2 class="offer-cd__title">Enrollment closes in&mdash;<em>don&rsquo;t miss it</em></h2>
+
+    <div class="offer-cd__timer" role="timer" aria-live="polite">
+      <div class="offer-cd__cell"><span class="offer-cd__num" data-cd="d">00</span><span class="offer-cd__label">Days</span></div>
+      <span class="offer-cd__sep" aria-hidden="true">:</span>
+      <div class="offer-cd__cell"><span class="offer-cd__num" data-cd="h">00</span><span class="offer-cd__label">Hours</span></div>
+      <span class="offer-cd__sep" aria-hidden="true">:</span>
+      <div class="offer-cd__cell"><span class="offer-cd__num" data-cd="m">00</span><span class="offer-cd__label">Minutes</span></div>
+      <span class="offer-cd__sep" aria-hidden="true">:</span>
+      <div class="offer-cd__cell"><span class="offer-cd__num" data-cd="s">00</span><span class="offer-cd__label">Seconds</span></div>
+    </div>
+
+    <button type="button" class="offer-cd__cta">Secure your spot &mdash; save 40%</button>
+    <p class="offer-cd__note"><b>Only 12 seats</b> remaining at this price.</p>
+  </div>
+
+  <script>
+    (function(){
+      var root = document.currentScript.closest('[data-offer-countdown]');
+      if(!root) return;
+      // deadline: data-deadline="2026-07-10T23:59:00" (ISO); else default now + 3 days
+      var attr = root.getAttribute('data-deadline');
+      var target = attr ? new Date(attr).getTime() : (Date.now() + 3*24*60*60*1000);
+      var els = {
+        d: root.querySelector('[data-cd="d"]'), h: root.querySelector('[data-cd="h"]'),
+        m: root.querySelector('[data-cd="m"]'), s: root.querySelector('[data-cd="s"]')
+      };
+      function set(el, v){
+        var str = String(v).padStart(2,'0');
+        if(el.textContent !== str){
+          el.textContent = str;
+          el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+        }
+      }
+      function tick(){
+        var t = Math.max(0, target - Date.now());
+        set(els.d, Math.floor(t/86400000));
+        set(els.h, Math.floor(t/3600000) % 24);
+        set(els.m, Math.floor(t/60000) % 60);
+        set(els.s, Math.floor(t/1000) % 60);
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</section>
+<section class="offer-price" aria-label="Plans and Pricing">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-price{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:80px 40px;
+      isolation:isolate;
+    }
+    .offer-price *{ box-sizing:border-box; }
+
+    /* Ambient glow behind the featured plan */
+    .offer-price__glow{
+      position:absolute;
+      left:50%;
+      top:52%;
+      width:640px;
+      height:640px;
+      transform:translate(-50%,-50%);
+      background:radial-gradient(circle, rgba(255,83,107,.22) 0%, rgba(255,83,107,0) 68%);
+      filter:blur(40px);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .offer-price > *:not(.offer-price__glow){ position:relative; z-index:1; }
+
+    .offer-price__inner{
+      max-width:1360px;
+      margin:0 auto;
+    }
+
+    /* ---- Heading ---- */
+    .offer-price__head{
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      margin-bottom:80px;
+    }
+    .offer-price__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:64px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-price__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg-2);
+      max-width:871px;
+      margin:0;
+    }
+
+    /* ---- Cards row (joined) ---- */
+    .offer-price__grid{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .offer-price__card{
+      position:relative;
+      flex:1 1 0;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:40px;
+      padding:64px 48px;
+      background:linear-gradient(180deg, rgba(213,213,213,.05), rgba(60,60,66,.08));
+      border:1px solid rgb(119 119 119 / .5);
+      overflow:hidden;
+      transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+    }
+    .offer-price__card--left{
+      border-right:none;
+      border-radius:24px 0 0 24px;
+    }
+    .offer-price__card--right{
+      border-left:none;
+      border-radius:0 24px 24px 0;
+    }
+    /* Featured / center plan pops taller + coral border + glow */
+    .offer-price__card--featured{
+      z-index:2;
+      padding:96px 48px;
+      border:1.5px solid var(--color-brand);
+      border-radius:24px;
+      background:
+        radial-gradient(120% 80% at 50% 120%, rgba(255,83,107,.16) 0%, rgba(255,83,107,0) 60%),
+        linear-gradient(180deg, rgba(255,83,107,.06), rgba(60,60,66,.10));
+      box-shadow:0 60px 80px -40px rgba(0,0,0,.55);
+    }
+
+    .offer-price__card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 40px 70px -30px rgba(0,0,0,.5);
+    }
+    .offer-price__card--featured:hover{
+      transform:translateY(-10px) scale(1.015);
+      box-shadow:0 70px 90px -36px rgba(0,0,0,.6);
+    }
+
+    /* ---- Plan header ---- */
+    .offer-price__plan{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+    .offer-price__plan-info{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .offer-price__plan-row{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .offer-price__plan-name{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:36px;
+      line-height:49px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-price__badge{
+      display:inline-flex;
+      align-items:center;
+      background:var(--color-accent);
+      color:#FCFCFD;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:12px;
+      line-height:1;
+      letter-spacing:.02em;
+      text-transform:uppercase;
+      padding:8px;
+      border-radius:4px;
+    }
+    .offer-price__plan-desc{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:17px;
+      line-height:1.4;
+      color:var(--color-fg-2);
+      margin:0;
+    }
+    .offer-price__rule{
+      height:2px;
+      width:100%;
+      max-width:276px;
+      background:rgb(217 217 217 / .10);
+      border:none;
+      margin:0;
+    }
+
+    /* ---- Price ---- */
+    .offer-price__price{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .offer-price__amount{
+      display:flex;
+      align-items:flex-start;
+      gap:4px;
+      color:var(--color-fg);
+    }
+    .offer-price__currency{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+    }
+    .offer-price__value{
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:40px;
+      line-height:48px;
+      letter-spacing:-.01em;
+    }
+    .offer-price__per{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg-2);
+      align-self:flex-end;
+      margin-bottom:2px;
+    }
+    .offer-price__note{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:15px;
+      line-height:1.4;
+      color:var(--color-fg-2);
+      margin:0;
+    }
+
+    /* ---- Features ---- */
+    .offer-price__features{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .offer-price__feature{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:17px;
+      line-height:1.35;
+      color:var(--color-fg);
+    }
+    .offer-price__check{
+      flex:0 0 auto;
+      width:24px;
+      height:24px;
+    }
+
+    /* ---- CTA ---- */
+    .offer-price__cta{
+      align-self:flex-start;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg);
+      padding:16px 24px;
+      border:none;
+      cursor:pointer;
+      border-radius:100px;
+      background:linear-gradient(-81deg, var(--color-brand) 5%, rgba(255,83,107,.58) 103%);
+      box-shadow:0 2px 4px rgba(0,0,0,.25);
+      white-space:nowrap;
+      transition:filter .15s ease, transform .15s ease;
+    }
+    .offer-price__cta:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+
+    /* ---- Entrance reveal (staggered, once on load) ---- */
+    @keyframes offer-price-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-price__head{ animation:offer-price-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-price__card{ animation:offer-price-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-price__card--left{ animation-delay:.12s; }
+    .offer-price__card--featured{ animation-delay:.24s; }
+    .offer-price__card--right{ animation-delay:.36s; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion:reduce){
+      .offer-price__head,.offer-price__card{ animation:none !important; }
+      .offer-price__card{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-price{ padding:56px 20px; }
+      .offer-price__head{ margin-bottom:48px; }
+      .offer-price__title{ font-size:36px; line-height:44px; }
+      .offer-price__sub{ font-size:18px; line-height:26px; }
+      .offer-price__grid{
+        flex-direction:column;
+        align-items:stretch;
+        gap:20px;
+        max-width:520px;
+        margin:0 auto;
+      }
+      .offer-price__card,
+      .offer-price__card--left,
+      .offer-price__card--right,
+      .offer-price__card--featured{
+        flex:none;
+        padding:40px 32px;
+        border:1px solid rgb(119 119 119 / .5);
+        border-radius:24px;
+      }
+      .offer-price__card--featured{
+        border:1.5px solid var(--color-brand);
+      }
+      /* stack cleanly — no marquee-style overlap; disable scale on hover */
+      .offer-price__card--featured:hover{ transform:translateY(-8px); }
+      .offer-price__rule{ max-width:none; }
+    }
+    @media (max-width:560px){
+      .offer-price{ padding:44px 16px; }
+      .offer-price__title{ font-size:30px; line-height:38px; }
+      .offer-price__card,
+      .offer-price__card--featured{ padding:32px 24px; gap:32px; }
+      .offer-price__plan-name{ font-size:30px; line-height:40px; }
+      .offer-price__value{ font-size:36px; line-height:44px; }
+      .offer-price__cta{ align-self:stretch; text-align:center; }
+    }
+  </style>
+
+  <div class="offer-price__glow" aria-hidden="true"></div>
+
+  <div class="offer-price__inner">
+    <div class="offer-price__head">
+      <h2 class="offer-price__title">Plans &amp; Pricing</h2>
+      <p class="offer-price__sub">No shady charges, no unexpected shocks! Stick to one flat fee, month after month. No money surprises here!</p>
+    </div>
+
+    <div class="offer-price__grid">
+
+      <!-- Standard -->
+      <article class="offer-price__card offer-price__card--left">
+        <div class="offer-price__plan">
+          <div class="offer-price__plan-info">
+            <div class="offer-price__plan-row">
+              <h3 class="offer-price__plan-name">Standard</h3>
+            </div>
+            <p class="offer-price__plan-desc">Experience the excellence of our services with a handful of small projects.</p>
+          </div>
+          <hr class="offer-price__rule" aria-hidden="true">
+          <div class="offer-price__price">
+            <div class="offer-price__amount">
+              <span class="offer-price__currency">$</span>
+              <span class="offer-price__value">999</span>
+              <span class="offer-price__per">/mo</span>
+            </div>
+            <p class="offer-price__note">Pause or cancel anytime.<br>7 days money-back guarantee</p>
+          </div>
+        </div>
+
+        <ul class="offer-price__features">
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One request at a time</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Two weeks design sprint</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited requests &amp; revisions</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Up to 1 meeting per week</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dev ready Figma files</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited Stock Photos</span></li>
+        </ul>
+
+        <button type="button" class="offer-price__cta">Get Started</button>
+      </article>
+
+      <!-- Premium (featured) -->
+      <article class="offer-price__card offer-price__card--featured">
+        <div class="offer-price__plan">
+          <div class="offer-price__plan-info">
+            <div class="offer-price__plan-row">
+              <h3 class="offer-price__plan-name">Premium</h3>
+              <span class="offer-price__badge">Popular</span>
+            </div>
+            <p class="offer-price__plan-desc">Ideal for burgeoning startups seeking continuous design assistance.</p>
+          </div>
+          <hr class="offer-price__rule" aria-hidden="true">
+          <div class="offer-price__price">
+            <div class="offer-price__amount">
+              <span class="offer-price__currency">$</span>
+              <span class="offer-price__value">2,999</span>
+              <span class="offer-price__per">/mo</span>
+            </div>
+            <p class="offer-price__note">Pause or cancel anytime.<br>7 days money-back guarantee</p>
+          </div>
+        </div>
+
+        <ul class="offer-price__features">
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One request at a time</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3-5 business days delivery</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited requests &amp; revisions</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Up to 1 meeting per week</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dev ready Figma files</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited Stock Photos</span></li>
+        </ul>
+
+        <button type="button" class="offer-price__cta">Get Started</button>
+      </article>
+
+      <!-- Premium + -->
+      <article class="offer-price__card offer-price__card--right">
+        <div class="offer-price__plan">
+          <div class="offer-price__plan-info">
+            <div class="offer-price__plan-row">
+              <h3 class="offer-price__plan-name">Premium +</h3>
+            </div>
+            <p class="offer-price__plan-desc">Ideal choice for agencies that are committed to providing top-notch service to their clients.</p>
+          </div>
+          <hr class="offer-price__rule" aria-hidden="true">
+          <div class="offer-price__price">
+            <div class="offer-price__amount">
+              <span class="offer-price__currency">$</span>
+              <span class="offer-price__value">3,499</span>
+              <span class="offer-price__per">/mo</span>
+            </div>
+            <p class="offer-price__note">Pause or cancel anytime.<br>7 days money-back guarantee</p>
+          </div>
+        </div>
+
+        <ul class="offer-price__features">
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Two request at a time</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3-5 business days delivery</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited requests &amp; revisions</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Flexible weekly meetings</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dev ready Figma files</span></li>
+          <li class="offer-price__feature"><svg class="offer-price__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#45B26B" opacity=".15"/><path d="M7 12.5l3 3 7-7" stroke="#45B26B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited Stock Photos</span></li>
+        </ul>
+
+        <button type="button" class="offer-price__cta">Get Started</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+<section class="offer-tst" aria-label="Testimonials">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-tst{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:120px;
+      padding:80px 40px;
+      isolation:isolate;
+    }
+    .offer-tst *{ box-sizing:border-box; }
+
+    /* Ambient glow (subtle, matches the dark warm canvas) */
+    .offer-tst__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      filter:blur(140px);
+      left:15%; right:15%; top:-80px; height:360px;
+      background:radial-gradient(60% 100% at 50% 0%, rgba(224,255,98,.10), rgba(255,83,107,.06) 60%, transparent 100%);
+    }
+    .offer-tst > *:not(.offer-tst__glow){ position:relative; z-index:1; }
+
+    .offer-tst__inner{
+      width:100%;
+      max-width:1360px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:120px;
+    }
+
+    .offer-tst__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:64px;
+      color:var(--color-fg);
+      text-align:center;
+      margin:0;
+      max-width:100%;
+    }
+
+    /* ---- Marquee viewport ---- */
+    .offer-tst__viewport{
+      position:relative;
+      width:100%;
+      overflow:hidden;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+      mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+    }
+    .offer-tst__track{
+      display:flex;
+      gap:72px;
+      width:max-content;
+      align-items:stretch;
+      will-change:transform;
+      animation:offer-tst-marquee 48s linear infinite;
+    }
+    .offer-tst__viewport:hover .offer-tst__track{ animation-play-state:paused; }
+    @keyframes offer-tst-marquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+    /* ---- Card ---- */
+    .offer-tst__card{
+      flex:0 0 auto;
+      width:352px;
+      display:flex;
+      flex-direction:column;
+      gap:80px;
+      transition:transform .3s cubic-bezier(.2,.7,.2,1);
+    }
+    .offer-tst__card:hover{ transform:translateY(-6px); }
+    .offer-tst__body{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:24px;
+    }
+    .offer-tst__quote{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg);
+      text-align:center;
+      margin:0;
+      width:100%;
+    }
+    .offer-tst__quote p{ margin:0; }
+    .offer-tst__quote p + p{ margin-top:24px; }
+
+    .offer-tst__person{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:24px;
+    }
+    .offer-tst__ident{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:24px;
+    }
+    .offer-tst__avatar{
+      width:56px;
+      height:56px;
+      border-radius:50%;
+      object-fit:cover;
+      display:block;
+    }
+    .offer-tst__meta{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:4px;
+      text-align:center;
+    }
+    .offer-tst__name{
+      display:flex;
+      gap:4px;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:17px;
+      line-height:1;
+      color:var(--color-fg);
+    }
+    .offer-tst__role{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:17px;
+      line-height:1;
+      color:var(--color-fg-2);
+      text-shadow:0 4px 4px rgba(0,0,0,.25);
+    }
+    .offer-tst__stars{
+      display:flex;
+      gap:20px;
+      align-items:center;
+    }
+    .offer-tst__stars svg{ width:24px; height:24px; display:block; }
+    .offer-tst__sep{
+      height:1px;
+      width:100%;
+      background:#5D4343;
+      border:0;
+      margin:0;
+    }
+
+    /* ---- Arrows ---- */
+    .offer-tst__arrows{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:center;
+    }
+    .offer-tst__arrow{
+      width:44px;
+      height:44px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:none;
+      background:none;
+      cursor:pointer;
+      color:var(--color-fg);
+      border-radius:100px;
+      transition:color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .offer-tst__arrow svg{ width:24px; height:24px; }
+    .offer-tst__arrow:hover{ color:#E0FF62; background:rgba(236,236,236,.06); transform:translateY(-1px); }
+
+    /* ---- Entrance reveal (once, staggered) ---- */
+    @keyframes offer-tst-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-tst__title{ animation:offer-tst-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-tst__viewport{ animation:offer-tst-rise .8s cubic-bezier(.2,.7,.2,1) .12s both; }
+    .offer-tst__arrows{ animation:offer-tst-rise .8s cubic-bezier(.2,.7,.2,1) .24s both; }
+
+    /* ---- Accessibility ---- */
+    @media (prefers-reduced-motion:reduce){
+      .offer-tst__track{ animation:none !important; }
+      .offer-tst__title,.offer-tst__viewport,.offer-tst__arrows{ animation:none !important; }
+      .offer-tst__card,.offer-tst__arrow{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-tst{ gap:72px; padding:64px 20px; }
+      .offer-tst__inner{ gap:72px; }
+      .offer-tst__title{ font-size:36px; line-height:44px; }
+      .offer-tst__track{ gap:48px; }
+      .offer-tst__card{ gap:56px; }
+    }
+    @media (max-width:560px){
+      .offer-tst{ gap:48px; padding:48px 16px; }
+      .offer-tst__inner{ gap:48px; }
+      .offer-tst__title{ font-size:28px; line-height:36px; }
+      .offer-tst__track{ gap:32px; }
+      .offer-tst__card{ width:280px; gap:40px; }
+      .offer-tst__quote{ font-size:20px; line-height:28px; }
+    }
+  </style>
+
+  <div class="offer-tst__glow" aria-hidden="true"></div>
+
+  <div class="offer-tst__inner">
+    <h2 class="offer-tst__title">What clients say about us</h2>
+
+    <div class="offer-tst__viewport">
+      <div class="offer-tst__track">
+        <!-- Set 1 -->
+        <article class="offer-tst__card">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Collaborating with DIVADSGN was an absolute delight!</p>
+              <p>Their team&rsquo;s boundless creativity and meticulousness went above and beyond our wildest expectations.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="testimonials/testimonials-01/images/avatar-jason.jpg" alt="Jason Dom" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Jason</span><span>Dom</span></div>
+                  <div class="offer-tst__role">Startup Founder</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars" role="img" aria-label="Rated 5 out of 5 stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+
+        <!-- Card 2 -->
+        <article class="offer-tst__card">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Absolutely mind-blowing skills and absolute professionalism!</p>
+              <p>They absolutely skyrocketed our project with their groundbreaking ideas and impeccable implementation.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="testimonials/testimonials-01/images/avatar-michella.jpg" alt="Michella Carter" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Michella</span><span>Carter</span></div>
+                  <div class="offer-tst__role">Startup Founder</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars" role="img" aria-label="Rated 5 out of 5 stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+
+        <!-- Card 3 -->
+        <article class="offer-tst__card">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Kudos to the design agency for their outstanding work!</p>
+              <p>Their dedication to excellence and innovation was evident from the very first brainstorming session to the final masterpiece.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="testimonials/testimonials-01/images/avatar-rob.jpg" alt="Rob Jackson" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Rob</span><span>Jackson</span></div>
+                  <div class="offer-tst__role">Entrepreneurs</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars" role="img" aria-label="Rated 5 out of 5 stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+
+        <!-- Set 2 (duplicate for seamless marquee loop) -->
+        <article class="offer-tst__card" aria-hidden="true">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Collaborating with DIVADSGN was an absolute delight!</p>
+              <p>Their team&rsquo;s boundless creativity and meticulousness went above and beyond our wildest expectations.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="testimonials/testimonials-01/images/avatar-jason.jpg" alt="" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Jason</span><span>Dom</span></div>
+                  <div class="offer-tst__role">Startup Founder</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+
+        <article class="offer-tst__card" aria-hidden="true">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Absolutely mind-blowing skills and absolute professionalism!</p>
+              <p>They absolutely skyrocketed our project with their groundbreaking ideas and impeccable implementation.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="testimonials/testimonials-01/images/avatar-michella.jpg" alt="" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Michella</span><span>Carter</span></div>
+                  <div class="offer-tst__role">Startup Founder</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+
+        <article class="offer-tst__card" aria-hidden="true">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Kudos to the design agency for their outstanding work!</p>
+              <p>Their dedication to excellence and innovation was evident from the very first brainstorming session to the final masterpiece.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="testimonials/testimonials-01/images/avatar-rob.jpg" alt="" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Rob</span><span>Jackson</span></div>
+                  <div class="offer-tst__role">Entrepreneurs</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+      </div>
+    </div>
+
+    <div class="offer-tst__arrows">
+      <button type="button" class="offer-tst__arrow" aria-label="Previous testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <button type="button" class="offer-tst__arrow" aria-label="Next testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+<section class="offer-faq" aria-label="Frequently asked questions">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-faq{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:120px 40px 140px;
+      isolation:isolate;
+    }
+    .offer-faq *{ box-sizing:border-box; }
+
+    /* Ambient blurred ellipse glows (from the Figma "Pattern" layer) */
+    .offer-faq__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      width:1089px;
+      height:1089px;
+      border-radius:50%;
+      filter:blur(200px);
+      opacity:.5;
+    }
+    .offer-faq__glow--a{
+      top:-495px; left:-580px;
+      background:radial-gradient(circle at center, rgba(255,83,107,.45), rgba(255,83,107,0) 65%);
+    }
+    .offer-faq__glow--b{
+      top:165px; right:-380px;
+      background:radial-gradient(circle at center, rgba(85,129,255,.30), rgba(85,129,255,0) 65%);
+    }
+    .offer-faq__glow--c{
+      bottom:-520px; left:12%;
+      background:radial-gradient(circle at center, rgba(255,83,107,.35), rgba(255,83,107,0) 65%);
+    }
+
+    .offer-faq > *:not(.offer-faq__glow){ position:relative; z-index:1; }
+
+    .offer-faq__inner{
+      max-width:871px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:64px;
+    }
+
+    /* ---- Header ---- */
+    .offer-faq__head{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      text-align:center;
+    }
+    .offer-faq__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:64px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-faq__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg);
+      max-width:871px;
+      margin:0;
+    }
+
+    /* ---- List ---- */
+    .offer-faq__list{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+    }
+    .offer-faq__item{
+      border-bottom:1px solid var(--color-line);
+    }
+    .offer-faq__row{
+      display:flex;
+      gap:24px;
+      align-items:flex-start;
+      width:100%;
+      padding:0 0 24px;
+      background:none;
+      border:none;
+      cursor:pointer;
+      text-align:left;
+      color:inherit;
+      font-family:inherit;
+      transition:opacity .2s ease;
+    }
+    .offer-faq__row:hover{ opacity:.82; }
+    .offer-faq__row:focus-visible{
+      outline:2px solid var(--color-brand-bright);
+      outline-offset:4px;
+      border-radius:6px;
+    }
+    .offer-faq__num{
+      flex:0 0 32px;
+      width:32px;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      text-align:center;
+      color:var(--color-fg);
+      transition:color .25s ease;
+    }
+    .offer-faq__q{
+      flex:1 1 auto;
+      min-width:0;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-faq__chevron{
+      flex:0 0 24px;
+      width:24px;
+      height:32px;              /* align with first line of question */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--color-fg);
+      transition:transform .35s cubic-bezier(.2,.7,.2,1), color .25s ease;
+    }
+    .offer-faq__chevron svg{ width:24px; height:24px; display:block; }
+
+    /* Open state: gradient number + brand chevron + rotated chevron */
+    .offer-faq__item[data-open] .offer-faq__num{
+      color:transparent;
+      background:linear-gradient(-87deg, var(--color-brand) 5%, rgba(255,83,107,.58) 103%);
+      -webkit-background-clip:text;
+      background-clip:text;
+    }
+    .offer-faq__item[data-open] .offer-faq__chevron{
+      transform:rotate(180deg);
+      color:var(--color-brand-bright);
+    }
+
+    /* ---- Answer (smooth expand/collapse via grid-rows) ---- */
+    .offer-faq__answer{
+      display:grid;
+      grid-template-rows:0fr;
+      transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1);
+    }
+    .offer-faq__item[data-open] .offer-faq__answer{
+      grid-template-rows:1fr;
+    }
+    .offer-faq__answer-inner{
+      overflow:hidden;
+    }
+    .offer-faq__answer p{
+      margin:0;
+      padding:0 0 24px 54px;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg-2);
+      opacity:0;
+      transform:translateY(-6px);
+      transition:opacity .3s ease .05s, transform .3s ease .05s;
+    }
+    .offer-faq__item[data-open] .offer-faq__answer p{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* ---- Entrance reveal (staggered, plays once on load) ---- */
+    @keyframes offer-faq-rise{
+      from{ opacity:0; transform:translateY(24px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-faq__head{ animation:offer-faq-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-faq__item{ animation:offer-faq-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-faq__item:nth-child(1){ animation-delay:.10s; }
+    .offer-faq__item:nth-child(2){ animation-delay:.16s; }
+    .offer-faq__item:nth-child(3){ animation-delay:.22s; }
+    .offer-faq__item:nth-child(4){ animation-delay:.28s; }
+    .offer-faq__item:nth-child(5){ animation-delay:.34s; }
+    .offer-faq__item:nth-child(6){ animation-delay:.40s; }
+    .offer-faq__item:nth-child(7){ animation-delay:.46s; }
+    .offer-faq__item:nth-child(8){ animation-delay:.52s; }
+    .offer-faq__item:nth-child(9){ animation-delay:.58s; }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-faq{ padding:80px 24px 100px; }
+      .offer-faq__inner{ gap:48px; }
+      .offer-faq__title{ font-size:38px; line-height:46px; }
+      .offer-faq__sub{ font-size:20px; line-height:28px; }
+      .offer-faq__num,.offer-faq__q{ font-size:20px; line-height:28px; }
+      .offer-faq__chevron{ height:28px; }
+      .offer-faq__answer p{ font-size:18px; line-height:24px; padding-left:44px; }
+    }
+    @media (max-width:560px){
+      .offer-faq{ padding:56px 16px 72px; }
+      .offer-faq__inner{ gap:36px; }
+      .offer-faq__title{ font-size:28px; line-height:34px; }
+      .offer-faq__sub{ font-size:16px; line-height:24px; }
+      .offer-faq__list{ gap:18px; }
+      .offer-faq__row{ gap:14px; padding-bottom:18px; }
+      .offer-faq__num{ flex-basis:24px; width:24px; font-size:16px; line-height:26px; }
+      .offer-faq__q{ font-size:16px; line-height:26px; }
+      .offer-faq__chevron{ flex-basis:20px; width:20px; height:26px; }
+      .offer-faq__chevron svg{ width:20px; height:20px; }
+      .offer-faq__answer p{ font-size:15px; line-height:22px; padding:0 0 18px 38px; }
+    }
+
+    /* ---- Accessibility: honour reduced-motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .offer-faq__head,.offer-faq__item{ animation:none !important; }
+      .offer-faq__row,.offer-faq__chevron,.offer-faq__num,.offer-faq__answer,.offer-faq__answer p{ transition:none !important; }
+    }
+  </style>
+
+  <div class="offer-faq__glow offer-faq__glow--a" aria-hidden="true"></div>
+  <div class="offer-faq__glow offer-faq__glow--b" aria-hidden="true"></div>
+  <div class="offer-faq__glow offer-faq__glow--c" aria-hidden="true"></div>
+
+  <div class="offer-faq__inner">
+    <header class="offer-faq__head">
+      <h2 class="offer-faq__title">Frequently Asked Questions</h2>
+      <p class="offer-faq__sub">These questions might not be on everyone&rsquo;s FAQ list, but we&rsquo;ve got your back in case you were curious.</p>
+    </header>
+
+    <div class="offer-faq__list" data-offer-faq>
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a1">
+          <span class="offer-faq__num">01</span>
+          <span class="offer-faq__q">What sort of design services do y&rsquo;all provide in here?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a1" role="region">
+          <div class="offer-faq__answer-inner"><p>Everything visual &mdash; brand identity, web and landing page design, UI/UX, social media graphics, presentations, print and packaging. If it can be designed, we&rsquo;ve probably got you covered.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item" data-open>
+        <button type="button" class="offer-faq__row" aria-expanded="true" aria-controls="offer-faq-a2">
+          <span class="offer-faq__num">02</span>
+          <span class="offer-faq__q">Is there a cap on the amount of design requests I can throw your way?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a2" role="region">
+          <div class="offer-faq__answer-inner"><p>Absolutely not! There&rsquo;s no limit at all! Feel free to send in as many design requests as your heart desires.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a3">
+          <span class="offer-faq__num">03</span>
+          <span class="offer-faq__q">When can I expect my designs to be completed?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a3" role="region">
+          <div class="offer-faq__answer-inner"><p>Most requests are turned around in 2&ndash;3 business days. More complex projects may take a little longer, and we&rsquo;ll always give you a clear timeline up front.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a4">
+          <span class="offer-faq__num">04</span>
+          <span class="offer-faq__q">How many revisions can I request per design?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a4" role="region">
+          <div class="offer-faq__answer-inner"><p>Unlimited revisions. We&rsquo;ll keep refining until the design is exactly what you had in mind &mdash; no extra charges, no awkward conversations.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a5">
+          <span class="offer-faq__num">05</span>
+          <span class="offer-faq__q">What software do you use for design?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a5" role="region">
+          <div class="offer-faq__answer-inner"><p>We work primarily in Figma for UI and web, and the Adobe suite &mdash; Illustrator, Photoshop and InDesign &mdash; for brand and print. You&rsquo;ll always get editable source files.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a6">
+          <span class="offer-faq__num">06</span>
+          <span class="offer-faq__q">How do I get started with DIVADSGN?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a6" role="region">
+          <div class="offer-faq__answer-inner"><p>Just pick a plan, book a quick 15-minute call, and we&rsquo;ll get you set up the same day. From there you can start sending requests straight away.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a7">
+          <span class="offer-faq__num">07</span>
+          <span class="offer-faq__q">What if I don&rsquo;t like my design?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a7" role="region">
+          <div class="offer-faq__answer-inner"><p>No worries at all. We&rsquo;ll revise it as many times as it takes until you&rsquo;re genuinely happy &mdash; your satisfaction is the whole point.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a8">
+          <span class="offer-faq__num">08</span>
+          <span class="offer-faq__q">What if I only need one design request?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a8" role="region">
+          <div class="offer-faq__answer-inner"><p>That&rsquo;s totally fine. You can subscribe for a single month, get your design done, and pause or cancel any time &mdash; no long-term commitment required.</p></div>
+        </div>
+      </div>
+
+      <div class="offer-faq__item">
+        <button type="button" class="offer-faq__row" aria-expanded="false" aria-controls="offer-faq-a9">
+          <span class="offer-faq__num">09</span>
+          <span class="offer-faq__q">Can I get a refund if I&rsquo;m not satisfied with the service?</span>
+          <span class="offer-faq__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="offer-faq__answer" id="offer-faq-a9" role="region">
+          <div class="offer-faq__answer-inner"><p>Since work begins right away, we don&rsquo;t offer refunds on active subscriptions &mdash; but you can cancel before your next billing cycle at any time, no questions asked.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var root = document.currentScript.closest('.offer-faq').querySelector('[data-offer-faq]');
+      if(!root) return;
+      root.addEventListener('click', function(e){
+        var btn = e.target.closest('.offer-faq__row');
+        if(!btn) return;
+        var item = btn.closest('.offer-faq__item');
+        var open = item.hasAttribute('data-open');
+        item.toggleAttribute('data-open', !open);
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+    })();
+  </script>
+</section>
+<section class="offer-cta" aria-label="Call to action">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-cta{
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(180deg, #12131E 0%, var(--color-ink) 100%);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:80px 120px;
+      isolation:isolate;
+    }
+
+    /* Ambient glow layers (from Figma "Blue" blurred blob) */
+    .offer-cta__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      filter:blur(128px);
+      border-radius:50%;
+    }
+    .offer-cta__glow--blue{
+      left:12%; right:12%; top:26%; height:220px;
+      background:linear-gradient(180deg, rgba(2,210,223,.30) 0%, rgba(188,244,248,0) 100%);
+      mix-blend-mode:screen;
+      animation:offer-cta-pulse 7s ease-in-out infinite;
+    }
+    .offer-cta__glow--coral{
+      left:32%; right:32%; bottom:14%; height:200px;
+      background:radial-gradient(closest-side, rgba(255,83,107,.28), rgba(255,83,107,0));
+      mix-blend-mode:screen;
+      animation:offer-cta-pulse 9s ease-in-out infinite 1.5s;
+    }
+
+    .offer-cta > *:not(.offer-cta__glow){ position:relative; z-index:1; }
+
+    /* ---- Card ---- */
+    .offer-cta__card{
+      position:relative;
+      width:100%;
+      max-width:1200px;
+      box-sizing:border-box;
+      border:1.5px solid rgba(85,129,255,.25);
+      border-radius:24px;
+      overflow:hidden;
+      padding:80px 40px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:80px;
+      background:linear-gradient(180deg, rgba(213,213,213,.06) 0%, rgba(60,60,66,.12) 100%);
+      backdrop-filter:blur(40px);
+      -webkit-backdrop-filter:blur(40px);
+      box-shadow:0 24px 80px rgba(0,0,0,.35);
+    }
+    /* soft top-highlight sheen inside the card */
+    .offer-cta__card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:24px;
+      pointer-events:none;
+      background:radial-gradient(120% 90% at 50% 110%, rgba(255,254,254,.10) 0%, rgba(255,255,255,0) 60%);
+    }
+
+    /* ---- Text ---- */
+    .offer-cta__text{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      text-align:center;
+      max-width:100%;
+    }
+    .offer-cta__h2{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:64px;
+      color:var(--color-fg);
+      margin:0;
+      max-width:720px;
+      text-wrap:balance;
+    }
+    .offer-cta__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg-2);
+      margin:0;
+      max-width:840px;
+    }
+
+    /* ---- Button (matches hero coral pill) ---- */
+    .offer-cta__btn{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:20px;
+      line-height:24px;
+      color:var(--color-fg);
+      padding:16px 24px;
+      border:none;
+      cursor:pointer;
+      border-radius:100px;
+      background:linear-gradient(-79deg, var(--color-brand) 5%, rgba(255,83,107,.58) 103%);
+      box-shadow:0 2px 4px rgba(0,0,0,.25);
+      white-space:nowrap;
+      transition:filter .15s ease, transform .15s ease;
+    }
+    .offer-cta__btn:hover{ filter:brightness(1.08); transform:translateY(-2px); }
+    .offer-cta__btn:active{ transform:translateY(0); }
+
+    /* ---- Entrance reveal (plays once on load, staggered) ---- */
+    @keyframes offer-cta-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes offer-cta-pulse{
+      0%,100%{ opacity:.55; transform:scale(1); }
+      50%{ opacity:1; transform:scale(1.08); }
+    }
+    .offer-cta__card{ animation:offer-cta-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-cta__text{ animation:offer-cta-rise .7s cubic-bezier(.2,.7,.2,1) .15s both; }
+    .offer-cta__btn{ animation:offer-cta-rise .7s cubic-bezier(.2,.7,.2,1) .28s both; }
+
+    /* ---- Accessibility: honour reduced-motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .offer-cta__glow--blue,.offer-cta__glow--coral{ animation:none; }
+      .offer-cta__card,.offer-cta__text,.offer-cta__btn{ animation:none; }
+      .offer-cta__btn{ transition:filter .15s ease; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-cta{ padding:64px 40px; }
+      .offer-cta__card{ padding:56px 32px; gap:56px; }
+      .offer-cta__h2{ font-size:36px; line-height:46px; }
+      .offer-cta__sub{ font-size:20px; line-height:28px; }
+    }
+    @media (max-width:560px){
+      .offer-cta{ padding:48px 16px; }
+      .offer-cta__card{ padding:40px 22px; gap:40px; border-radius:20px; }
+      .offer-cta__card::before{ border-radius:20px; }
+      .offer-cta__h2{ font-size:28px; line-height:36px; }
+      .offer-cta__sub{ font-size:16px; line-height:24px; }
+      .offer-cta__btn{ font-size:18px; padding:15px 22px; }
+    }
+  </style>
+
+  <div class="offer-cta__glow offer-cta__glow--blue" aria-hidden="true"></div>
+  <div class="offer-cta__glow offer-cta__glow--coral" aria-hidden="true"></div>
+
+  <div class="offer-cta__card">
+    <div class="offer-cta__text">
+      <h2 class="offer-cta__h2">We&rsquo;ll join your squad, putting the collab in collaboration.</h2>
+      <p class="offer-cta__sub">Manage your requests like a boss with our oh-so-fabulous feature.</p>
+    </div>
+    <button type="button" class="offer-cta__btn">Book 15-min call</button>
+  </div>
+</section>
+<footer class="offer-footer" aria-label="Site footer">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-footer{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:80px;
+      padding:32px 0 0;
+      isolation:isolate;
+    }
+    .offer-footer *{ box-sizing:border-box; }
+
+    /* Ambient glow behind the cards (echoes the pink radial in each card) */
+    .offer-footer__glow{
+      position:absolute;
+      left:50%; top:120px;
+      width:80%; height:420px;
+      transform:translateX(-50%);
+      background:radial-gradient(60% 100% at 50% 0%, rgba(255,83,107,.22), rgba(255,83,107,0) 70%);
+      filter:blur(80px);
+      pointer-events:none;
+      z-index:0;
+    }
+    .offer-footer > *:not(.offer-footer__glow){ position:relative; z-index:1; }
+
+    /* Shared centred container */
+    .offer-footer__inner{
+      width:100%;
+      max-width:1360px;
+      margin:0 auto;
+      padding:0 40px;
+    }
+
+    /* ---- Top bar ---- */
+    .offer-footer__bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      flex-wrap:wrap;
+    }
+    .offer-footer__copyright{
+      display:flex;
+      align-items:center;
+      gap:28px;
+      flex-wrap:wrap;
+      margin:0;
+      font-size:17px;
+      line-height:1.35;
+    }
+    .offer-footer__copyright > span{
+      font-weight:700;
+      color:var(--color-fg);
+      white-space:nowrap;
+    }
+    .offer-footer__copyright a{
+      font-weight:400;
+      color:var(--color-fg-2);
+      text-decoration:none;
+      white-space:nowrap;
+      transition:color .15s ease;
+    }
+    .offer-footer__copyright a:hover{ color:var(--color-brand-bright); }
+
+    .offer-footer__social{
+      display:flex;
+      align-items:center;
+      gap:24px;
+      flex:0 0 auto;
+    }
+    .offer-footer__social a{
+      display:inline-flex;
+      color:var(--color-fg);
+      transition:color .15s ease, transform .15s ease;
+    }
+    .offer-footer__social a:hover{ color:var(--color-brand-bright); transform:translateY(-2px); }
+    .offer-footer__social svg{ width:24px; height:24px; display:block; }
+
+    /* ---- Value-proposition cards ---- */
+    .offer-footer__cards{
+      display:flex;
+      gap:32px;
+      justify-content:center;
+      align-items:stretch;
+      width:100%;
+      max-width:1360px;
+      margin:0 auto;
+      padding:0 40px;
+      overflow-x:auto;
+      scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+      scroll-snap-type:x mandatory;
+    }
+    .offer-footer__cards::-webkit-scrollbar{ display:none; }
+
+    .offer-footer__card{
+      position:relative;
+      flex:0 0 300px;
+      min-height:376px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:40px;
+      padding:24px;
+      border-radius:24px;
+      border:1.5px solid var(--color-line-2);
+      background:
+        linear-gradient(180deg, rgba(255,83,107,.06), rgba(255,83,107,0) 60%),
+        linear-gradient(180deg, rgba(210,210,210,.10), rgba(60,60,66,.06));
+      box-shadow:0 10px 20px rgba(0,0,0,.35);
+      scroll-snap-align:center;
+      overflow:hidden;
+      transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease;
+    }
+    /* soft pink glow rising from the bottom of each card */
+    .offer-footer__card::after{
+      content:"";
+      position:absolute;
+      left:50%; bottom:0;
+      width:120%; height:60%;
+      transform:translateX(-50%);
+      background:radial-gradient(50% 100% at 50% 100%, rgba(255,83,107,.28), rgba(255,83,107,0) 70%);
+      pointer-events:none;
+      z-index:0;
+    }
+    .offer-footer__card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 22px 40px rgba(0,0,0,.45);
+      border-color:var(--color-brand);
+    }
+    .offer-footer__card > *{ position:relative; z-index:1; }
+    .offer-footer__card-icon{
+      width:144px; height:144px;
+      flex:0 0 auto;
+    }
+    .offer-footer__card-icon img{ width:100%; height:100%; display:block; }
+    .offer-footer__card-text{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      text-align:center;
+      width:100%;
+    }
+    .offer-footer__card-title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:24px;
+      line-height:1;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .offer-footer__card-copy{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:20px;
+      line-height:1.2;
+      color:var(--color-fg-2);
+      margin:0;
+    }
+
+    /* ---- Big wordmark ---- */
+    .offer-footer__wordmark{
+      width:100%;
+      margin-top:0;
+      display:block;
+    }
+    .offer-footer__wordmark img{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    /* ---- Entrance reveal (staggered, plays once) ---- */
+    @keyframes offer-footer-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-footer__bar{ animation:offer-footer-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-footer__card{ animation:offer-footer-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-footer__card:nth-child(1){ animation-delay:.08s; }
+    .offer-footer__card:nth-child(2){ animation-delay:.16s; }
+    .offer-footer__card:nth-child(3){ animation-delay:.24s; }
+    .offer-footer__card:nth-child(4){ animation-delay:.32s; }
+    .offer-footer__wordmark{ animation:offer-footer-rise .8s cubic-bezier(.2,.7,.2,1) .4s both; }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-footer{ gap:56px; padding:24px 0 0; }
+      .offer-footer__inner{ padding:0 20px; }
+      .offer-footer__cards{ padding:0 20px; justify-content:flex-start; gap:20px; }
+      .offer-footer__card{ flex-basis:280px; min-height:340px; }
+      .offer-footer__copyright{ font-size:15px; gap:20px; }
+    }
+    @media (max-width:560px){
+      .offer-footer{ gap:40px; }
+      .offer-footer__bar{ flex-direction:column; align-items:flex-start; gap:20px; }
+      .offer-footer__social{ gap:20px; }
+      .offer-footer__cards{ padding:0 16px; gap:16px; }
+      .offer-footer__card{ flex-basis:78vw; min-height:320px; padding:20px; }
+      .offer-footer__card-icon{ width:112px; height:112px; }
+      .offer-footer__card-title{ font-size:22px; }
+      .offer-footer__card-copy{ font-size:18px; }
+    }
+
+    /* ---- Accessibility: honour reduced-motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .offer-footer__bar,
+      .offer-footer__card,
+      .offer-footer__wordmark{ animation:none !important; }
+      .offer-footer__card,
+      .offer-footer__social a{ transition:none; }
+    }
+  </style>
+
+  <div class="offer-footer__glow" aria-hidden="true"></div>
+
+  <!-- Top bar: copyright + legal links / social icons -->
+  <div class="offer-footer__inner">
+    <div class="offer-footer__bar">
+      <p class="offer-footer__copyright">
+        <span>Copyright &copy; 2023 DIVADSGN. All rights reserved</span>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Use</a>
+      </p>
+      <nav class="offer-footer__social" aria-label="Social media">
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.5 8.5H13c-.6 0-1 .4-1 1V12h2.5l-.4 2.5H12V21"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 5.8a8.3 8.3 0 0 1-2.4.7 4.1 4.1 0 0 0 1.8-2.3 8.3 8.3 0 0 1-2.6 1 4.1 4.1 0 0 0-7 3.8A11.7 11.7 0 0 1 3.4 4.7a4.1 4.1 0 0 0 1.3 5.5A4 4 0 0 1 2.8 9.7v.05a4.1 4.1 0 0 0 3.3 4 4.1 4.1 0 0 1-1.9.1 4.1 4.1 0 0 0 3.8 2.9A8.3 8.3 0 0 1 2 18.4a11.7 11.7 0 0 0 6.3 1.8c7.5 0 11.7-6.3 11.7-11.7v-.5A8.3 8.3 0 0 0 22 5.8Z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" aria-label="Dribbble">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 6.5c3.5 4 8.5 6 14 6M3 12.5c5-1 10 0 13.5 3M8.5 3c4 4.5 6 9.5 6 15.5"/></svg>
+        </a>
+        <a href="#" aria-label="Behance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5.2c1.5 0 2.6.9 2.6 2.3 0 1.1-.7 1.8-1.6 2 1.1.2 1.9 1 1.9 2.3 0 1.6-1.2 2.6-3 2.6H2Zm1.9 1.5v2.2h2.8c.8 0 1.3-.4 1.3-1.1 0-.7-.5-1.1-1.3-1.1Zm0 3.5v2.4h3c.9 0 1.4-.5 1.4-1.2 0-.8-.5-1.2-1.4-1.2ZM14 8.2h5M18.5 16.6c-2.2 0-3.6-1.5-3.6-3.7s1.4-3.8 3.5-3.8c2.2 0 3.5 1.6 3.5 4v.4h-5.2c.1 1.2.8 1.9 1.9 1.9.8 0 1.4-.3 1.7-1h1.5c-.4 1.4-1.6 2.2-3.3 2.2Zm-1.7-4.4h3.5c-.1-1-.7-1.7-1.7-1.7s-1.6.6-1.8 1.7Z"/></svg>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Value-proposition cards -->
+  <div class="offer-footer__cards">
+    <article class="offer-footer__card">
+      <div class="offer-footer__card-icon"><img src="footer/footer-01/images/icon-works.svg" alt="" width="144" height="144" aria-hidden="true"></div>
+      <div class="offer-footer__card-text">
+        <h3 class="offer-footer__card-title">Works</h3>
+        <p class="offer-footer__card-copy">A design wizard that delivers top-notch masterpieces whenever you crave it!</p>
+      </div>
+    </article>
+    <article class="offer-footer__card">
+      <div class="offer-footer__card-icon"><img src="footer/footer-01/images/icon-benefits.svg" alt="" width="144" height="144" aria-hidden="true"></div>
+      <div class="offer-footer__card-text">
+        <h3 class="offer-footer__card-title">Benefits</h3>
+        <p class="offer-footer__card-copy">You&rsquo;ll get stress-free design like magic, delivering consistent quality at a steady price.</p>
+      </div>
+    </article>
+    <article class="offer-footer__card">
+      <div class="offer-footer__card-icon"><img src="footer/footer-01/images/icon-process.svg" alt="" width="144" height="144" aria-hidden="true"></div>
+      <div class="offer-footer__card-text">
+        <h3 class="offer-footer__card-title">Process</h3>
+        <p class="offer-footer__card-copy">You can effortlessly throw in, organize, and keep tabs on all your requests using your very own Trello board.</p>
+      </div>
+    </article>
+    <article class="offer-footer__card">
+      <div class="offer-footer__card-icon"><img src="footer/footer-01/images/icon-pricing.svg" alt="" width="144" height="144" aria-hidden="true"></div>
+      <div class="offer-footer__card-text">
+        <h3 class="offer-footer__card-title">Pricing</h3>
+        <p class="offer-footer__card-copy">No shady charges, no unexpected shocks! Stick to one flat fee, month after month.</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Oversized wordmark -->
+  <div class="offer-footer__wordmark" aria-hidden="true">
+    <img src="footer/footer-01/images/divadsgn.svg" alt="DIVADSGN" width="1452" height="227">
+  </div>
+</footer>
+</body></html>

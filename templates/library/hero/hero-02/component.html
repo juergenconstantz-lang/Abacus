@@ -1,0 +1,420 @@
+<section class="biz-hero" aria-label="Hero">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .biz-hero{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      font-family:var(--font-sans);
+      color:var(--color-fg);
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 22%, transparent) 0%, color-mix(in srgb, var(--color-brand) 0%, transparent) 62%),
+        var(--color-ink);
+      padding:64px 0 80px;
+    }
+
+    /* soft pink wash band that mirrors the Figma gradient rectangle */
+    .biz-hero__wash{
+      position:absolute;
+      inset:0 0 auto 0;
+      height:100%;
+      background:linear-gradient(115deg, color-mix(in srgb, var(--color-brand) 14%, transparent) 0%, rgb(255 255 255 / 0) 55%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .biz-hero__inner{
+      position:relative;
+      z-index:1;
+      max-width:1280px;
+      margin:0 auto;
+      padding:0 80px;
+      display:grid;
+      grid-template-columns:1.05fr 1fr;
+      align-items:center;
+      gap:40px;
+    }
+
+    /* keep flow children above decorative layers without trapping abs elements */
+    .biz-hero__inner > *{ position:relative; }
+
+    /* ---------- Text column ---------- */
+    .biz-hero__text{ max-width:600px; }
+
+    .biz-hero__eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin:0 0 20px;
+    }
+    .biz-hero__eyebrow img,
+    .biz-hero__eyebrow .biz-hero__icon{ width:30px; height:30px; flex:0 0 auto; }
+    /* token-colored decorative icons (verify / play / star) */
+    .biz-hero__icon{
+      display:inline-block;
+      background:var(--color-brand);
+      -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+      -webkit-mask-position:center; mask-position:center;
+      -webkit-mask-size:100% 100%; mask-size:100% 100%;
+    }
+    .biz-hero__eyebrow span{
+      font-size:16px;
+      font-weight:400;
+      color:var(--color-accent);
+    }
+
+    .biz-hero__h1{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:52px;
+      line-height:1.12;
+      letter-spacing:.5px;
+      color:var(--color-fg);
+      margin:0 0 24px;
+      overflow-wrap:break-word;
+    }
+    .biz-hero__swoosh-word{
+      position:relative;
+      white-space:nowrap;
+    }
+    .biz-hero__swoosh{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:-6px;
+      width:100%;
+      height:11px;
+    }
+
+    .biz-hero__lead{
+      font-size:20px;
+      font-weight:400;
+      line-height:1.8;
+      color:var(--color-fg-2);
+      max-width:561px;
+      margin:0 0 40px;
+    }
+
+    /* ---------- Actions ---------- */
+    .biz-hero__actions{
+      display:flex;
+      align-items:center;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+    .biz-hero__cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:18px;
+      letter-spacing:.36px;
+      color:#fff;
+      text-decoration:none;
+      padding:22px 44px;
+      border:2px solid rgb(255 255 255 / .8);
+      border-radius:100px;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      box-shadow:0 30px 50px color-mix(in srgb, var(--color-brand) 15%, transparent);
+      cursor:pointer;
+      transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .biz-hero__cta:hover{
+      transform:translateY(-2px);
+      box-shadow:0 34px 56px color-mix(in srgb, var(--color-brand) 24%, transparent);
+      filter:brightness(1.03);
+    }
+    .biz-hero__cta:active{ transform:translateY(0); }
+
+    .biz-hero__video{
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      background:none;
+      border:none;
+      cursor:pointer;
+      font-family:var(--font-display);
+      font-weight:500;
+      font-size:18px;
+      letter-spacing:.36px;
+      color:var(--color-fg);
+      padding:0;
+      transition:color .2s ease;
+    }
+    .biz-hero__video img,
+    .biz-hero__video .biz-hero__icon{
+      width:24px;
+      height:24px;
+      transition:transform .2s ease;
+    }
+    .biz-hero__video:hover{ color:var(--color-brand); }
+    .biz-hero__video:hover img{ transform:scale(1.12); }
+
+    /* ---------- Illustration column ---------- */
+    .biz-hero__art{
+      position:relative;
+      min-height:560px;
+      align-self:stretch;
+    }
+    .biz-hero__art-stage{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+    }
+
+    /* paint shapes (Figma alpha masks tinted with brand/accent) */
+    .biz-hero__splash{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+      -webkit-mask-size:contain; mask-size:contain;
+      -webkit-mask-position:center; mask-position:center;
+    }
+    .biz-hero__splash--orange{
+      width:360px; height:300px;
+      top:-6%; right:-4%;
+      background:var(--color-accent-bright);
+      -webkit-mask-image:url('images/splash-orange.png'); mask-image:url('images/splash-orange.png');
+    }
+    .biz-hero__splash--purple{
+      width:300px; height:260px;
+      bottom:2%; left:-6%;
+      background:#593FFB;
+      -webkit-mask-image:url('images/splash-purple.png'); mask-image:url('images/splash-purple.png');
+    }
+
+    .biz-hero__person{
+      position:relative;
+      z-index:1;
+      width:auto;
+      height:560px;
+      max-width:100%;
+      object-fit:contain;
+      object-position:bottom center;
+      filter:drop-shadow(0 20px 40px rgba(40,44,75,.10));
+    }
+
+    /* decorative hand-drawn arrows */
+    .biz-hero__arrow{
+      position:absolute;
+      z-index:2;
+      pointer-events:none;
+    }
+    .biz-hero__arrow--top{
+      width:120px; height:70px;
+      top:2%; left:-2%;
+      opacity:.9;
+    }
+    .biz-hero__arrow--bottom{
+      width:70px; height:150px;
+      right:-2%; bottom:14%;
+    }
+
+    /* floating rating card */
+    .biz-hero__rating{
+      position:absolute;
+      z-index:3;
+      right:-4%;
+      bottom:2%;
+      width:229px;
+      padding:22px 26px;
+      background:rgb(255 255 255 / .9);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      box-shadow:10px 24px 40px color-mix(in srgb, var(--color-brand) 10%, transparent);
+    }
+    .biz-hero__rating-top{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .biz-hero__rating-score{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:30px;
+      color:var(--color-fg);
+      line-height:1;
+    }
+    .biz-hero__stars{
+      display:inline-flex;
+      gap:2px;
+    }
+    .biz-hero__stars img,
+    .biz-hero__stars .biz-hero__icon{ width:12px; height:12px; }
+    .biz-hero__avatars{
+      display:flex;
+      align-items:center;
+    }
+    .biz-hero__avatars img{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      border:2px solid #fff;
+      object-fit:cover;
+    }
+    .biz-hero__avatars img + img,
+    .biz-hero__avatars .biz-hero__avatar-more{ margin-left:-10px; }
+    .biz-hero__avatar-more{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      border:2px solid #fff;
+      background:linear-gradient(135deg, var(--color-accent-bright), var(--color-accent));
+      color:#fff;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:12px;
+    }
+
+    /* ---------- Entrance reveal ---------- */
+    @keyframes biz-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes biz-pop{
+      from{ opacity:0; transform:scale(.92); }
+      to{ opacity:1; transform:scale(1); }
+    }
+    @keyframes biz-swoosh{
+      from{ clip-path:inset(0 100% 0 0); }
+      to{ clip-path:inset(0 0 0 0); }
+    }
+    @keyframes biz-float{
+      0%,100%{ transform:translateY(0); }
+      50%{ transform:translateY(-8px); }
+    }
+    .biz-hero__eyebrow{ animation:biz-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .biz-hero__h1{ animation:biz-rise .7s cubic-bezier(.2,.7,.2,1) .08s both; }
+    .biz-hero__lead{ animation:biz-rise .7s cubic-bezier(.2,.7,.2,1) .16s both; }
+    .biz-hero__actions{ animation:biz-rise .7s cubic-bezier(.2,.7,.2,1) .24s both; }
+    .biz-hero__swoosh{ animation:biz-swoosh .7s ease .5s both; }
+    .biz-hero__art-stage{ animation:biz-pop .9s cubic-bezier(.2,.7,.2,1) .2s both; }
+    .biz-hero__rating{ animation:biz-pop .7s cubic-bezier(.2,.7,.2,1) .7s both, biz-float 6s ease-in-out 1.4s infinite; }
+    .biz-hero__arrow{ animation:biz-rise .8s ease .6s both; }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion:reduce){
+      .biz-hero__eyebrow,.biz-hero__h1,.biz-hero__lead,.biz-hero__actions,
+      .biz-hero__swoosh,.biz-hero__art-stage,.biz-hero__rating,.biz-hero__arrow{
+        animation:none !important;
+      }
+      .biz-hero__cta,.biz-hero__video,.biz-hero__video img{ transition:none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:1000px){
+      .biz-hero{ padding:48px 0 64px; }
+      .biz-hero__inner{
+        grid-template-columns:1fr;
+        gap:24px;
+        padding:0 40px;
+        text-align:left;
+      }
+      .biz-hero__text{ max-width:640px; }
+      .biz-hero__h1{ font-size:44px; letter-spacing:.5px; }
+      .biz-hero__lead{ font-size:18px; line-height:1.7; margin-bottom:32px; }
+      .biz-hero__art{ min-height:520px; order:2; }
+      .biz-hero__person{ height:500px; }
+      .biz-hero__rating{ right:2%; }
+      .biz-hero__splash--orange{ right:2%; }
+      .biz-hero__splash--purple{ left:0; }
+    }
+    @media (max-width:600px){
+      .biz-hero{ padding:36px 0 48px; }
+      .biz-hero__inner{ padding:0 20px; gap:12px; }
+      .biz-hero__h1{ font-size:32px; line-height:1.18; letter-spacing:0; margin-bottom:18px; }
+      .biz-hero__lead{ font-size:16px; margin-bottom:28px; }
+      .biz-hero__actions{ gap:24px; }
+      .biz-hero__cta{ padding:18px 34px; font-size:16px; }
+      .biz-hero__video{ font-size:16px; }
+      .biz-hero__art{ min-height:420px; }
+      .biz-hero__person{ height:400px; }
+      .biz-hero__splash--orange{ width:240px; height:200px; top:0; right:0; }
+      .biz-hero__splash--purple{ width:210px; height:180px; left:-4%; }
+      .biz-hero__rating{
+        width:200px;
+        right:0;
+        bottom:0;
+        padding:16px 18px;
+      }
+      .biz-hero__rating-score{ font-size:24px; }
+      .biz-hero__avatars img,.biz-hero__avatar-more{ width:34px; height:34px; }
+      .biz-hero__arrow--top{ width:90px; left:0; }
+      .biz-hero__arrow--bottom{ display:none; }
+    }
+  </style>
+
+  <div class="biz-hero__wash" aria-hidden="true"></div>
+
+  <div class="biz-hero__inner">
+    <!-- Text -->
+    <div class="biz-hero__text">
+      <p class="biz-hero__eyebrow">
+        <span class="biz-hero__icon" role="img" aria-hidden="true" style="-webkit-mask-image:url(images/icon-verify.svg);mask-image:url(images/icon-verify.svg)"></span>
+        <span>Best Business Platform - World Record 2021</span>
+      </p>
+      <h1 class="biz-hero__h1">
+        Reach Your Business Goals in
+        <span class="biz-hero__swoosh-word">Record Time<img class="biz-hero__swoosh" src="images/swoosh.svg" alt="" aria-hidden="true"></span>
+      </h1>
+      <p class="biz-hero__lead">
+        Support small business and join the nationwide movement to encourage commercial support for the millions of minority owned businesses helping world economy.
+      </p>
+      <div class="biz-hero__actions">
+        <a class="biz-hero__cta" href="#">Get Started</a>
+        <button type="button" class="biz-hero__video">
+          <span class="biz-hero__icon" role="img" aria-hidden="true" style="-webkit-mask-image:url(images/icon-play.svg);mask-image:url(images/icon-play.svg)"></span>
+          Watch Video
+        </button>
+      </div>
+    </div>
+
+    <!-- Illustration -->
+    <div class="biz-hero__art">
+      <div class="biz-hero__art-stage">
+        <div class="biz-hero__splash biz-hero__splash--purple" aria-hidden="true"></div>
+        <div class="biz-hero__splash biz-hero__splash--orange" aria-hidden="true"></div>
+        <img class="biz-hero__person" src="images/person.png" alt="Smiling businesswoman holding a laptop and waving" width="416" height="560">
+      </div>
+
+      <img class="biz-hero__arrow biz-hero__arrow--top" src="images/arrow-left.svg" alt="" aria-hidden="true">
+      <img class="biz-hero__arrow biz-hero__arrow--bottom" src="images/arrow-right.svg" alt="" aria-hidden="true">
+
+      <div class="biz-hero__rating">
+        <div class="biz-hero__rating-top">
+          <span class="biz-hero__rating-score">4.9</span>
+          <span class="biz-hero__stars" role="img" aria-label="Rated 4.9 out of 5">
+            <span class="biz-hero__icon" role="img" aria-hidden="true" style="-webkit-mask-image:url(images/icon-star.svg);mask-image:url(images/icon-star.svg)"></span>
+            <span class="biz-hero__icon" role="img" aria-hidden="true" style="-webkit-mask-image:url(images/icon-star.svg);mask-image:url(images/icon-star.svg)"></span>
+            <span class="biz-hero__icon" role="img" aria-hidden="true" style="-webkit-mask-image:url(images/icon-star.svg);mask-image:url(images/icon-star.svg)"></span>
+            <span class="biz-hero__icon" role="img" aria-hidden="true" style="-webkit-mask-image:url(images/icon-star.svg);mask-image:url(images/icon-star.svg)"></span>
+            <span class="biz-hero__icon" role="img" aria-hidden="true" style="-webkit-mask-image:url(images/icon-star.svg);mask-image:url(images/icon-star.svg)"></span>
+          </span>
+        </div>
+        <div class="biz-hero__avatars">
+          <img src="images/avatar-1.png" alt="" width="40" height="40" aria-hidden="true">
+          <img src="images/avatar-2.png" alt="" width="40" height="40" aria-hidden="true">
+          <img src="images/avatar-3.png" alt="" width="40" height="40" aria-hidden="true">
+          <img src="images/avatar-4.png" alt="" width="40" height="40" aria-hidden="true">
+          <span class="biz-hero__avatar-more" aria-hidden="true">5k</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

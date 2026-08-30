@@ -1,0 +1,289 @@
+<section class="hero7" aria-label="Hero">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .hero7{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:72px 40px 96px;
+    }
+
+    /* ---- Ambient glows (warm brand + cool accent behind the devices) ---- */
+    .hero7__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      filter:blur(120px);
+      opacity:.55;
+    }
+    .hero7__glow--warm{
+      left:50%; top:-40px;
+      width:min(760px,80%); height:520px;
+      transform:translateX(-50%);
+      background:radial-gradient(50% 50% at 50% 50%,
+        color-mix(in srgb, var(--color-brand) 70%, transparent) 0%,
+        color-mix(in srgb, var(--color-brand) 0%, transparent) 100%);
+    }
+    .hero7__glow--cool{
+      left:50%; top:120px;
+      width:min(620px,66%); height:460px;
+      transform:translateX(-50%);
+      background:radial-gradient(50% 50% at 50% 50%,
+        color-mix(in srgb, var(--color-accent) 60%, transparent) 0%,
+        color-mix(in srgb, var(--color-accent) 0%, transparent) 100%);
+      mix-blend-mode:screen;
+    }
+
+    .hero7__inner{
+      position:relative;
+      z-index:1;
+      max-width:1120px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:56px;
+    }
+
+    /* ---- Device stage ---- */
+    .hero7__stage{
+      position:relative;
+      width:min(880px,100%);
+      aspect-ratio:840 / 430;
+    }
+    .hero7__device{
+      position:absolute;
+      display:block;
+      height:auto;
+    }
+    .hero7__ipad{
+      left:0; top:18.2%;
+      width:56.9%;
+      z-index:1;
+      filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));
+    }
+    .hero7__macbook{
+      left:0; top:0;
+      width:100%;
+      z-index:2;
+      filter:drop-shadow(0 40px 70px rgba(0,0,0,.6));
+    }
+    .hero7__iphone{
+      left:80.9%; top:23.4%;
+      width:19.1%;
+      z-index:4;
+      filter:drop-shadow(0 30px 55px rgba(0,0,0,.55));
+      animation:hero7-float 6s ease-in-out 1.2s infinite;
+    }
+
+    /* ---- Floating Clipboard History panel (sits over the Mac screen) ---- */
+    .hero7__panel{
+      position:absolute;
+      left:17%; top:50%;
+      width:66%;
+      z-index:3;
+      animation:hero7-float 7s ease-in-out .6s infinite;
+    }
+    .hero7__panel-bg{
+      display:block;
+      width:100%;
+      height:auto;
+      border-radius:10px;
+      box-shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+    .hero7__cards{
+      position:absolute;
+      left:2%; right:2%; bottom:5%;
+      display:flex;
+      gap:1.6%;
+      align-items:flex-end;
+    }
+    .hero7__card{
+      position:relative;
+      flex:1 1 0;
+      aspect-ratio:1;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,.4);
+      transition:transform .3s cubic-bezier(.2,.7,.2,1);
+    }
+    .hero7__card img{ display:block; width:100%; height:100%; object-fit:cover; }
+    .hero7__card--lift{ transform:translateY(-26%); overflow:visible; }
+    .hero7__card--lift img{ border-radius:8px; }
+    .hero7__card:hover{ transform:translateY(-30%); }
+    .hero7__badge{
+      position:absolute;
+      right:-8%; bottom:-10%;
+      width:30%;
+      height:auto;
+      filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));
+    }
+
+    /* ---- Text ---- */
+    .hero7__text{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:22px;
+      max-width:100%;
+    }
+    .hero7__h1{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:64px;
+      line-height:1.08;
+      letter-spacing:-1.5px;
+      color:var(--color-fg);
+      max-width:820px;
+    }
+    .hero7__sub{
+      margin:0;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:22px;
+      line-height:1.5;
+      color:var(--color-fg-2);
+      max-width:560px;
+    }
+    .hero7__cta{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:6px;
+      padding:16px 34px;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:18px;
+      line-height:1;
+      color:var(--color-fg);
+      text-decoration:none;
+      border:none;
+      border-radius:100px;
+      cursor:pointer;
+      background:linear-gradient(111deg, var(--color-accent-bright) 3%, var(--color-accent) 108%);
+      box-shadow:0 16px 34px color-mix(in srgb, var(--color-accent) 40%, transparent);
+      transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .hero7__cta:hover{
+      transform:translateY(-2px);
+      filter:brightness(1.06);
+      box-shadow:0 22px 42px color-mix(in srgb, var(--color-accent) 50%, transparent);
+    }
+    .hero7__cta:focus-visible{ outline:2px solid var(--color-accent-bright); outline-offset:3px; }
+
+    /* ---- Press logos ---- */
+    .hero7__logos{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      gap:14px 40px;
+    }
+    .hero7__logos img{
+      display:block;
+      height:20px;
+      width:auto;
+      /* dark #101010 source → light monochrome on the dark surface */
+      filter:brightness(0) invert(1);
+      opacity:.55;
+      transition:opacity .2s ease;
+    }
+    .hero7__logos img:hover{ opacity:.9; }
+
+    /* ---- Entrance reveal (once, staggered) ---- */
+    @keyframes hero7-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes hero7-float{
+      0%,100%{ transform:translateY(0); }
+      50%{ transform:translateY(-8px); }
+    }
+    .hero7__stage{ animation:hero7-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .hero7__h1{ animation:hero7-rise .7s cubic-bezier(.2,.7,.2,1) .12s both; }
+    .hero7__sub{ animation:hero7-rise .7s cubic-bezier(.2,.7,.2,1) .2s both; }
+    .hero7__cta{ animation:hero7-rise .7s cubic-bezier(.2,.7,.2,1) .28s both; }
+    .hero7__logos{ animation:hero7-rise .7s cubic-bezier(.2,.7,.2,1) .36s both; }
+
+    /* ---- Reduced motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .hero7 *{ animation:none !important; transition:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .hero7{ padding:56px 24px 72px; }
+      .hero7__inner{ gap:44px; }
+      .hero7__h1{ font-size:46px; letter-spacing:-1px; }
+      .hero7__sub{ font-size:19px; }
+    }
+    @media (max-width:600px){
+      .hero7{ padding:40px 16px 56px; }
+      .hero7__inner{ gap:34px; }
+      .hero7__h1{ font-size:31px; letter-spacing:-.6px; }
+      .hero7__sub{ font-size:16px; }
+      .hero7__cta{ padding:14px 28px; font-size:16px; }
+      .hero7__logos{ gap:12px 26px; }
+      .hero7__logos img{ height:16px; }
+    }
+  </style>
+
+  <div class="hero7__glow hero7__glow--warm" aria-hidden="true"></div>
+  <div class="hero7__glow hero7__glow--cool" aria-hidden="true"></div>
+
+  <div class="hero7__inner">
+
+    <!-- Device stage: MacBook centre, iPad left, iPhone right, floating clipboard panel -->
+    <div class="hero7__stage">
+      <img class="hero7__device hero7__ipad" src="images/ipad.png" alt="Paste clipboard history on iPad" loading="lazy">
+      <img class="hero7__device hero7__macbook" src="images/macbook.png" alt="Paste running on a MacBook" loading="lazy">
+
+      <div class="hero7__panel" aria-hidden="true">
+        <img class="hero7__panel-bg" src="images/panel-bg.png" alt="">
+        <div class="hero7__cards">
+          <div class="hero7__card hero7__card--lift">
+            <img src="images/card1.png" alt="">
+            <img class="hero7__badge" src="images/card1-badge.png" alt="">
+          </div>
+          <div class="hero7__card"><img src="images/card2.png" alt=""></div>
+          <div class="hero7__card"><img src="images/card3.png" alt=""></div>
+          <div class="hero7__card"><img src="images/card4.png" alt=""></div>
+          <div class="hero7__card"><img src="images/card5.png" alt=""></div>
+          <div class="hero7__card"><img src="images/card6.png" alt=""></div>
+        </div>
+      </div>
+
+      <img class="hero7__device hero7__iphone" src="images/iphone.png" alt="Paste keyboard on iPhone" loading="lazy">
+    </div>
+
+    <!-- Headline + subtext + CTA -->
+    <div class="hero7__text">
+      <h1 class="hero7__h1">The clipboard as it should be</h1>
+      <p class="hero7__sub">Paste is a new way to keep, search, and organize everything you copy on your Mac, iPhone, and iPad.</p>
+      <a class="hero7__cta" href="#">Try for free</a>
+    </div>
+
+    <!-- Press / social proof logos -->
+    <div class="hero7__logos" aria-label="Featured in">
+      <img src="images/logo1.svg" alt="Invaluable Utility" width="128" height="21">
+      <img src="images/logo2.svg" alt="4.5 star rating" width="91" height="20">
+      <img src="images/logo3.svg" alt="The Next Web" width="63" height="20">
+      <img src="images/logo4.svg" alt="9to5Mac" width="87" height="20">
+      <img src="images/logo5.svg" alt="Lifehacker" width="65" height="20">
+    </div>
+
+  </div>
+</section>

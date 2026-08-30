@@ -1,0 +1,462 @@
+<section class="cta4" aria-label="Get started call to action">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .cta4{
+      position:relative;
+      isolation:isolate;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:88px 40px 96px;
+      overflow:hidden;
+    }
+    .cta4 *{ box-sizing:border-box; }
+
+    /* Soft brand glow behind the card &mdash; decorative, kept out of flow */
+    .cta4__glow{
+      position:absolute;
+      right:-160px;
+      top:-140px;
+      width:640px;
+      max-width:80%;
+      height:520px;
+      background:radial-gradient(ellipse at 70% 20%,
+        color-mix(in srgb, var(--color-brand) 14%, transparent) 0%,
+        color-mix(in srgb, var(--color-accent) 6%, transparent) 45%,
+        transparent 72%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .cta4__inner{
+      position:relative;
+      z-index:1;
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    /* ---- The split card ---- */
+    .cta4__card{
+      display:grid;
+      grid-template-columns:55% 45%;
+      align-items:stretch;
+      border-radius:calc(var(--radius) * 1.5);
+      background:var(--color-panel);
+      border:1px solid var(--color-line);
+      box-shadow:0 30px 60px rgba(40,44,75,.10);
+      overflow:hidden;
+    }
+
+    /* ---- LEFT: copy ---- */
+    .cta4__copy{
+      padding:clamp(28px, 3.5vw, 56px);
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:20px;
+    }
+    .cta4__eyebrow{
+      display:inline-block;
+      padding:7px 16px;
+      border-radius:100px;
+      background:linear-gradient(94deg, var(--color-panel-2) 0%, color-mix(in srgb, var(--color-brand) 22%, var(--color-panel-2)) 100%);
+      color:var(--color-brand);
+      font-weight:700;
+      font-size:.75rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      line-height:1;
+    }
+    .cta4__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:clamp(1.875rem, 1.1rem + 2.4vw, 2.875rem);
+      line-height:1.08;
+      letter-spacing:-0.5px;
+      color:var(--color-fg);
+    }
+    .cta4__sub{
+      margin:0;
+      max-width:44ch;
+      font-size:clamp(1rem, .96rem + .25vw, 1.1875rem);
+      line-height:1.55;
+      color:var(--color-fg-2);
+    }
+    .cta4__actions{
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+      margin-top:4px;
+    }
+    .cta4__btn-filled{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:14px 28px;
+      border:0;
+      border-radius:100px;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:var(--color-ink);
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:1rem;
+      line-height:1;
+      white-space:nowrap;
+      text-decoration:none;
+      cursor:pointer;
+      box-shadow:0 30px 50px rgba(168,22,75,.15);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .cta4__btn-filled svg{ width:18px; height:18px; flex:none; }
+    .cta4__btn-filled:hover{
+      transform:translateY(-2px);
+      box-shadow:0 34px 56px rgba(168,22,75,.22);
+    }
+    .cta4__btn-filled:focus-visible{ outline:2px solid var(--color-brand); outline-offset:3px; }
+    .cta4__textlink{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      color:var(--color-fg);
+      font-weight:700;
+      font-size:.9375rem;
+      text-decoration:none;
+      transition:color .2s ease;
+    }
+    .cta4__textlink svg{ width:16px; height:16px; transition:transform .25s ease; }
+    .cta4__textlink:hover{ color:var(--color-brand); }
+    .cta4__textlink:hover svg{ transform:translateX(4px); }
+    .cta4__textlink:focus-visible{ outline:2px solid var(--color-brand); outline-offset:4px; border-radius:6px; }
+
+    /* ---- Reassurance row ---- */
+    .cta4__trust{
+      list-style:none;
+      margin:8px 0 0;
+      padding:0;
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px 22px;
+    }
+    .cta4__trust li{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:.875rem;
+      color:var(--color-fg-2);
+    }
+    .cta4__check{
+      flex:none;
+      width:18px; height:18px;
+      color:var(--color-brand);
+    }
+
+    /* ---- RIGHT: pure-CSS app mock ---- */
+    .cta4__mock-wrap{
+      position:relative;
+      padding:clamp(24px, 2.5vw, 44px);
+      background:linear-gradient(160deg, var(--color-panel-2) 0%, color-mix(in srgb, var(--color-brand) 5%, var(--color-panel-2)) 100%);
+      border-left:1px solid var(--color-line);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .cta4__device{
+      width:100%;
+      max-width:420px;
+      border-radius:calc(var(--radius) * .9);
+      background:var(--color-panel);
+      border:1px solid var(--color-line);
+      box-shadow:0 24px 44px rgba(40,44,75,.14);
+      overflow:hidden;
+    }
+    .cta4__bar{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      padding:12px 14px;
+      background:var(--color-ink-2);
+      border-bottom:1px solid var(--color-line);
+    }
+    .cta4__dot{ width:10px; height:10px; border-radius:50%; background:var(--color-line-2); }
+    .cta4__dot--brand{ background:var(--color-brand); }
+    .cta4__dot--accent{ background:var(--color-accent); }
+    .cta4__bar-pill{
+      margin-left:8px;
+      height:14px;
+      flex:1;
+      max-width:150px;
+      border-radius:100px;
+      background:color-mix(in srgb, var(--color-fg-3) 26%, transparent);
+    }
+    .cta4__screen{
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    /* stat tiles */
+    .cta4__tiles{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .cta4__tile{
+      padding:12px 14px;
+      border-radius:.75rem;
+      background:var(--color-ink);
+      border:1px solid var(--color-line);
+    }
+    .cta4__tile-label{
+      display:block;
+      font-size:.625rem;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:var(--color-fg-3);
+      margin-bottom:6px;
+    }
+    .cta4__tile-value{
+      display:block;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:1.375rem;
+      line-height:1;
+      color:var(--color-fg);
+    }
+    .cta4__tile-value span{
+      font-size:.75rem;
+      font-weight:700;
+      margin-left:6px;
+      color:var(--color-brand);
+    }
+    .cta4__tile--accent .cta4__tile-value span{ color:var(--color-accent); }
+    /* chart card */
+    .cta4__chart{
+      padding:14px 14px 12px;
+      border-radius:.75rem;
+      background:var(--color-ink);
+      border:1px solid var(--color-line);
+    }
+    .cta4__chart-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:12px;
+    }
+    .cta4__chart-title{
+      height:9px; width:88px; border-radius:100px;
+      background:color-mix(in srgb, var(--color-fg-3) 30%, transparent);
+    }
+    .cta4__chart-legend{
+      display:flex; align-items:center; gap:5px;
+      font-size:.625rem; font-weight:700; color:var(--color-fg-2);
+    }
+    .cta4__legend-swatch{ width:8px; height:8px; border-radius:2px; background:var(--color-brand); }
+    .cta4__bars{
+      display:flex;
+      align-items:flex-end;
+      gap:8px;
+      height:84px;
+    }
+    .cta4__col{ flex:1; display:flex; align-items:flex-end; height:100%; }
+    .cta4__col i{
+      display:block;
+      width:100%;
+      border-radius:5px 5px 3px 3px;
+      background:linear-gradient(180deg, var(--color-brand-bright) 0%, var(--color-brand) 100%);
+    }
+    .cta4__col--muted i{
+      background:color-mix(in srgb, var(--color-fg-3) 22%, transparent);
+    }
+    .cta4__col--accent i{
+      background:linear-gradient(180deg, var(--color-accent-bright) 0%, var(--color-accent) 100%);
+    }
+    /* list row */
+    .cta4__row{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:.75rem;
+      background:var(--color-ink);
+      border:1px solid var(--color-line);
+    }
+    .cta4__avatar{
+      flex:none;
+      width:28px; height:28px; border-radius:50%;
+      background:linear-gradient(135deg, var(--color-brand-bright), var(--color-accent));
+    }
+    .cta4__row-lines{ flex:1; display:flex; flex-direction:column; gap:6px; }
+    .cta4__row-lines i{ display:block; height:7px; border-radius:100px; background:color-mix(in srgb, var(--color-fg-3) 28%, transparent); }
+    .cta4__row-lines i:first-child{ width:70%; }
+    .cta4__row-lines i:last-child{ width:45%; background:color-mix(in srgb, var(--color-fg-3) 18%, transparent); }
+    .cta4__row-badge{
+      flex:none;
+      padding:4px 10px;
+      border-radius:100px;
+      font-size:.625rem; font-weight:700;
+      color:var(--color-brand);
+      background:color-mix(in srgb, var(--color-brand) 12%, transparent);
+    }
+
+    /* ---- Entrance animation (on-load, ends visible) ---- */
+    @keyframes cta4-rise{
+      from{ opacity:0; transform:translateY(22px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes cta4-pop{
+      from{ opacity:0; transform:scale(.96); }
+      to{ opacity:1; transform:scale(1); }
+    }
+    .cta4__eyebrow,.cta4__title,.cta4__sub,.cta4__actions,.cta4__trust{
+      animation:cta4-rise .7s cubic-bezier(.22,.61,.36,1) both;
+    }
+    .cta4__eyebrow{ animation-delay:.04s; }
+    .cta4__title{ animation-delay:.10s; }
+    .cta4__sub{ animation-delay:.18s; }
+    .cta4__actions{ animation-delay:.26s; }
+    .cta4__trust{ animation-delay:.34s; }
+    .cta4__device{ animation:cta4-pop .8s cubic-bezier(.22,.61,.36,1) .30s both; }
+    .cta4__col i{ transform-origin:bottom; animation:cta4-grow .8s cubic-bezier(.22,.61,.36,1) both; }
+    @keyframes cta4-grow{ from{ transform:scaleY(0); } to{ transform:scaleY(1); } }
+    .cta4__col:nth-child(1) i{ animation-delay:.44s; }
+    .cta4__col:nth-child(2) i{ animation-delay:.50s; }
+    .cta4__col:nth-child(3) i{ animation-delay:.56s; }
+    .cta4__col:nth-child(4) i{ animation-delay:.62s; }
+    .cta4__col:nth-child(5) i{ animation-delay:.68s; }
+    .cta4__col:nth-child(6) i{ animation-delay:.74s; }
+
+    /* ---- Responsive ---- */
+    @media (max-width:900px){
+      .cta4{ padding:64px 24px 72px; }
+      .cta4__card{ grid-template-columns:1fr; }
+      .cta4__mock-wrap{
+        border-left:0;
+        border-top:1px solid var(--color-line);
+        order:2;
+      }
+      .cta4__copy{ order:1; }
+    }
+    @media (max-width:600px){
+      .cta4{ padding:52px 16px 60px; }
+      .cta4__actions{ gap:14px; }
+      .cta4__btn-filled{ width:100%; justify-content:center; }
+      .cta4__tiles{ grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:380px){
+      .cta4__tiles{ grid-template-columns:1fr; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .cta4__eyebrow,.cta4__title,.cta4__sub,.cta4__actions,.cta4__trust,
+      .cta4__device,.cta4__col i{ animation:none; }
+      .cta4__col i{ transform:none; }
+      .cta4__btn-filled,.cta4__textlink,.cta4__textlink svg{ transition:none; }
+    }
+  </style>
+
+  <div class="cta4__glow" aria-hidden="true"></div>
+
+  <div class="cta4__inner">
+    <div class="cta4__card">
+
+      <!-- LEFT: copy -->
+      <div class="cta4__copy">
+        <span class="cta4__eyebrow">Get started</span>
+        <h2 class="cta4__title">Turn scattered work into one clear dashboard</h2>
+        <p class="cta4__sub">Connect your tools, track every metric, and ship faster with a workspace your whole team will actually enjoy using.</p>
+
+        <div class="cta4__actions">
+          <a class="cta4__btn-filled" href="#">
+            Start free trial
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <a class="cta4__textlink" href="#">
+            Book a demo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+
+        <ul class="cta4__trust">
+          <li>
+            <svg class="cta4__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+            </svg>
+            No credit card required
+          </li>
+          <li>
+            <svg class="cta4__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+            </svg>
+            14-day free trial
+          </li>
+          <li>
+            <svg class="cta4__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+            </svg>
+            Cancel anytime
+          </li>
+        </ul>
+      </div>
+
+      <!-- RIGHT: pure-CSS app mock -->
+      <div class="cta4__mock-wrap" aria-hidden="true">
+        <div class="cta4__device">
+          <div class="cta4__bar">
+            <span class="cta4__dot cta4__dot--brand"></span>
+            <span class="cta4__dot cta4__dot--accent"></span>
+            <span class="cta4__dot"></span>
+            <span class="cta4__bar-pill"></span>
+          </div>
+          <div class="cta4__screen">
+            <div class="cta4__tiles">
+              <div class="cta4__tile">
+                <span class="cta4__tile-label">Revenue</span>
+                <span class="cta4__tile-value">$48.2k<span>+12%</span></span>
+              </div>
+              <div class="cta4__tile cta4__tile--accent">
+                <span class="cta4__tile-label">Active users</span>
+                <span class="cta4__tile-value">3,910<span>+8%</span></span>
+              </div>
+            </div>
+
+            <div class="cta4__chart">
+              <div class="cta4__chart-head">
+                <span class="cta4__chart-title"></span>
+                <span class="cta4__chart-legend"><span class="cta4__legend-swatch"></span>This week</span>
+              </div>
+              <div class="cta4__bars">
+                <span class="cta4__col cta4__col--muted"><i style="height:42%"></i></span>
+                <span class="cta4__col"><i style="height:58%"></i></span>
+                <span class="cta4__col cta4__col--muted"><i style="height:50%"></i></span>
+                <span class="cta4__col"><i style="height:76%"></i></span>
+                <span class="cta4__col cta4__col--accent"><i style="height:92%"></i></span>
+                <span class="cta4__col"><i style="height:68%"></i></span>
+              </div>
+            </div>
+
+            <div class="cta4__row">
+              <span class="cta4__avatar"></span>
+              <span class="cta4__row-lines"><i></i><i></i></span>
+              <span class="cta4__row-badge">Done</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,362 @@
+<section class="instr" aria-label="Meet your instructor">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .instr{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px 104px;
+    }
+    .instr *{ box-sizing:border-box; }
+
+    /* Soft brand glow &mdash; decorative, kept out of flow */
+    .instr__glow{
+      position:absolute;
+      left:-160px;
+      top:-120px;
+      width:820px;
+      max-width:80%;
+      height:620px;
+      background:radial-gradient(ellipse at 30% 30%,
+        color-mix(in srgb, var(--color-brand) 15%, transparent) 0%,
+        color-mix(in srgb, var(--color-brand) 5%, transparent) 42%,
+        transparent 72%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .instr__inner{
+      position:relative;
+      z-index:1;
+      max-width:1200px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap:clamp(40px, 5vw, 88px);
+      align-items:center;
+    }
+
+    /* ---------- LEFT: portrait ---------- */
+    .instr__figure{
+      position:relative;
+      margin:0;
+      width:100%;
+      max-width:460px;
+      justify-self:center;
+    }
+    .instr__frame{
+      position:relative;
+      border-radius:calc(var(--radius) * 1.75);
+      padding:14px;
+      background:linear-gradient(160deg,
+        color-mix(in srgb, var(--color-brand) 14%, var(--color-panel-2)) 0%,
+        var(--color-panel-2) 55%,
+        color-mix(in srgb, var(--color-accent) 8%, var(--color-panel-2)) 100%);
+      border:1px solid var(--color-line);
+      box-shadow:0 30px 60px rgba(168,22,75,.15);
+    }
+    /* subtle brand ring */
+    .instr__frame::after{
+      content:"";
+      position:absolute;
+      inset:5px;
+      border-radius:calc(var(--radius) * 1.55);
+      border:1.5px solid color-mix(in srgb, var(--color-brand) 30%, transparent);
+      pointer-events:none;
+    }
+    .instr__photo{
+      display:block;
+      width:100%;
+      aspect-ratio:4 / 5;
+      object-fit:cover;
+      object-position:top center;
+      border-radius:calc(var(--radius) * 1.35);
+      background:linear-gradient(180deg,
+        color-mix(in srgb, var(--color-brand) 8%, var(--color-panel)) 0%,
+        var(--color-panel) 100%);
+    }
+
+    /* floating credential chip overlapping the bottom-left corner */
+    .instr__chip{
+      position:absolute;
+      left:-14px;
+      bottom:26px;
+      z-index:2;
+      display:flex;
+      align-items:center;
+      gap:11px;
+      padding:12px 18px;
+      border-radius:100px;
+      background:var(--color-panel);
+      border:1px solid var(--color-line);
+      box-shadow:0 18px 34px rgba(40,44,75,.14);
+    }
+    .instr__chip-ic{
+      flex:none;
+      display:grid;
+      place-items:center;
+      width:34px; height:34px;
+      border-radius:50%;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:var(--color-ink);
+    }
+    .instr__chip-ic svg{ width:18px; height:18px; }
+    .instr__chip-txt{ display:flex; flex-direction:column; line-height:1.1; }
+    .instr__chip-num{ font-family:var(--font-display); font-weight:700; font-size:1.0625rem; color:var(--color-fg); }
+    .instr__chip-lbl{ font-size:.75rem; color:var(--color-fg-2); }
+
+    /* ---------- RIGHT: copy ---------- */
+    .instr__eyebrow{
+      display:inline-block;
+      padding:7px 18px;
+      border-radius:100px;
+      background:linear-gradient(94deg, var(--color-panel-2) 0%, color-mix(in srgb, var(--color-brand) 22%, var(--color-panel-2)) 100%);
+      color:var(--color-brand);
+      font-weight:700;
+      font-size:.8125rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      line-height:1;
+    }
+    .instr__name{
+      margin:18px 0 0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      line-height:1.03;
+      letter-spacing:-0.5px;
+      color:var(--color-fg);
+    }
+    .instr__role{
+      margin:12px 0 0;
+      font-weight:700;
+      font-size:1.0625rem;
+      color:var(--color-brand);
+    }
+    .instr__role span{ color:var(--color-fg-3); font-weight:500; }
+    .instr__bio{
+      margin:20px 0 0;
+      max-width:560px;
+      font-size:clamp(1rem, .97rem + .2vw, 1.125rem);
+      line-height:1.6;
+      color:var(--color-fg-2);
+    }
+    .instr__bio + .instr__bio{ margin-top:14px; }
+
+    /* stat badges */
+    .instr__stats{
+      list-style:none;
+      margin:32px 0 0;
+      padding:0;
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:16px;
+    }
+    .instr__stat{
+      padding:18px 16px;
+      border-radius:var(--radius);
+      background:var(--color-panel);
+      border:1px solid var(--color-line);
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .instr__stat:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 34px rgba(40,44,75,.10);
+      border-color:var(--color-line-2);
+    }
+    .instr__stat-num{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+      line-height:1;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .instr__stat-lbl{
+      margin-top:8px;
+      font-size:.8125rem;
+      letter-spacing:.02em;
+      color:var(--color-fg-2);
+    }
+
+    /* signature + as-seen-in row */
+    .instr__sign{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-top:30px;
+      padding-top:26px;
+      border-top:1px solid var(--color-line);
+    }
+    .instr__signmark{
+      flex:none;
+      color:var(--color-fg);
+    }
+    .instr__signmark svg{ display:block; width:132px; height:auto; }
+    .instr__seen{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .instr__seen-lbl{
+      font-size:.6875rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-weight:700;
+      color:var(--color-fg-3);
+    }
+    .instr__seen-logos{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      color:var(--color-fg-3);
+      flex-wrap:wrap;
+    }
+    .instr__seen-logos svg{ display:block; height:17px; width:auto; opacity:.75; }
+
+    /* ---------- Entrance animation (on-load, ends visible) ---------- */
+    @keyframes instr-rise{
+      from{ opacity:0; transform:translateY(24px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes instr-pop{
+      from{ opacity:0; transform:translateY(10px) scale(.92); }
+      to{ opacity:1; transform:translateY(0) scale(1); }
+    }
+    .instr__figure,
+    .instr__eyebrow,
+    .instr__name,
+    .instr__role,
+    .instr__bio,
+    .instr__stat,
+    .instr__sign{
+      animation:instr-rise .7s cubic-bezier(.22,.61,.36,1) both;
+    }
+    .instr__figure{ animation-delay:.04s; }
+    .instr__eyebrow{ animation-delay:.10s; }
+    .instr__name{ animation-delay:.16s; }
+    .instr__role{ animation-delay:.22s; }
+    .instr__bio:nth-of-type(1){ animation-delay:.28s; }
+    .instr__bio:nth-of-type(2){ animation-delay:.34s; }
+    .instr__stat:nth-child(1){ animation-delay:.40s; }
+    .instr__stat:nth-child(2){ animation-delay:.46s; }
+    .instr__stat:nth-child(3){ animation-delay:.52s; }
+    .instr__sign{ animation-delay:.58s; }
+    .instr__chip{ animation:instr-pop .6s cubic-bezier(.22,.61,.36,1) both; animation-delay:.62s; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:860px){
+      .instr{ padding:72px 28px 84px; }
+      .instr__inner{
+        grid-template-columns:1fr;
+        gap:44px;
+        text-align:center;
+      }
+      .instr__figure{ max-width:380px; }
+      .instr__bio{ margin-inline:auto; }
+      .instr__eyebrow{ margin-inline:auto; }
+      .instr__sign{ justify-content:center; flex-wrap:wrap; }
+      .instr__seen{ align-items:center; }
+      .instr__seen-logos{ justify-content:center; }
+    }
+    @media (max-width:600px){
+      .instr{ padding:56px 20px 68px; }
+      .instr__stats{ gap:12px; }
+      .instr__stat{ padding:14px 10px; }
+      .instr__chip{ left:0; padding:10px 15px; }
+    }
+    @media (max-width:400px){
+      .instr__stats{ grid-template-columns:1fr; max-width:280px; margin-inline:auto; }
+      .instr__stat{ display:flex; align-items:baseline; gap:10px; justify-content:center; }
+      .instr__stat-lbl{ margin-top:0; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .instr__figure,.instr__eyebrow,.instr__name,.instr__role,.instr__bio,
+      .instr__stat,.instr__sign,.instr__chip{ animation:none; }
+      .instr__stat{ transition:none; }
+    }
+  </style>
+
+  <div class="instr__glow" aria-hidden="true"></div>
+
+  <div class="instr__inner">
+    <!-- LEFT -->
+    <figure class="instr__figure">
+      <div class="instr__frame">
+        <img class="instr__photo" src="images/instructor-portrait.png"
+             alt="Elena Marsh, business coach, smiling in a light blazer" loading="lazy" decoding="async">
+      </div>
+      <div class="instr__chip">
+        <span class="instr__chip-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9.5" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </span>
+        <span class="instr__chip-txt">
+          <span class="instr__chip-num">12,000+</span>
+          <span class="instr__chip-lbl">students coached</span>
+        </span>
+      </div>
+    </figure>
+
+    <!-- RIGHT -->
+    <div class="instr__copy">
+      <span class="instr__eyebrow">Your instructor</span>
+      <h2 class="instr__name">Elena Marsh</h2>
+      <p class="instr__role">Founder &amp; Head Coach <span>&middot; Marsh Growth Academy</span></p>
+
+      <p class="instr__bio">For the last eight years I&rsquo;ve helped founders and creators turn scattered ideas into predictable, profitable offers &mdash; without burning out or guessing what works next.</p>
+      <p class="instr__bio">I built this program from the exact playbook I used to scale my own coaching business past seven figures, distilled into steps you can follow from week one. No fluff, just the moves that move the needle.</p>
+
+      <ul class="instr__stats">
+        <li class="instr__stat">
+          <div class="instr__stat-num">8 yrs</div>
+          <div class="instr__stat-lbl">coaching experience</div>
+        </li>
+        <li class="instr__stat">
+          <div class="instr__stat-num">12k+</div>
+          <div class="instr__stat-lbl">students taught</div>
+        </li>
+        <li class="instr__stat">
+          <div class="instr__stat-num">$3M+</div>
+          <div class="instr__stat-lbl">revenue generated</div>
+        </li>
+      </ul>
+
+      <div class="instr__sign">
+        <span class="instr__signmark" aria-label="Elena Marsh signature">
+          <svg viewBox="0 0 200 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 40c8-2 12-24 8-28-3-3-7 3-6 12 1 8 5 16 9 16 6 0 8-16 12-16 3 0 1 10 5 10 5 0 7-14 12-14 3 0 2 12 6 12 3 0 5-6 8-6"/>
+            <path d="M96 44c14-3 22-10 22-16 0-4-4-4-6 0-3 6-3 16 3 16 8 0 14-14 20-14 4 0 3 8 7 8 5 0 8-10 14-10"/>
+            <path d="M160 26c8 0 10 14 4 16"/>
+          </svg>
+        </span>
+        <div class="instr__seen">
+          <span class="instr__seen-lbl">As seen in</span>
+          <div class="instr__seen-logos" aria-hidden="true">
+            <svg viewBox="0 0 74 20" fill="currentColor"><text x="0" y="15" font-family="Ubuntu,sans-serif" font-size="16" font-weight="700" letter-spacing="-.5">Forbes</text></svg>
+            <svg viewBox="0 0 54 20" fill="currentColor"><text x="0" y="15" font-family="Ubuntu,sans-serif" font-size="16" font-weight="400" letter-spacing=".5">INC.</text></svg>
+            <svg viewBox="0 0 116 20" fill="currentColor"><text x="0" y="15" font-family="Ubuntu,sans-serif" font-size="16" font-weight="700" letter-spacing="-.3">Entrepreneur</text></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

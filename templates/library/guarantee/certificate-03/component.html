@@ -1,0 +1,126 @@
+<section class="crtgrt" aria-label="Money-back guarantee">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+    .crtgrt{
+      --crt-paper:#F4F0E4; --crt-paper-ink:#26251F; --crt-paper-sub:#57544A; --crt-paper-line:#D8D2C0;
+      --crt-mono:ui-monospace,'Courier New',monospace; --crt-hand:'Caveat',cursive; --crt-ok:#2F7D32;
+      position:relative; overflow:hidden; isolation:isolate;
+      background:var(--color-ink); color:var(--color-fg);
+      font-family:var(--font-sans); padding:110px 40px;
+    }
+    .crtgrt *{ box-sizing:border-box; }
+    .crtgrt__inner{ max-width:1180px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:24px; }
+
+    .crtgrt__eyebrow{
+      display:inline-flex; align-items:center; gap:.6em;
+      font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--color-brand-bright); background:color-mix(in srgb, var(--color-brand) 8%, transparent);
+      border:1px solid color-mix(in srgb, var(--color-brand) 22%, transparent);
+      border-radius:100px; padding:8px 16px;
+      animation:crtgrt-up .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .crtgrt__eyebrow i{ width:7px; height:7px; border-radius:50%; background:var(--color-brand); box-shadow:0 0 8px var(--color-brand); }
+    .crtgrt__title{
+      font-family:var(--font-display); font-weight:700;
+      font-size:clamp(30px,4vw,46px); line-height:1.12; letter-spacing:-.02em;
+      text-align:center; margin:0; max-width:820px;
+      animation:crtgrt-up .7s .08s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .crtgrt__title em{ font-style:normal; color:var(--color-fg-3); display:block; font-size:.6em; font-weight:500; margin-top:10px; }
+
+    .crtgrt__cert{
+      width:100%; max-width:640px; background:var(--crt-paper); color:var(--crt-paper-ink);
+      border-radius:6px; padding:46px 42px; position:relative; text-align:center;
+      box-shadow:0 40px 80px -30px rgb(0 0 0 / .8);
+      animation:crtgrt-up .8s .18s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .crtgrt__cert::before{
+      content:""; position:absolute; inset:10px; border:1px solid var(--crt-paper-line);
+      border-radius:4px; pointer-events:none;
+    }
+    .crtgrt__kick{ font-family:var(--crt-mono); font-size:12px; letter-spacing:.2em; color:#8A8577; }
+    .crtgrt__name{ font-family:var(--font-display); font-size:clamp(24px,3.4vw,34px); font-weight:700; margin:14px 0 18px; line-height:1.15; }
+    .crtgrt__cert p{ color:var(--crt-paper-sub); font-size:14.5px; line-height:1.65; max-width:480px; margin:0 auto 20px; }
+    .crtgrt__cert p strong{ color:var(--crt-paper-ink); }
+    .crtgrt__checks{ display:flex; justify-content:center; gap:22px; flex-wrap:wrap; color:var(--crt-ok); font-weight:700; font-size:14px; margin-bottom:26px; }
+    .crtgrt__foot{
+      display:flex; justify-content:space-between; align-items:flex-end; gap:14px;
+      border-top:1px dashed var(--crt-paper-line); padding-top:18px;
+    }
+    .crtgrt__policy{ font-family:var(--crt-mono); font-size:11px; color:#8A8577; text-align:left; line-height:1.6; }
+    .crtgrt__policy b{ color:var(--crt-paper-ink); font-size:14px; }
+    .crtgrt__sign{ font-family:var(--crt-hand); font-size:27px; font-weight:700; line-height:1; }
+    .crtgrt__sign small{ display:block; font-family:var(--font-sans); font-size:11px; color:#8A8577; font-weight:400; margin-top:4px; }
+    .crtgrt__seal{
+      width:62px; height:62px; border-radius:50%; flex-shrink:0;
+      display:grid; place-items:center; line-height:1;
+      background:radial-gradient(circle at 40% 35%, #C0503F, #8F2F24);
+      color:#F3D9CF; font-family:var(--font-display); font-weight:800; font-size:20px;
+      box-shadow:0 6px 14px -4px rgb(0 0 0 / .5);
+      transition:transform .25s ease;
+    }
+    .crtgrt__seal small{ font-size:8px; letter-spacing:.12em; display:block; }
+    .crtgrt__cert:hover .crtgrt__seal{ transform:rotate(-8deg) scale(1.06); }
+
+    .crtgrt__cta{
+      display:inline-flex; align-items:center; gap:.6em; margin-top:6px;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:#fff; font-weight:700; font-size:16px; border-radius:100px; padding:15px 28px;
+      text-decoration:none; box-shadow:0 30px 50px rgb(0 0 0 / .35);
+      transition:transform .18s ease, filter .2s ease;
+      animation:crtgrt-up .7s .3s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .crtgrt__cta:hover{ transform:translateY(-2px); filter:brightness(1.06); }
+    .crtgrt__closer{
+      color:var(--color-fg-2); font-size:15px; line-height:1.6; text-align:center; margin:0;
+      animation:crtgrt-up .7s .36s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .crtgrt__closer strong{ color:var(--color-fg); }
+
+    @keyframes crtgrt-up{ from{ opacity:0; transform:translateY(18px);} to{ opacity:1; transform:translateY(0);} }
+
+    @media (max-width:1000px){
+      .crtgrt{ padding:80px 28px; }
+      .crtgrt__cert{ padding:38px 28px; }
+    }
+    @media (max-width:600px){
+      .crtgrt{ padding:64px 18px; }
+      .crtgrt__cert{ padding:32px 20px; }
+      .crtgrt__foot{ flex-direction:column; align-items:center; gap:18px; }
+      .crtgrt__policy{ text-align:center; }
+    }
+    @media (prefers-reduced-motion:reduce){
+      .crtgrt *, .crtgrt *::before, .crtgrt *::after{ animation:none !important; transition:none !important; }
+    }
+  </style>
+
+  <div class="crtgrt__inner">
+    <span class="crtgrt__eyebrow"><i></i>A zero-risk decision</span>
+    <h2 class="crtgrt__title">If it doesn't deliver, you don't pay<em>the full cost of trying is one email</em></h2>
+
+    <article class="crtgrt__cert">
+      <span class="crtgrt__kick">CERTIFICATE OF GUARANTEE</span>
+      <h3 class="crtgrt__name">The 30-Day<br>Results-or-Refund Guarantee</h3>
+      <p>Buy it. Use it. Run it on a real project. If within 30 days it hasn't delivered — or you simply don't love it — send one email and every dollar comes back. <strong>Any reason. No questions. No hoops.</strong></p>
+      <div class="crtgrt__checks"><span>✓ Full refund</span><span>✓ Any reason</span><span>✓ No questions asked</span></div>
+      <div class="crtgrt__foot">
+        <div class="crtgrt__policy">POLICY Nº<br><b>GRT-0030</b></div>
+        <div class="crtgrt__sign">The Team<small>the people behind the product</small></div>
+        <div class="crtgrt__seal">30<small>DAYS</small></div>
+      </div>
+    </article>
+
+    <a class="crtgrt__cta" href="#pricing">Start Risk-Free
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <p class="crtgrt__closer"><strong>Worst case: you email us and get every dollar back.</strong><br>Best case: your project goes live this month.</p>
+  </div>
+</section>

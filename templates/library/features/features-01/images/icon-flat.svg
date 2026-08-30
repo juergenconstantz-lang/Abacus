@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 144 144" fill="#000" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/Flat">
+<g id="Vector">
+<path d="M123 117V123H21V117H123ZM117 21V99H99V21H117ZM81 21V99H63V21H81ZM45 21V99H27V21H45Z" fill="#000" style=""/>
+<path d="M123 117V123H21V117H123ZM117 21V99H99V21H117ZM81 21V99H63V21H81ZM45 21V99H27V21H45Z" fill="#000" style=""/>
+<path d="M123 117V123H21V117H123ZM117 21V99H99V21H117ZM81 21V99H63V21H81ZM45 21V99H27V21H45Z" fill="#000" style=""/>
+<path d="M123 117V123H21V117H123ZM117 21V99H99V21H117ZM81 21V99H63V21H81ZM45 21V99H27V21H45Z" stroke-width="6"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_68" cx="0" cy="0" r="1" gradientTransform="matrix(7.77183e-06 134.659 -134.66 -0.367706 72.0003 18.0452)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#000"/>
+<stop offset="1" stop-color="#000" stop-opacity="1"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_68" x1="20.6518" y1="21.4573" x2="128.355" y2="104.998" gradientUnits="userSpaceOnUse">
+<stop stop-color="#000"/>
+<stop offset="1" stop-color="#000" stop-opacity="1"/>
+</linearGradient>
+</defs>
+</svg>

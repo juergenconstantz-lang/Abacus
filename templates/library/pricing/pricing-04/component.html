@@ -1,0 +1,487 @@
+<section class="enr" aria-label="Choose your enrollment option">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .enr{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px;
+      isolation:isolate;
+    }
+    .enr *{ box-sizing:border-box; }
+
+    /* Ambient glow behind the popular (pay-in-full) card */
+    .enr__glow{
+      position:absolute;
+      left:34%;
+      top:44%;
+      width:640px;
+      height:640px;
+      transform:translate(-50%,-50%);
+      background:radial-gradient(circle, color-mix(in srgb, var(--color-brand) 20%, transparent) 0%, color-mix(in srgb, var(--color-brand) 0%, transparent) 66%);
+      filter:blur(50px);
+      pointer-events:none;
+      z-index:0;
+    }
+    .enr > *:not(.enr__glow){ position:relative; z-index:1; }
+
+    .enr__inner{
+      max-width:1080px;
+      margin:0 auto;
+    }
+
+    /* ---- Head ---- */
+    .enr__head{
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+      margin-bottom:48px;
+    }
+    .enr__eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:13px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--color-brand-bright);
+    }
+    .enr__eyebrow::before,
+    .enr__eyebrow::after{
+      content:"";
+      width:24px; height:1px;
+      background:color-mix(in srgb, var(--color-brand) 60%, transparent);
+    }
+    .enr__title{
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:46px;
+      line-height:1.1;
+      letter-spacing:-.01em;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .enr__sub{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:19px;
+      line-height:1.5;
+      color:var(--color-fg-2);
+      max-width:600px;
+      margin:0;
+    }
+    .enr__urgency{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      margin-top:6px;
+      padding:9px 16px;
+      border-radius:100px;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:14px;
+      color:var(--color-brand-bright);
+      background:color-mix(in srgb, var(--color-brand) 12%, transparent);
+      border:1px solid color-mix(in srgb, var(--color-brand) 34%, transparent);
+    }
+    .enr__urgency svg{ width:16px; height:16px; flex:0 0 auto; }
+
+    /* ---- Cards ---- */
+    .enr__grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:24px;
+      align-items:stretch;
+    }
+    .enr__card{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      gap:26px;
+      padding:40px 36px;
+      background:var(--color-ink-2);
+      border:1px solid var(--color-line-2);
+      border-radius:24px;
+      transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
+    }
+    .enr__card--popular{
+      border:1.5px solid var(--color-brand);
+      background:
+        radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--color-brand) 12%, transparent) 0%, color-mix(in srgb, var(--color-brand) 0%, transparent) 58%),
+        linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 7%, var(--color-ink-2)), var(--color-ink-2));
+      box-shadow:0 30px 70px -34px color-mix(in srgb, var(--color-brand) 55%, transparent);
+    }
+    .enr__card:hover{ transform:translateY(-6px); box-shadow:0 40px 70px -30px rgba(0,0,0,.5); }
+    .enr__card--popular:hover{ box-shadow:0 44px 84px -34px color-mix(in srgb, var(--color-brand) 60%, transparent); }
+
+    .enr__ribbon{
+      position:absolute;
+      top:-13px; left:36px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 14px;
+      border-radius:100px;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:12px;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      color:#fff;
+      background:linear-gradient(-79deg, var(--color-brand) 5%, var(--color-brand-bright) 103%);
+      box-shadow:0 8px 20px -6px color-mix(in srgb, var(--color-brand) 70%, transparent);
+    }
+    .enr__ribbon svg{ width:14px; height:14px; }
+
+    .enr__plan-name{
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:24px;
+      line-height:1.2;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .enr__plan-tag{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:15px;
+      line-height:1.4;
+      color:var(--color-fg-2);
+      margin:6px 0 0;
+    }
+
+    .enr__price{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .enr__amount{
+      display:flex;
+      align-items:flex-start;
+      gap:4px;
+      color:var(--color-fg);
+    }
+    .enr__currency{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:26px;
+      line-height:1;
+      margin-top:8px;
+    }
+    .enr__value{
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:60px;
+      line-height:1;
+      letter-spacing:-.02em;
+    }
+    .enr__value--split{
+      font-size:52px;
+    }
+    .enr__per{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:18px;
+      line-height:1;
+      color:var(--color-fg-2);
+      align-self:flex-end;
+      margin-bottom:8px;
+    }
+    .enr__price-note{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:14px;
+      line-height:1.4;
+      color:var(--color-fg-2);
+      margin:0;
+    }
+    .enr__price-note strong{ color:var(--color-fg); font-weight:700; }
+    .enr__price-note--save strong{ color:var(--color-brand-bright); }
+
+    .enr__rule{
+      height:1px;
+      width:100%;
+      background:var(--color-line);
+      border:none;
+      margin:0;
+    }
+
+    .enr__features{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      flex:1 1 auto;
+    }
+    .enr__feature{
+      display:flex;
+      align-items:flex-start;
+      gap:11px;
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:16px;
+      line-height:1.4;
+      color:var(--color-fg);
+    }
+    .enr__check{
+      flex:0 0 auto;
+      width:22px;
+      height:22px;
+      margin-top:1px;
+    }
+
+    /* ---- CTA ---- */
+    .enr__cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:17px;
+      line-height:1;
+      padding:17px 24px;
+      border-radius:100px;
+      text-decoration:none;
+      cursor:pointer;
+      transition:filter .15s ease, transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .enr__cta.btn-filled{
+      color:#fff;
+      border:none;
+      background:linear-gradient(-79deg, var(--color-brand) 5%, color-mix(in srgb, var(--color-brand) 62%, transparent) 103%);
+      box-shadow:0 14px 30px -12px color-mix(in srgb, var(--color-brand) 70%, transparent);
+    }
+    .enr__cta.btn-ghost{
+      color:var(--color-fg);
+      background:transparent;
+      border:1.5px solid var(--color-line-2);
+    }
+    .enr__cta.btn-ghost:hover{ border-color:var(--color-fg-2); background:color-mix(in srgb, var(--color-fg) 5%, transparent); transform:translateY(-2px); }
+    .enr__cta.btn-filled:hover{ filter:brightness(1.08); transform:translateY(-2px); }
+
+    /* Guarantee line on each card */
+    .enr__guarantee{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-family:var(--font-sans);
+      font-weight:500;
+      font-size:14px;
+      color:var(--color-fg-2);
+    }
+    .enr__guarantee svg{ width:18px; height:18px; flex:0 0 auto; color:var(--color-brand-bright); }
+
+    /* ---- Reassurance row ---- */
+    .enr__trust{
+      margin-top:40px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      text-align:center;
+    }
+    .enr__trust-row{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      gap:14px 26px;
+    }
+    .enr__trust-item{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-family:var(--font-sans);
+      font-weight:600;
+      font-size:14px;
+      color:var(--color-fg-2);
+    }
+    .enr__trust-item svg{ width:18px; height:18px; flex:0 0 auto; color:var(--color-fg-3); }
+    .enr__cards{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+    }
+    .enr__cards svg{
+      width:38px; height:24px;
+      display:block;
+      border-radius:4px;
+      border:1px solid var(--color-line-2);
+    }
+    .enr__trust-note{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:14px;
+      color:var(--color-fg-3);
+      margin:0;
+    }
+
+    /* ---- Entrance reveal (on-load, staggered, ends visible) ---- */
+    @keyframes enr-rise{
+      from{ opacity:0; transform:translateY(26px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .enr__head{ animation:enr-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .enr__card{ animation:enr-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .enr__card--popular{ animation-delay:.14s; }
+    .enr__card--plan{ animation-delay:.26s; }
+    .enr__trust{ animation:enr-rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay:.36s; }
+
+    @media (prefers-reduced-motion:reduce){
+      .enr__head,.enr__card,.enr__trust{ animation:none !important; }
+      .enr__card,.enr__cta{ transition:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:820px){
+      .enr{ padding:64px 20px; }
+      .enr__title{ font-size:34px; }
+      .enr__sub{ font-size:17px; }
+      .enr__grid{
+        grid-template-columns:1fr;
+        gap:32px;
+        max-width:480px;
+        margin:0 auto;
+      }
+      /* popular on top &mdash; it is already first in DOM, so nothing to reorder */
+      .enr__card:hover{ transform:none; }
+    }
+    @media (max-width:480px){
+      .enr{ padding:52px 16px; }
+      .enr__title{ font-size:29px; }
+      .enr__card{ padding:32px 22px; }
+      .enr__value{ font-size:52px; }
+      .enr__value--split{ font-size:44px; }
+      .enr__cta{ font-size:16px; }
+    }
+  </style>
+
+  <div class="enr__glow" aria-hidden="true"></div>
+
+  <div class="enr__inner">
+    <div class="enr__head">
+      <span class="enr__eyebrow">Enrollment</span>
+      <h2 class="enr__title">Choose your enrollment option</h2>
+      <p class="enr__sub">One program, two ways to pay. Same lifetime access, same coaching, same guarantee &mdash; pick what fits your budget.</p>
+      <span class="enr__urgency">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Enrollment closes Sunday &middot; Prices go up after
+      </span>
+    </div>
+
+    <div class="enr__grid">
+
+      <!-- Pay in full (popular) -->
+      <article class="enr__card enr__card--popular">
+        <span class="enr__ribbon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.8 6.1 20.2l1.2-6.6L2.5 9l6.6-.9L12 2z"/></svg>
+          Most popular &middot; Save $400
+        </span>
+
+        <div>
+          <h3 class="enr__plan-name">Pay in full</h3>
+          <p class="enr__plan-tag">Best value &mdash; one payment, done.</p>
+        </div>
+
+        <div class="enr__price">
+          <div class="enr__amount">
+            <span class="enr__currency">$</span>
+            <span class="enr__value">1,600</span>
+            <span class="enr__per">one-time</span>
+          </div>
+          <p class="enr__price-note enr__price-note--save"><strong>Save $400</strong> vs. the payment plan</p>
+        </div>
+
+        <hr class="enr__rule" aria-hidden="true">
+
+        <ul class="enr__features">
+          <li class="enr__feature"><svg class="enr__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF536B" opacity=".16"/><path d="M7 12.5l3 3 7-7" stroke="#FF6B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lifetime access to all 8 modules</span></li>
+          <li class="enr__feature"><svg class="enr__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF536B" opacity=".16"/><path d="M7 12.5l3 3 7-7" stroke="#FF6B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Weekly live group coaching calls</span></li>
+          <li class="enr__feature"><svg class="enr__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF536B" opacity=".16"/><path d="M7 12.5l3 3 7-7" stroke="#FF6B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Private community &amp; accountability pod</span></li>
+          <li class="enr__feature"><svg class="enr__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF536B" opacity=".16"/><path d="M7 12.5l3 3 7-7" stroke="#FF6B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Templates, scripts &amp; swipe files</span></li>
+          <li class="enr__feature"><svg class="enr__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF536B" opacity=".16"/><path d="M7 12.5l3 3 7-7" stroke="#FF6B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bonus: 1:1 onboarding strategy call</span></li>
+        </ul>
+
+        <a class="enr__cta btn-filled" href="#enroll">Enroll &amp; save $400</a>
+
+        <div class="enr__guarantee">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 20.3 5 16.5 5 12V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          Backed by our 30-day money-back guarantee
+        </div>
+      </article>
+
+      <!-- 3 monthly payments -->
+      <article class="enr__card enr__card--plan">
+        <div>
+          <h3 class="enr__plan-name">3 monthly payments</h3>
+          <p class="enr__plan-tag">Spread the cost, start today.</p>
+        </div>
+
+        <div class="enr__price">
+          <div class="enr__amount">
+            <span class="enr__currency">$</span>
+            <span class="enr__value enr__value--split">667</span>
+            <span class="enr__per">/mo &times; 3</span>
+          </div>
+          <p class="enr__price-note"><strong>$2,000</strong> total, billed monthly</p>
+        </div>
+
+        <hr class="enr__rule" aria-hidden="true">
+
+        <ul class="enr__features">
+          <li class="enr__feature"><svg class="enr__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF536B" opacity=".16"/><path d="M7 12.5l3 3 7-7" stroke="#FF6B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lifetime access to all 8 modules</span></li>
+          <li class="enr__feature"><svg class="enr__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF536B" opacity=".16"/><path d="M7 12.5l3 3 7-7" stroke="#FF6B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Weekly live group coaching calls</span></li>
+          <li class="enr__feature"><svg class="enr__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF536B" opacity=".16"/><path d="M7 12.5l3 3 7-7" stroke="#FF6B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Private community &amp; accountability pod</span></li>
+          <li class="enr__feature"><svg class="enr__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF536B" opacity=".16"/><path d="M7 12.5l3 3 7-7" stroke="#FF6B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Templates, scripts &amp; swipe files</span></li>
+          <li class="enr__feature"><svg class="enr__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF536B" opacity=".16"/><path d="M7 12.5l3 3 7-7" stroke="#FF6B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Instant access &mdash; nothing held back</span></li>
+        </ul>
+
+        <a class="enr__cta btn-ghost" href="#enroll">Start the payment plan</a>
+
+        <div class="enr__guarantee">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 20.3 5 16.5 5 12V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          Backed by our 30-day money-back guarantee
+        </div>
+      </article>
+
+    </div>
+
+    <div class="enr__trust">
+      <div class="enr__trust-row">
+        <span class="enr__trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Secure checkout
+        </span>
+        <span class="enr__cards" aria-label="Cards accepted">
+          <!-- Visa -->
+          <svg viewBox="0 0 38 24" aria-hidden="true"><rect width="38" height="24" rx="4" fill="#241919"/><text x="19" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#ECECEC" letter-spacing="0.5">VISA</text></svg>
+          <!-- Mastercard -->
+          <svg viewBox="0 0 38 24" aria-hidden="true"><rect width="38" height="24" rx="4" fill="#241919"/><circle cx="16" cy="12" r="6" fill="#FF536B" opacity=".85"/><circle cx="22" cy="12" r="6" fill="#5581FF" opacity=".8"/></svg>
+          <!-- Amex -->
+          <svg viewBox="0 0 38 24" aria-hidden="true"><rect width="38" height="24" rx="4" fill="#241919"/><text x="19" y="15" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="700" fill="#7597FF" letter-spacing="0.3">AMEX</text></svg>
+        </span>
+        <span class="enr__trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+          Instant access
+        </span>
+      </div>
+      <p class="enr__trust-note">Not the right fit? Get a full refund within 30 days &mdash; no questions asked.</p>
+    </div>
+  </div>
+</section>

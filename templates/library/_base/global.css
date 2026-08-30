@@ -1,0 +1,139 @@
+/* ─────────────────────────────────────────────────────────────
+   CANONICAL TOKEN CONTRACT for the component library.
+   Every library section is tokenized to THESE variables, so any
+   section (from any source) renders under one design system, and
+   swapping these values re-themes the whole site (uniqueness).
+
+   Stack: Astro + Tailwind v4 (@theme). Node >=22. package.json MUST
+   include  "overrides": { "vite": "^7.0.0" }  or `astro build` fails.
+
+   Per-site build: the design-system generator overwrites the VALUES
+   below (palette, fonts, radius) from the brief — the variable NAMES
+   are the fixed contract sections rely on. Do not rename them.
+   ───────────────────────────────────────────────────────────── */
+
+@import 'tailwindcss';
+
+@theme {
+  /* Surfaces (dark default shown; generator may flip to light) */
+  --color-ink: #0a0a0f;      /* page background            */
+  --color-ink-2: #0e0e16;    /* alt background band        */
+  --color-panel: #13131d;    /* card / panel               */
+  --color-panel-2: #181826;  /* raised / hover panel       */
+
+  /* Hairlines */
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-2: rgb(255 255 255 / 0.14);
+
+  /* Text */
+  --color-fg: #f5f5f8;       /* primary text               */
+  --color-fg-2: #a0a0b4;     /* secondary text             */
+  --color-fg-3: #82829a;     /* muted / captions           */
+
+  /* Brand */
+  --color-brand: #8b5cf6;
+  --color-brand-bright: #a78bfa;
+  --color-accent: #22d3ee;
+  --color-accent-bright: #67e8f9;
+
+  /* Type — real fonts, never system-only (load via @fontsource/Google) */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', monospace;
+  /* optional display face for headings: --font-display */
+
+  /* Shape & motion */
+  --radius: 0.75rem;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: var(--ease-out-soft);
+}
+
+/* Shared utilities every tokenized section may use */
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-brand-bright) 0%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility glass {
+  background: rgb(255 255 255 / 0.03);
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+/* ── SURFACE TEXTURE ────────────────────────────────────────────
+   Flat cards on a flat background is the single most reliable
+   "this was generated" tell. Every raised surface (card, panel,
+   tile, stat box) MUST carry a texture. Apply `surface-texture`
+   to the surface, which needs `position:relative; isolation:isolate`
+   and its own children at `z-index:1`.
+   Tuning: the grid must be felt, not seen. If you can read the
+   grid lines at a glance, halve the alpha.                        */
+@utility surface-texture {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    z-index: 0; border-radius: inherit;
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--color-fg) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--color-fg) 6%, transparent) 1px, transparent 1px);
+    background-size: 18px 18px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 30% 0%, #000, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 70% at 30% 0%, #000, transparent 75%);
+  }
+  &::after {
+    content: ""; position: absolute; inset: -45%; pointer-events: none;
+    z-index: 0; border-radius: inherit;
+    background: radial-gradient(circle,
+      color-mix(in oklab, var(--color-brand) 18%, transparent), transparent 62%);
+    animation: surface-drift 11s ease-in-out infinite;
+  }
+  & > * { position: relative; z-index: 1; }
+}
+@keyframes surface-drift {
+  0%, 100% { transform: translate(-26%, -16%); }
+  50%      { transform: translate(26%, 16%); }
+}
+
+/* Mosaic sweep for primary buttons: the button equivalent of a flat card. */
+@utility mosaic-sweep {
+  position: relative; overflow: hidden;
+  &::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; opacity: .3;
+    background-image:
+      linear-gradient(rgb(0 0 0 / .22) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(0 0 0 / .22) 1px, transparent 1px);
+    background-size: 9px 9px;
+    -webkit-mask-image: linear-gradient(115deg, transparent 32%, #000 48%, #000 56%, transparent 72%);
+    mask-image: linear-gradient(115deg, transparent 32%, #000 48%, #000 56%, transparent 72%);
+    -webkit-mask-size: 260% 100%; mask-size: 260% 100%;
+    animation: mosaic-run 4.2s ease-in-out infinite;
+  }
+  & > * { position: relative; z-index: 1; }
+}
+@keyframes mosaic-run {
+  0%, 58% { -webkit-mask-position: 120% 0; mask-position: 120% 0; }
+  100%    { -webkit-mask-position: -40% 0; mask-position: -40% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-texture::after, .mosaic-sweep::before { animation: none; }
+}
+
+@utility ring-line { box-shadow: inset 0 0 0 1px var(--color-line); }
+@utility shadow-glow {
+  box-shadow: 0 0 24px color-mix(in oklab, var(--color-brand) 35%, transparent),
+              0 0 64px color-mix(in oklab, var(--color-accent) 12%, transparent);
+}
+
+html { color-scheme: dark; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: color-mix(in oklab, var(--color-brand) 40%, transparent); }

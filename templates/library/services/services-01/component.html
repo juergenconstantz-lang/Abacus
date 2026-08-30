@@ -1,0 +1,190 @@
+<section class="biz-services" aria-label="Our Capabilities">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .biz-services{
+      position:relative;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px;
+      isolation:isolate;
+      overflow:hidden;
+    }
+    .biz-services *{ box-sizing:border-box; }
+
+    .biz-services__inner{
+      max-width:1280px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:minmax(280px, 400px) 1fr;
+      gap:64px;
+      align-items:start;
+    }
+
+    /* ---- Intro column ---- */
+    .biz-services__intro{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+      padding-bottom:60px;
+    }
+    .biz-services__eyebrow{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:16px;
+      line-height:1;
+      letter-spacing:0.5px;
+      text-transform:uppercase;
+      color:var(--color-accent);
+      margin:0;
+    }
+    .biz-services__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:36px;
+      line-height:1.47;
+      letter-spacing:0.72px;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .biz-services__lede{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:20px;
+      line-height:1.6;
+      color:var(--color-fg-2);
+      max-width:340px;
+      margin:0;
+    }
+    /* Decorative hand-drawn arrow pointing toward the cards */
+    .biz-services__arrow{
+      position:absolute;
+      left:120px;
+      bottom:-20px;
+      width:96px;
+      height:auto;
+      pointer-events:none;
+      opacity:.6;
+    }
+
+    /* ---- Cards grid ---- */
+    .biz-services__cards{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:24px;
+    }
+    .biz-services__card{
+      background:var(--color-panel);
+      border:1px solid var(--color-line);
+      border-radius:var(--radius);
+      padding:32px 28px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      box-shadow:0 30px 60px rgba(121,121,121,.08), 0 4px 12px rgba(121,121,121,.05);
+      transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease;
+    }
+    .biz-services__card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 40px 70px color-mix(in srgb, var(--color-brand) 10%, transparent), 0 8px 20px rgba(121,121,121,.08);
+    }
+    .biz-services__icon{
+      width:44px;
+      height:44px;
+      display:inline-block;
+      background:var(--color-brand);
+      -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+      -webkit-mask-position:center; mask-position:center;
+      -webkit-mask-size:100% 100%; mask-size:100% 100%;
+    }
+    .biz-services__card-title{
+      font-family:var(--font-display);
+      font-weight:500;
+      font-size:20px;
+      line-height:1.25;
+      color:var(--color-fg);
+      margin:0;
+    }
+    .biz-services__card-text{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:15px;
+      line-height:1.73;
+      color:var(--color-fg-2);
+      margin:0;
+    }
+
+    /* ---- Entrance reveal (staggered, once on load) ---- */
+    @keyframes biz-services-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .biz-services__intro{ animation:biz-services-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .biz-services__card{ animation:biz-services-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .biz-services__card:nth-child(1){ animation-delay:.12s; }
+    .biz-services__card:nth-child(2){ animation-delay:.22s; }
+    .biz-services__card:nth-child(3){ animation-delay:.32s; }
+
+    /* ---- Reduced motion ---- */
+    @media (prefers-reduced-motion:reduce){
+      .biz-services__intro,
+      .biz-services__card{ animation:none !important; }
+      .biz-services__card{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .biz-services{ padding:72px 24px; }
+      .biz-services__inner{ grid-template-columns:1fr; gap:40px; }
+      .biz-services__intro{ padding-bottom:0; }
+      .biz-services__arrow{ display:none; }
+      .biz-services__lede{ max-width:520px; }
+      .biz-services__title{ font-size:32px; }
+    }
+    @media (max-width:600px){
+      .biz-services{ padding:56px 16px; }
+      .biz-services__cards{ grid-template-columns:1fr; gap:16px; }
+      .biz-services__title{ font-size:28px; line-height:1.3; }
+      .biz-services__lede{ font-size:18px; }
+      .biz-services__card{ padding:28px 24px; }
+    }
+  </style>
+
+  <div class="biz-services__inner">
+    <!-- Intro -->
+    <div class="biz-services__intro">
+      <p class="biz-services__eyebrow">Services</p>
+      <h2 class="biz-services__title">Our Capabilities</h2>
+      <p class="biz-services__lede">We will bring the breathe of our experience and industry knowledge to help you succeed</p>
+      <img class="biz-services__arrow" src="images/arrow.svg" alt="" width="96" height="96" aria-hidden="true">
+    </div>
+
+    <!-- Feature cards -->
+    <div class="biz-services__cards">
+      <article class="biz-services__card">
+        <span class="biz-services__icon" role="img" aria-hidden="true" style="-webkit-mask-image:url(images/icon-market.svg);mask-image:url(images/icon-market.svg)"></span>
+        <h3 class="biz-services__card-title">Market Forcest</h3>
+        <p class="biz-services__card-text">Leverage agile framework to provide a robust high level synopsys overviews</p>
+      </article>
+      <article class="biz-services__card">
+        <span class="biz-services__icon" role="img" aria-hidden="true" style="-webkit-mask-image:url(images/icon-fund.svg);mask-image:url(images/icon-fund.svg)"></span>
+        <h3 class="biz-services__card-title">Fund Raising</h3>
+        <p class="biz-services__card-text">Bring to the table survival strategies to ensure proactive domination</p>
+      </article>
+      <article class="biz-services__card">
+        <span class="biz-services__icon" role="img" aria-hidden="true" style="-webkit-mask-image:url(images/icon-cash.svg);mask-image:url(images/icon-cash.svg)"></span>
+        <h3 class="biz-services__card-title">Cash Flow</h3>
+        <p class="biz-services__card-text">Grow the holistic world view of disruptive innovation workspace</p>
+      </article>
+    </div>
+  </div>
+</section>

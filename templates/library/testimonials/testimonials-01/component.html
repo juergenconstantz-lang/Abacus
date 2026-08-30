@@ -1,0 +1,398 @@
+<section class="offer-tst" aria-label="Testimonials">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-tst{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:120px;
+      padding:80px 40px;
+      isolation:isolate;
+    }
+    .offer-tst *{ box-sizing:border-box; }
+
+    /* Ambient glow (subtle, matches the dark warm canvas) */
+    .offer-tst__glow{
+      position:absolute;
+      pointer-events:none;
+      z-index:0;
+      filter:blur(140px);
+      left:15%; right:15%; top:-80px; height:360px;
+      background:radial-gradient(60% 100% at 50% 0%, rgba(224,255,98,.10), color-mix(in srgb, var(--color-brand) 6%, transparent) 60%, transparent 100%);
+    }
+    .offer-tst > *:not(.offer-tst__glow){ position:relative; z-index:1; }
+
+    .offer-tst__inner{
+      width:100%;
+      max-width:1360px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:120px;
+    }
+
+    .offer-tst__title{
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:48px;
+      line-height:64px;
+      color:var(--color-fg);
+      text-align:center;
+      margin:0;
+      max-width:100%;
+    }
+
+    /* ---- Marquee viewport ---- */
+    .offer-tst__viewport{
+      position:relative;
+      width:100%;
+      overflow:hidden;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+      mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+    }
+    .offer-tst__track{
+      display:flex;
+      gap:72px;
+      width:max-content;
+      align-items:stretch;
+      will-change:transform;
+      animation:offer-tst-marquee 48s linear infinite;
+    }
+    .offer-tst__viewport:hover .offer-tst__track{ animation-play-state:paused; }
+    @keyframes offer-tst-marquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+    /* ---- Card ---- */
+    .offer-tst__card{
+      flex:0 0 auto;
+      width:352px;
+      display:flex;
+      flex-direction:column;
+      gap:80px;
+      transition:transform .3s cubic-bezier(.2,.7,.2,1);
+    }
+    .offer-tst__card:hover{ transform:translateY(-6px); }
+    .offer-tst__body{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:24px;
+    }
+    .offer-tst__quote{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:24px;
+      line-height:32px;
+      color:var(--color-fg);
+      text-align:center;
+      margin:0;
+      width:100%;
+    }
+    .offer-tst__quote p{ margin:0; }
+    .offer-tst__quote p + p{ margin-top:24px; }
+
+    .offer-tst__person{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:24px;
+    }
+    .offer-tst__ident{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:24px;
+    }
+    .offer-tst__avatar{
+      width:56px;
+      height:56px;
+      border-radius:50%;
+      object-fit:cover;
+      display:block;
+    }
+    .offer-tst__meta{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:4px;
+      text-align:center;
+    }
+    .offer-tst__name{
+      display:flex;
+      gap:4px;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:17px;
+      line-height:1;
+      color:var(--color-fg);
+    }
+    .offer-tst__role{
+      font-family:var(--font-sans);
+      font-weight:400;
+      font-size:17px;
+      line-height:1;
+      color:var(--color-fg-2);
+      text-shadow:0 4px 4px rgba(0,0,0,.25);
+    }
+    .offer-tst__stars{
+      display:flex;
+      gap:20px;
+      align-items:center;
+    }
+    .offer-tst__stars svg{ width:24px; height:24px; display:block; }
+    .offer-tst__sep{
+      height:1px;
+      width:100%;
+      background:#5D4343;
+      border:0;
+      margin:0;
+    }
+
+    /* ---- Arrows ---- */
+    .offer-tst__arrows{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:center;
+    }
+    .offer-tst__arrow{
+      width:44px;
+      height:44px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:none;
+      background:none;
+      cursor:pointer;
+      color:var(--color-fg);
+      border-radius:100px;
+      transition:color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .offer-tst__arrow svg{ width:24px; height:24px; }
+    .offer-tst__arrow:hover{ color:#E0FF62; background:rgba(236,236,236,.06); transform:translateY(-1px); }
+
+    /* ---- Entrance reveal (once, staggered) ---- */
+    @keyframes offer-tst-rise{
+      from{ opacity:0; transform:translateY(28px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .offer-tst__title{ animation:offer-tst-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .offer-tst__viewport{ animation:offer-tst-rise .8s cubic-bezier(.2,.7,.2,1) .12s both; }
+    .offer-tst__arrows{ animation:offer-tst-rise .8s cubic-bezier(.2,.7,.2,1) .24s both; }
+
+    /* ---- Accessibility ---- */
+    @media (prefers-reduced-motion:reduce){
+      .offer-tst__track{ animation:none !important; }
+      .offer-tst__title,.offer-tst__viewport,.offer-tst__arrows{ animation:none !important; }
+      .offer-tst__card,.offer-tst__arrow{ transition:none; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .offer-tst{ gap:72px; padding:64px 20px; }
+      .offer-tst__inner{ gap:72px; }
+      .offer-tst__title{ font-size:36px; line-height:44px; }
+      .offer-tst__track{ gap:48px; }
+      .offer-tst__card{ gap:56px; }
+    }
+    @media (max-width:560px){
+      .offer-tst{ gap:48px; padding:48px 16px; }
+      .offer-tst__inner{ gap:48px; }
+      .offer-tst__title{ font-size:28px; line-height:36px; }
+      .offer-tst__track{ gap:32px; }
+      .offer-tst__card{ width:280px; gap:40px; }
+      .offer-tst__quote{ font-size:20px; line-height:28px; }
+    }
+  </style>
+
+  <div class="offer-tst__glow" aria-hidden="true"></div>
+
+  <div class="offer-tst__inner">
+    <h2 class="offer-tst__title">What clients say about us</h2>
+
+    <div class="offer-tst__viewport">
+      <div class="offer-tst__track">
+        <!-- Set 1 -->
+        <article class="offer-tst__card">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Collaborating with DIVADSGN was an absolute delight!</p>
+              <p>Their team&rsquo;s boundless creativity and meticulousness went above and beyond our wildest expectations.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="images/avatar-jason.jpg" alt="Jason Dom" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Jason</span><span>Dom</span></div>
+                  <div class="offer-tst__role">Startup Founder</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars" role="img" aria-label="Rated 5 out of 5 stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+
+        <!-- Card 2 -->
+        <article class="offer-tst__card">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Absolutely mind-blowing skills and absolute professionalism!</p>
+              <p>They absolutely skyrocketed our project with their groundbreaking ideas and impeccable implementation.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="images/avatar-michella.jpg" alt="Michella Carter" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Michella</span><span>Carter</span></div>
+                  <div class="offer-tst__role">Startup Founder</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars" role="img" aria-label="Rated 5 out of 5 stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+
+        <!-- Card 3 -->
+        <article class="offer-tst__card">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Kudos to the design agency for their outstanding work!</p>
+              <p>Their dedication to excellence and innovation was evident from the very first brainstorming session to the final masterpiece.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="images/avatar-rob.jpg" alt="Rob Jackson" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Rob</span><span>Jackson</span></div>
+                  <div class="offer-tst__role">Entrepreneurs</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars" role="img" aria-label="Rated 5 out of 5 stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+
+        <!-- Set 2 (duplicate for seamless marquee loop) -->
+        <article class="offer-tst__card" aria-hidden="true">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Collaborating with DIVADSGN was an absolute delight!</p>
+              <p>Their team&rsquo;s boundless creativity and meticulousness went above and beyond our wildest expectations.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="images/avatar-jason.jpg" alt="" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Jason</span><span>Dom</span></div>
+                  <div class="offer-tst__role">Startup Founder</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+
+        <article class="offer-tst__card" aria-hidden="true">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Absolutely mind-blowing skills and absolute professionalism!</p>
+              <p>They absolutely skyrocketed our project with their groundbreaking ideas and impeccable implementation.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="images/avatar-michella.jpg" alt="" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Michella</span><span>Carter</span></div>
+                  <div class="offer-tst__role">Startup Founder</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+
+        <article class="offer-tst__card" aria-hidden="true">
+          <div class="offer-tst__body">
+            <blockquote class="offer-tst__quote">
+              <p>Kudos to the design agency for their outstanding work!</p>
+              <p>Their dedication to excellence and innovation was evident from the very first brainstorming session to the final masterpiece.</p>
+            </blockquote>
+            <div class="offer-tst__person">
+              <div class="offer-tst__ident">
+                <img class="offer-tst__avatar" src="images/avatar-rob.jpg" alt="" width="56" height="56">
+                <div class="offer-tst__meta">
+                  <div class="offer-tst__name"><span>Rob</span><span>Jackson</span></div>
+                  <div class="offer-tst__role">Entrepreneurs</div>
+                </div>
+              </div>
+              <div class="offer-tst__stars">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.0818 3.1277C11.4292 2.32265 12.5708 2.32265 12.9182 3.1277L15.0982 8.17958C15.2453 8.52047 15.5691 8.75179 15.9393 8.7804L21.53 9.21239C22.4269 9.2817 22.7833 10.4078 22.0896 10.9806L17.8852 14.4518C17.5886 14.6967 17.4588 15.0899 17.5512 15.4632L18.8451 20.6915C19.0579 21.5513 18.1304 22.2429 17.3671 21.7935L12.5073 18.9326C12.1942 18.7482 11.8058 18.7482 11.4927 18.9326L6.63294 21.7935C5.86964 22.2429 4.94211 21.5513 5.1549 20.6915L6.44884 15.4632C6.54123 15.0899 6.41136 14.6967 6.1148 14.4518L1.91041 10.9806C1.21666 10.4078 1.57306 9.2817 2.47005 9.21239L8.0607 8.7804C8.43086 8.75179 8.75471 8.52047 8.90182 8.17958L11.0818 3.1277Z" fill="#E0FF62"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr class="offer-tst__sep">
+        </article>
+      </div>
+    </div>
+
+    <div class="offer-tst__arrows">
+      <button type="button" class="offer-tst__arrow" aria-label="Previous testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <button type="button" class="offer-tst__arrow" aria-label="Next testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>

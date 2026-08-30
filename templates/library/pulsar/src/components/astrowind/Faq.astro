@@ -1,0 +1,45 @@
+---
+// Source design: AstroWind "FAQs" (MIT) — two-column Q/A list under a headline.
+// Tokenized to the shared contract. Placeholder content; builder fills it.
+import Container from '../Container.astro';
+
+const faqs = [
+  { q: 'Do I need to write SQL?', a: 'No. Ask in plain English — Vega writes the query, runs it, and explains the result.' },
+  { q: 'Where does my data live?', a: 'In your own cloud. Vega connects read-only; nothing leaves your warehouse.' },
+  { q: 'How long does setup take?', a: 'Minutes. Connect a source, and the model builds itself from your events.' },
+  { q: 'Is it secure?', a: 'SOC 2 Type II, SSO/SAML, and row-level access controls out of the box.' },
+  { q: 'Can my whole team use it?', a: 'Yes — unlimited seats on paid plans. Findings are shareable links with comments.' },
+  { q: 'What if I outgrow a plan?', a: 'Upgrade any time; usage-based Scale pricing kicks in with volume discounts.' },
+];
+---
+
+<section id="faq" class="scroll-mt-20">
+  <Container class="py-20 sm:py-28">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-mono text-[13px] uppercase tracking-widest text-fg-3">FAQ</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+        Questions, answered
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-fg-2">
+        Everything teams ask before switching their analytics to Vega.
+      </p>
+    </div>
+
+    <dl class="mx-auto mt-14 grid max-w-4xl gap-x-10 gap-y-8 sm:grid-cols-2">
+      {
+        faqs.map((f) => (
+          <div class="border-t border-line pt-5">
+            <dt class="flex items-start gap-2.5 text-[15px] font-semibold text-fg">
+              <svg class="mt-0.5 h-4 w-4 flex-none text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" />
+                <path d="M8 11v-.01M6.4 6.2a1.6 1.6 0 1 1 2.3 1.7c-.5.3-.7.6-.7 1.1" />
+              </svg>
+              {f.q}
+            </dt>
+            <dd class="mt-2 pl-6.5 text-sm leading-relaxed text-fg-2">{f.a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Container>
+</section>

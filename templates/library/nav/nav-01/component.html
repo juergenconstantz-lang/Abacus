@@ -1,0 +1,175 @@
+<header class="offer-nav" data-offer-nav aria-label="Site header">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .offer-nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(30,20,20,.72);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--color-line);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      animation:offer-nav-drop .6s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .offer-nav *{ box-sizing:border-box; }
+    .offer-nav__inner{
+      max-width:1360px;
+      margin:0 auto;
+      padding:16px 40px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    /* Brand */
+    .offer-nav__brand{ display:inline-flex; align-items:center; flex:0 0 auto; }
+    .offer-nav__logo{ height:26px; width:auto; display:block; }
+
+    /* Links */
+    .offer-nav__links{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+    .offer-nav__links a{
+      font-weight:700;
+      font-size:17px;
+      line-height:1;
+      color:var(--color-fg);
+      text-decoration:none;
+      padding:10px 16px;
+      border-radius:100px;
+      white-space:nowrap;
+      transition:color .15s ease, background .15s ease;
+    }
+    .offer-nav__links a:hover{ color:var(--color-brand-bright); background:rgba(236,236,236,.06); }
+
+    /* CTA */
+    .offer-nav__cta{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:16px;
+      line-height:1;
+      color:var(--color-fg);
+      padding:12px 22px;
+      border:none;
+      cursor:pointer;
+      border-radius:100px;
+      background:linear-gradient(-79deg, var(--color-brand) 5%, color-mix(in srgb, var(--color-brand) 58%, transparent) 103%);
+      box-shadow:0 2px 4px rgba(0,0,0,.25);
+      white-space:nowrap;
+      flex:0 0 auto;
+      transition:filter .15s ease, transform .15s ease;
+    }
+    .offer-nav__cta:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+
+    /* Burger (mobile only) */
+    .offer-nav__burger{
+      display:none;
+      width:44px; height:44px;
+      margin:-8px -8px -8px 0;
+      align-items:center; justify-content:center;
+      background:none; border:none; cursor:pointer; color:var(--color-fg);
+      border-radius:12px;
+    }
+    .offer-nav__burger svg{ width:24px; height:24px; }
+    .offer-nav__burger .offer-nav__x{ display:none; }
+    .offer-nav[data-open] .offer-nav__burger .offer-nav__bars{ display:none; }
+    .offer-nav[data-open] .offer-nav__burger .offer-nav__x{ display:block; }
+
+    /* Mobile drop panel */
+    .offer-nav__panel{
+      display:none;
+      border-top:1px solid var(--color-line);
+      background:rgba(30,20,20,.96);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      padding:12px 20px 20px;
+    }
+    .offer-nav[data-open] .offer-nav__panel{ display:block; animation:offer-nav-drop .3s ease both; }
+    .offer-nav__panel ul{ list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; }
+    .offer-nav__panel a{
+      display:flex; align-items:center; min-height:48px;
+      padding:0 12px; border-radius:12px;
+      font-weight:700; font-size:18px; color:var(--color-fg); text-decoration:none;
+      transition:background .15s ease;
+    }
+    .offer-nav__panel a:hover{ background:rgba(236,236,236,.06); }
+    .offer-nav__panel .offer-nav__cta{ width:100%; margin-top:4px; padding:16px; font-size:18px; }
+
+    @keyframes offer-nav-drop{ from{ opacity:0; transform:translateY(-12px); } to{ opacity:1; transform:translateY(0); } }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .offer-nav__inner{ padding:14px 20px; }
+      .offer-nav__links--desktop{ display:none; }
+      .offer-nav__inner .offer-nav__cta{ display:none; }
+      .offer-nav__burger{ display:inline-flex; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .offer-nav, .offer-nav[data-open] .offer-nav__panel{ animation:none; }
+      .offer-nav__cta{ transition:filter .15s ease; }
+    }
+  </style>
+
+  <div class="offer-nav__inner">
+    <a class="offer-nav__brand" href="#top" aria-label="DIVA DSGN home">
+      <img class="offer-nav__logo" src="images/logo.svg" alt="DIVA DSGN" width="163" height="26">
+    </a>
+
+    <nav class="offer-nav__links--desktop" aria-label="Primary">
+      <ul class="offer-nav__links">
+        <li><a href="#works">Works</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="offer-nav__cta">Book 15-min call</button>
+
+    <button type="button" class="offer-nav__burger" data-offer-nav-toggle
+            aria-expanded="false" aria-controls="offer-nav-panel" aria-label="Open menu">
+      <svg class="offer-nav__bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="offer-nav__x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="offer-nav__panel" id="offer-nav-panel">
+    <ul>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <button type="button" class="offer-nav__cta">Book 15-min call</button>
+  </div>
+
+  <script>
+    (function(){
+      var root = document.currentScript.closest('[data-offer-nav]');
+      if(!root) return;
+      var btn = root.querySelector('[data-offer-nav-toggle]');
+      var open = false;
+      function set(v){ open=v; root.toggleAttribute('data-open', v); btn.setAttribute('aria-expanded', String(v)); btn.setAttribute('aria-label', v?'Close menu':'Open menu'); }
+      btn.addEventListener('click', function(){ set(!open); });
+      root.querySelector('.offer-nav__panel').addEventListener('click', function(e){ if(e.target.closest('a,button')) set(false); });
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape' && open) set(false); });
+    })();
+  </script>
+</header>

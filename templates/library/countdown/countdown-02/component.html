@@ -1,0 +1,204 @@
+<section class="cd2" data-cd2 aria-label="Enrollment closing countdown">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+    .cd2 *{ box-sizing:border-box; }
+    .cd2{
+      position:relative;
+      overflow:hidden;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:64px 40px;
+      isolation:isolate;
+    }
+    /* sweeping brand glow across the band */
+    .cd2__glow{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(60% 120% at 12% 50%, color-mix(in srgb, var(--color-brand) 22%, transparent), transparent 60%),
+        radial-gradient(50% 120% at 92% 50%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 62%);
+      pointer-events:none; z-index:0;
+      animation:cd2-drift 7s ease-in-out infinite alternate;
+    }
+    .cd2 > *:not(.cd2__glow){ position:relative; z-index:1; }
+
+    /* the band/panel */
+    .cd2__band{
+      max-width:1180px; margin:0 auto;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      gap:36px 48px;
+      padding:36px 40px;
+      background:linear-gradient(120deg, var(--color-panel-2), var(--color-panel));
+      border:1px solid var(--color-line-2);
+      border-radius:28px;
+      box-shadow:0 30px 70px rgba(0,0,0,.42);
+    }
+
+    /* left copy */
+    .cd2__copy{ flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:12px; }
+    .cd2__pill{
+      display:inline-flex; align-items:center; gap:7px; align-self:flex-start;
+      font-weight:700; font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--color-brand-bright);
+      border:1px solid var(--color-line-2); border-radius:100px; padding:6px 13px;
+      background:color-mix(in srgb, var(--color-brand) 10%, transparent);
+    }
+    .cd2__pill svg{ width:14px; height:14px; flex:0 0 auto; }
+    .cd2__pill i{ width:7px; height:7px; border-radius:50%; background:var(--color-brand); animation:cd2-blink 1.4s steps(1) infinite; }
+    .cd2__title{
+      font-family:var(--font-display); font-weight:800; font-size:34px; line-height:1.08;
+      letter-spacing:-.01em; margin:0; color:var(--color-fg);
+    }
+    .cd2__title em{ color:var(--color-brand); font-style:normal; }
+    .cd2__sub{ margin:0; font-size:15px; line-height:1.4; color:var(--color-fg-2); max-width:42ch; }
+
+    /* right: timer + cta */
+    .cd2__right{ flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:22px; align-items:flex-start; }
+    .cd2__timer{ display:flex; flex-wrap:wrap; gap:12px; width:100%; }
+    .cd2__cell{
+      flex:1 1 0; min-width:74px;
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      padding:18px 12px;
+      background:color-mix(in srgb, var(--color-ink-2) 78%, transparent);
+      border:1px solid var(--color-line);
+      border-radius:16px;
+      transition:border-color .25s ease, transform .25s ease;
+    }
+    .cd2__cell:hover{ border-color:var(--color-line-2); transform:translateY(-3px); }
+    .cd2__num{
+      font-family:var(--font-display); font-weight:800; font-size:44px; line-height:1;
+      font-variant-numeric:tabular-nums; letter-spacing:-.02em;
+      color:var(--color-fg); display:inline-block; will-change:transform;
+    }
+    .cd2__cell--sec .cd2__num{ color:var(--color-brand); }
+    .cd2__num.tick{ animation:cd2-flip .4s cubic-bezier(.2,.7,.2,1); }
+    .cd2__unit{
+      font-weight:700; font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--color-fg-3);
+    }
+
+    .cd2__cta.btn-filled{
+      font-family:var(--font-sans); font-weight:700; font-size:17px; color:var(--color-fg);
+      padding:15px 30px; border:none; cursor:pointer; border-radius:100px;
+      display:inline-flex; align-items:center; gap:10px; white-space:nowrap;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      box-shadow:0 14px 34px color-mix(in srgb, var(--color-brand) 38%, transparent);
+      transition:filter .15s ease, transform .15s ease;
+    }
+    .cd2__cta.btn-filled svg{ width:18px; height:18px; }
+    .cd2__cta.btn-filled:hover{ filter:brightness(1.08); transform:translateY(-2px); }
+    .cd2__cta.btn-filled:focus-visible{ outline:2px solid var(--color-accent-bright); outline-offset:3px; }
+
+    /* entrance reveal (ends visible) */
+    @keyframes cd2-rise{ from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+    @keyframes cd2-flip{ 0%{transform:translateY(-7px) scale(1.14); opacity:.5;} 100%{transform:translateY(0) scale(1); opacity:1;} }
+    @keyframes cd2-pulse{ 0%,100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--color-brand) 40%, transparent);} 50%{box-shadow:0 0 0 6px color-mix(in srgb, var(--color-brand) 0%, transparent);} }
+    @keyframes cd2-blink{ 0%,60%{opacity:1;} 61%,100%{opacity:.25;} }
+    @keyframes cd2-drift{ from{transform:translateX(-3%);} to{transform:translateX(3%);} }
+    .cd2__band{ animation:cd2-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .cd2__copy > *{ animation:cd2-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .cd2__pill{ animation-delay:.08s; }
+    .cd2__title{ animation-delay:.14s; }
+    .cd2__sub{ animation-delay:.20s; }
+    .cd2__cell{ animation:cd2-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .cd2__cell:nth-child(1){ animation-delay:.22s; }
+    .cd2__cell:nth-child(2){ animation-delay:.28s; }
+    .cd2__cell:nth-child(3){ animation-delay:.34s; }
+    .cd2__cell:nth-child(4){ animation-delay:.40s; }
+    .cd2__cta{ animation:cd2-rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay:.46s; }
+    /* subtle urgency pulse on the seconds cell (box-shadow only, runs alongside entrance) */
+    .cd2__timer .cd2__cell--sec{ animation:cd2-rise .6s cubic-bezier(.2,.7,.2,1) both, cd2-pulse 1.6s ease-in-out .6s infinite; animation-delay:.4s, .6s; }
+
+    /* responsive */
+    @media (max-width:900px){
+      .cd2{ padding:56px 24px; }
+      .cd2__band{ padding:30px 26px; gap:28px; }
+      .cd2__title{ font-size:29px; }
+      .cd2__num{ font-size:38px; }
+    }
+    @media (max-width:560px){
+      .cd2{ padding:44px 16px; }
+      .cd2__band{ padding:24px 18px; border-radius:22px; }
+      .cd2__right{ flex-basis:100%; }
+      .cd2__cta.btn-filled{ width:100%; justify-content:center; }
+      .cd2__num{ font-size:32px; }
+      .cd2__cell{ min-width:62px; padding:14px 8px; }
+    }
+    @media (max-width:390px){
+      .cd2__title{ font-size:25px; }
+      .cd2__timer{ gap:8px; }
+      .cd2__num{ font-size:28px; }
+      .cd2__unit{ font-size:10px; letter-spacing:.10em; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .cd2__glow{ animation:none; }
+      .cd2__band,.cd2__copy > *,.cd2__cell,.cd2__cta{ animation:none !important; }
+      .cd2__timer .cd2__cell--sec,.cd2__pill i{ animation:none !important; }
+      .cd2__num.tick{ animation:none !important; }
+      .cd2__cell,.cd2__cta{ transition:none !important; }
+    }
+  </style>
+
+  <div class="cd2__glow" aria-hidden="true"></div>
+
+  <div class="cd2__band">
+    <div class="cd2__copy">
+      <span class="cd2__pill">
+        <i aria-hidden="true"></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Doors closing
+      </span>
+      <h2 class="cd2__title">Enrollment closes in&mdash;<em>secure your seat</em></h2>
+      <p class="cd2__sub">Once the timer hits zero, the cohort locks and the founding&ndash;price bonuses disappear for good.</p>
+    </div>
+
+    <div class="cd2__right">
+      <div class="cd2__timer" role="timer" aria-live="polite" aria-label="Time remaining until enrollment closes">
+        <div class="cd2__cell"><span class="cd2__num" data-cd="d">02</span><span class="cd2__unit">Days</span></div>
+        <div class="cd2__cell"><span class="cd2__num" data-cd="h">11</span><span class="cd2__unit">Hours</span></div>
+        <div class="cd2__cell"><span class="cd2__num" data-cd="m">45</span><span class="cd2__unit">Minutes</span></div>
+        <div class="cd2__cell cd2__cell--sec"><span class="cd2__num" data-cd="s">30</span><span class="cd2__unit">Seconds</span></div>
+      </div>
+      <button type="button" class="cd2__cta btn-filled">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Claim your spot
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var root = document.currentScript.closest('[data-cd2]');
+      if(!root) return;
+      var attr = root.getAttribute('data-deadline');
+      var target = attr ? new Date(attr).getTime() : (new Date().getTime() + 3*24*60*60*1000);
+      var els = {
+        d: root.querySelector('[data-cd="d"]'), h: root.querySelector('[data-cd="h"]'),
+        m: root.querySelector('[data-cd="m"]'), s: root.querySelector('[data-cd="s"]')
+      };
+      function set(el, v){
+        var str = String(v).padStart(2,'0');
+        if(el && el.textContent !== str){
+          el.textContent = str;
+          el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+        }
+      }
+      function tick(){
+        var t = Math.max(0, target - new Date().getTime());
+        set(els.d, Math.floor(t/86400000));
+        set(els.h, Math.floor(t/3600000) % 24);
+        set(els.m, Math.floor(t/60000) % 60);
+        set(els.s, Math.floor(t/1000) % 60);
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</section>

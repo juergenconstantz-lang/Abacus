@@ -1,0 +1,254 @@
+<section class="cta3" aria-label="Start building today">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .cta3{
+      position:relative;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .cta3 *{ box-sizing:border-box; }
+
+    .cta3__inner{
+      position:relative;
+      z-index:1;
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    /* ---- The bold brand panel ---- */
+    .cta3__panel{
+      position:relative;
+      overflow:hidden;
+      border-radius:calc(var(--radius) * 2);
+      padding:88px 56px;
+      background:linear-gradient(135deg, var(--color-brand), var(--color-brand-bright));
+      box-shadow:0 40px 90px color-mix(in srgb, var(--color-brand) 30%, transparent),
+                 0 2px 0 color-mix(in srgb, #ffffff 22%, transparent) inset;
+      isolation:isolate;
+    }
+    /* radial glow bloom, top-center */
+    .cta3__panel::before{
+      content:"";
+      position:absolute;
+      top:-40%; left:50%;
+      width:120%; height:120%;
+      transform:translateX(-50%);
+      background:radial-gradient(closest-side, color-mix(in srgb, #ffffff 34%, transparent), transparent 70%);
+      pointer-events:none;
+      z-index:0;
+    }
+    /* faint dot-grid pattern overlay, fading toward the bottom */
+    .cta3__panel::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:radial-gradient(color-mix(in srgb, var(--color-ink) 26%, transparent) 1.1px, transparent 1.1px);
+      background-size:26px 26px;
+      background-position:center;
+      -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.55), transparent 80%);
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.55), transparent 80%);
+      pointer-events:none;
+      z-index:0;
+      opacity:.6;
+    }
+
+    .cta3__content{
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:24px;
+      max-width:760px;
+      margin:0 auto;
+    }
+
+    /* eyebrow pill */
+    .cta3__eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 15px;
+      border-radius:100px;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:13px;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      color:var(--color-ink);
+      background:color-mix(in srgb, #ffffff 42%, transparent);
+      border:1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+    }
+    .cta3__eyebrow svg{ width:14px; height:14px; display:block; stroke:currentColor; stroke-width:2; }
+
+    /* display headline */
+    .cta3__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:clamp(40px, 5.6vw, 64px);
+      line-height:1.04;
+      letter-spacing:-1.4px;
+      color:var(--color-ink);
+      text-wrap:balance;
+    }
+
+    /* supporting copy */
+    .cta3__sub{
+      margin:0;
+      font-family:var(--font-sans);
+      font-weight:500;
+      font-size:clamp(17px, 1.6vw, 20px);
+      line-height:1.5;
+      color:color-mix(in srgb, var(--color-ink) 82%, transparent);
+      max-width:560px;
+    }
+
+    /* button row */
+    .cta3__actions{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:14px;
+      margin-top:8px;
+    }
+    .cta3__btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      padding:15px 28px;
+      border-radius:100px;
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:16px;
+      line-height:1.2;
+      letter-spacing:.1px;
+      cursor:pointer;
+      text-decoration:none;
+      white-space:nowrap;
+      transition:transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .18s ease, background .18s ease, filter .18s ease;
+    }
+    .cta3__btn svg{ width:17px; height:17px; display:block; stroke:currentColor; stroke-width:2; }
+
+    /* primary &mdash; surface-coloured filled button (targets builder contrast rule) */
+    .cta3__btn.cta3__btn-filled{
+      color:var(--color-ink);
+      background:var(--color-fg);
+      border:1px solid transparent;
+      box-shadow:0 14px 30px color-mix(in srgb, var(--color-ink) 24%, transparent), 0 1px 0 rgba(255,255,255,.6) inset;
+    }
+    .cta3__btn.cta3__btn-filled:hover{
+      transform:translateY(-2px);
+      filter:brightness(1.04);
+      box-shadow:0 20px 40px color-mix(in srgb, var(--color-ink) 32%, transparent), 0 1px 0 rgba(255,255,255,.6) inset;
+    }
+    .cta3__btn.cta3__btn-filled:active{ transform:translateY(0); }
+
+    /* secondary &mdash; ghost / outline on the brand panel */
+    .cta3__btn--ghost{
+      color:var(--color-ink);
+      background:color-mix(in srgb, #ffffff 14%, transparent);
+      border:1px solid color-mix(in srgb, var(--color-ink) 30%, transparent);
+    }
+    .cta3__btn--ghost:hover{
+      transform:translateY(-2px);
+      background:color-mix(in srgb, #ffffff 26%, transparent);
+      border-color:color-mix(in srgb, var(--color-ink) 46%, transparent);
+    }
+    .cta3__btn--ghost:active{ transform:translateY(0); }
+
+    .cta3__btn:focus-visible{ outline:2px solid var(--color-ink); outline-offset:3px; }
+
+    /* reassurance line */
+    .cta3__note{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      margin-top:6px;
+      font-family:var(--font-sans);
+      font-weight:500;
+      font-size:14px;
+      letter-spacing:.2px;
+      color:color-mix(in srgb, var(--color-ink) 72%, transparent);
+    }
+    .cta3__note svg{
+      width:16px; height:16px; display:block; flex:0 0 auto;
+      stroke:currentColor; stroke-width:2.2;
+    }
+
+    /* ---- Entrance reveal (on-load, staggered, ends visible) ---- */
+    @keyframes cta3-rise{
+      from{ opacity:0; transform:translateY(26px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes cta3-pop{
+      from{ opacity:0; transform:scale(.96); }
+      to{ opacity:1; transform:scale(1); }
+    }
+    .cta3__panel{ animation:cta3-pop .8s cubic-bezier(.2,.7,.2,1) both; }
+    .cta3__eyebrow{ animation:cta3-rise .6s cubic-bezier(.2,.7,.2,1) .12s both; }
+    .cta3__title{ animation:cta3-rise .7s cubic-bezier(.2,.7,.2,1) .2s both; }
+    .cta3__sub{ animation:cta3-rise .7s cubic-bezier(.2,.7,.2,1) .3s both; }
+    .cta3__actions{ animation:cta3-rise .7s cubic-bezier(.2,.7,.2,1) .4s both; }
+    .cta3__note{ animation:cta3-rise .7s cubic-bezier(.2,.7,.2,1) .5s both; }
+
+    @media (prefers-reduced-motion:reduce){
+      .cta3__panel,.cta3__eyebrow,.cta3__title,.cta3__sub,.cta3__actions,.cta3__note{ animation:none !important; }
+      .cta3__btn{ transition:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .cta3{ padding:72px 24px; }
+      .cta3__panel{ padding:72px 40px; border-radius:calc(var(--radius) * 1.75); }
+    }
+    @media (max-width:640px){
+      .cta3{ padding:56px 16px; }
+      .cta3__panel{ padding:52px 24px; border-radius:calc(var(--radius) * 1.5); }
+      .cta3__content{ gap:20px; }
+      .cta3__title{ letter-spacing:-.8px; }
+      .cta3__actions{ flex-direction:column; align-self:stretch; }
+      .cta3__btn{ width:100%; }
+    }
+  </style>
+
+  <div class="cta3__inner">
+    <div class="cta3__panel">
+      <div class="cta3__content">
+        <span class="cta3__eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 7h6l-3 7"/><path d="M5 13h2M17 13h2"/></svg>
+          Get started
+        </span>
+        <h2 class="cta3__title">Ship your next idea in record time.</h2>
+        <p class="cta3__sub">Everything you need to design, build, and launch &mdash; in one place. Start free and scale the moment you are ready.</p>
+        <div class="cta3__actions">
+          <a class="cta3__btn cta3__btn-filled" href="#">
+            Start building
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="cta3__btn cta3__btn--ghost" href="#">Book a demo</a>
+        </div>
+        <span class="cta3__note">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          No credit card required
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,95 @@
+<section class="marq" aria-label="Highlights">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+    .marq{
+      background:var(--color-ink-2);
+      border-top:1px solid var(--color-line);
+      border-bottom:1px solid var(--color-line);
+      padding:26px 0;
+      overflow:hidden;
+      /* fade the ends so items melt in/out */
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+      mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+    }
+    .marq__track{
+      display:flex;
+      align-items:center;
+      gap:0;
+      width:max-content;
+      will-change:transform;
+      animation:marq-scroll 32s linear infinite;
+    }
+    /* pause on hover */
+    .marq:hover .marq__track{ animation-play-state:paused; }
+    @keyframes marq-scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+    .marq__item{
+      display:inline-flex;
+      align-items:center;
+      gap:28px;
+      padding:0 28px;
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:30px;
+      line-height:1;
+      letter-spacing:.2px;
+      color:var(--color-fg);
+      white-space:nowrap;
+    }
+    /* star/spark separator, tinted with the brand */
+    .marq__sep{
+      width:22px; height:22px; flex:0 0 auto;
+      color:var(--color-brand);
+    }
+    /* every 2nd phrase is outlined for rhythm */
+    .marq__item--outline{
+      color:transparent;
+      -webkit-text-stroke:1.4px var(--color-fg-2);
+    }
+
+    @media (max-width:600px){
+      .marq{ padding:18px 0; }
+      .marq__item{ font-size:22px; gap:20px; padding:0 20px; }
+      .marq__sep{ width:18px; height:18px; }
+    }
+    @media (prefers-reduced-motion:reduce){
+      .marq__track{ animation:none; transform:translateX(0); }
+    }
+  </style>
+
+  <div class="marq__track">
+    <!-- set A -->
+    <span class="marq__item">Blitzschnell startklar
+      <svg class="marq__sep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.9 8.1L23 11l-8.1 2.9L12 22l-2.9-8.1L1 11l8.1-2.9z"/></svg>
+    </span>
+    <span class="marq__item marq__item--outline">Ohne Vorkenntnisse
+      <svg class="marq__sep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.9 8.1L23 11l-8.1 2.9L12 22l-2.9-8.1L1 11l8.1-2.9z"/></svg>
+    </span>
+    <span class="marq__item">100% automatisiert
+      <svg class="marq__sep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.9 8.1L23 11l-8.1 2.9L12 22l-2.9-8.1L1 11l8.1-2.9z"/></svg>
+    </span>
+    <span class="marq__item marq__item--outline">Kein eigenes Produkt
+      <svg class="marq__sep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.9 8.1L23 11l-8.1 2.9L12 22l-2.9-8.1L1 11l8.1-2.9z"/></svg>
+    </span>
+    <!-- set B (duplicate for a seamless loop) -->
+    <span class="marq__item" aria-hidden="true">Blitzschnell startklar
+      <svg class="marq__sep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.9 8.1L23 11l-8.1 2.9L12 22l-2.9-8.1L1 11l8.1-2.9z"/></svg>
+    </span>
+    <span class="marq__item marq__item--outline" aria-hidden="true">Ohne Vorkenntnisse
+      <svg class="marq__sep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.9 8.1L23 11l-8.1 2.9L12 22l-2.9-8.1L1 11l8.1-2.9z"/></svg>
+    </span>
+    <span class="marq__item" aria-hidden="true">100% automatisiert
+      <svg class="marq__sep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.9 8.1L23 11l-8.1 2.9L12 22l-2.9-8.1L1 11l8.1-2.9z"/></svg>
+    </span>
+    <span class="marq__item marq__item--outline" aria-hidden="true">Kein eigenes Produkt
+      <svg class="marq__sep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.9 8.1L23 11l-8.1 2.9L12 22l-2.9-8.1L1 11l8.1-2.9z"/></svg>
+    </span>
+  </div>
+</section>

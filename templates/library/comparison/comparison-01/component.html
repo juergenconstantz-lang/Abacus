@@ -1,0 +1,343 @@
+<section class="cmp" aria-label="The old way versus the Momentum way">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+
+    .cmp{
+      position:relative;
+      background:var(--color-ink);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      padding:96px 40px;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .cmp *{ box-sizing:border-box; }
+
+    /* ambient brand glow, weighted toward the winning column */
+    .cmp__glow{
+      position:absolute;
+      top:-140px; left:64%;
+      width:760px; height:520px;
+      transform:translateX(-50%);
+      background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 24%, transparent), transparent 72%);
+      filter:blur(96px);
+      pointer-events:none;
+      z-index:0;
+    }
+    .cmp__inner{
+      position:relative;
+      z-index:1;
+      max-width:1080px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:56px;
+    }
+
+    /* ---- Heading block ---- */
+    .cmp__head{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:16px;
+      max-width:720px;
+      margin:0 auto;
+    }
+    .cmp__eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 14px;
+      border:1px solid var(--color-line-2);
+      border-radius:100px;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--color-brand-bright);
+      background:color-mix(in srgb, var(--color-brand) 8%, transparent);
+    }
+    .cmp__eyebrow svg{ width:15px; height:15px; display:block; }
+    .cmp__title{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:44px;
+      line-height:1.1;
+      letter-spacing:-0.5px;
+      color:var(--color-fg);
+    }
+    .cmp__title em{
+      font-style:normal;
+      color:var(--color-brand);
+    }
+    .cmp__sub{
+      margin:0;
+      font-size:18px;
+      line-height:1.5;
+      letter-spacing:-0.17px;
+      color:var(--color-fg-2);
+    }
+
+    /* ---- The two-column comparison ---- */
+    .cmp__cards{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .cmp__card{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      border-radius:calc(var(--radius) * 1.25);
+      padding:32px;
+      background:var(--color-panel);
+      border:1px solid var(--color-line);
+    }
+    .cmp__card--old{
+      background:var(--color-ink-2);
+    }
+    .cmp__card--new{
+      background:linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 9%, var(--color-panel)) 0%, var(--color-panel) 60%);
+      border-color:color-mix(in srgb, var(--color-brand) 45%, transparent);
+      box-shadow:0 0 0 1px color-mix(in srgb, var(--color-brand) 22%, transparent),
+                 0 24px 60px color-mix(in srgb, var(--color-brand) 18%, transparent);
+    }
+
+    .cmp__card-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding-bottom:20px;
+      margin-bottom:8px;
+      border-bottom:1px solid var(--color-line);
+    }
+    .cmp__card--new .cmp__card-head{
+      border-bottom-color:color-mix(in srgb, var(--color-brand) 28%, transparent);
+    }
+    .cmp__card-label{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:20px;
+      line-height:1.25;
+      letter-spacing:-0.2px;
+      color:var(--color-fg-2);
+    }
+    .cmp__card--new .cmp__card-label{ color:var(--color-fg); }
+    .cmp__tag{
+      flex:0 0 auto;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      padding:5px 10px;
+      border-radius:100px;
+    }
+    .cmp__tag--old{
+      color:var(--color-fg-3);
+      border:1px solid var(--color-line-2);
+    }
+    .cmp__tag--new{
+      color:var(--color-ink);
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+    }
+
+    .cmp__rows{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+    }
+    .cmp__row{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-height:64px;
+      padding:8px 0;
+      border-bottom:1px solid var(--color-line);
+      font-size:16px;
+      line-height:1.4;
+      letter-spacing:-0.17px;
+    }
+    .cmp__row:last-child{ border-bottom:0; }
+    .cmp__card--old .cmp__row{ color:var(--color-fg-3); }
+    .cmp__card--new .cmp__row{ color:var(--color-fg); font-weight:500; }
+    .cmp__card--new .cmp__row{ border-bottom-color:color-mix(in srgb, var(--color-brand) 14%, transparent); }
+
+    .cmp__ic{
+      flex:0 0 auto;
+      width:24px;
+      height:24px;
+      display:block;
+    }
+    .cmp__ic--x{ color:var(--color-fg-3); }
+    .cmp__ic--check{ color:var(--color-brand-bright); }
+
+    /* ---- Closing line ---- */
+    .cmp__foot{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:6px;
+    }
+    .cmp__foot-line{
+      margin:0;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-size:22px;
+      line-height:1.3;
+      letter-spacing:-0.3px;
+      color:var(--color-fg);
+    }
+    .cmp__foot-hint{
+      margin:0;
+      font-size:15px;
+      color:var(--color-fg-2);
+    }
+    .cmp__foot-hint b{ color:var(--color-brand-bright); font-weight:700; }
+
+    /* ---- Entrance reveal (on-load, staggered, ends visible) ---- */
+    @keyframes cmp-rise{
+      from{ opacity:0; transform:translateY(24px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    .cmp__head,
+    .cmp__card,
+    .cmp__foot{ animation:cmp-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .cmp__head{ animation-delay:.05s; }
+    .cmp__card--old{ animation-delay:.18s; }
+    .cmp__card--new{ animation-delay:.28s; }
+    .cmp__foot{ animation-delay:.4s; }
+
+    @media (prefers-reduced-motion:reduce){
+      .cmp__head,.cmp__card,.cmp__foot{ animation:none !important; }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){
+      .cmp{ padding:72px 24px; }
+      .cmp__inner{ gap:44px; }
+      .cmp__title{ font-size:36px; }
+      .cmp__sub{ font-size:17px; }
+      .cmp__card{ padding:26px; }
+      .cmp__cards{ gap:18px; }
+    }
+    @media (max-width:760px){
+      .cmp{ padding:56px 16px; }
+      .cmp__inner{ gap:36px; }
+      .cmp__title{ font-size:29px; letter-spacing:-0.3px; }
+      .cmp__sub{ font-size:16px; }
+      .cmp__cards{ grid-template-columns:1fr; gap:16px; }
+      /* the winning card leads on mobile */
+      .cmp__card--new{ order:-1; }
+      .cmp__card{ padding:24px; }
+      .cmp__row{ min-height:0; }
+      .cmp__foot-line{ font-size:19px; }
+    }
+    @media (max-width:390px){
+      .cmp__card{ padding:20px; }
+      .cmp__card-label{ font-size:18px; }
+    }
+  </style>
+
+  <div class="cmp__glow" aria-hidden="true"></div>
+
+  <div class="cmp__inner">
+    <header class="cmp__head">
+      <span class="cmp__eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18M16 3v18"/><path d="M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+        Old way vs. new way
+      </span>
+      <h2 class="cmp__title">The old way &mdash; and the <em>Momentum</em> way</h2>
+      <p class="cmp__sub">Same goal, two very different roads. Here&rsquo;s what changes the moment you stop winging it and follow the system.</p>
+    </header>
+
+    <div class="cmp__cards">
+      <!-- LEFT: the old way (muted, disfavored) -->
+      <div class="cmp__card cmp__card--old">
+        <div class="cmp__card-head">
+          <h3 class="cmp__card-label">Doing it alone</h3>
+          <span class="cmp__tag cmp__tag--old">Old way</span>
+        </div>
+        <ul class="cmp__rows">
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+            Guessing what to do next
+          </li>
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+            Drowning in 40 open tabs of free advice
+          </li>
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+            Starting over every few weeks
+          </li>
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+            No one to catch your mistakes
+          </li>
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+            Motivation that fades by week three
+          </li>
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+            Results measured in maybe-someday
+          </li>
+        </ul>
+      </div>
+
+      <!-- RIGHT: the new way (favored, brand-tinted, glow) -->
+      <div class="cmp__card cmp__card--new">
+        <div class="cmp__card-head">
+          <h3 class="cmp__card-label">With Momentum</h3>
+          <span class="cmp__tag cmp__tag--new">New way</span>
+        </div>
+        <ul class="cmp__rows">
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            A step-by-step roadmap
+          </li>
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            One vetted playbook, nothing to Google
+          </li>
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            Steady progress you can actually see
+          </li>
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            Expert feedback before you go wrong
+          </li>
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            A community that keeps you showing up
+          </li>
+          <li class="cmp__row">
+            <svg class="cmp__ic cmp__ic--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            Results measured in weeks, not wishes
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="cmp__foot">
+      <p class="cmp__foot-line">You already know which side you want to be on.</p>
+      <p class="cmp__foot-hint">Join Momentum today &mdash; <b>and stop doing it the hard way.</b></p>
+    </footer>
+  </div>
+</section>

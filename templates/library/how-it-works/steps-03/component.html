@@ -1,0 +1,115 @@
+<section class="stphow" aria-label="How it works">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700&display=swap');
+    :root{
+      --color-ink:#1E1414; --color-ink-2:#241919; --color-panel:#2A1D1D; --color-panel-2:#352626;
+      --color-line:rgb(236 236 236 / .10); --color-line-2:rgb(236 236 236 / .18);
+      --color-fg:#ECECEC; --color-fg-2:rgb(236 236 236 / .72); --color-fg-3:rgb(236 236 236 / .5);
+      --color-brand:#FF536B; --color-brand-bright:#FF6B80; --color-accent:#5581FF; --color-accent-bright:#7597FF;
+      --radius:1rem; --font-display:'Cabinet Grotesk',sans-serif; --font-sans:'Satoshi',system-ui,sans-serif;
+    }
+    .stphow{
+      position:relative; overflow:hidden; isolation:isolate;
+      background:var(--color-ink-2); color:var(--color-fg);
+      font-family:var(--font-sans); padding:110px 40px;
+    }
+    .stphow *{ box-sizing:border-box; }
+    .stphow__inner{ max-width:1180px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:24px; }
+
+    .stphow__eyebrow{
+      display:inline-flex; align-items:center; gap:.6em;
+      font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--color-brand-bright); background:color-mix(in srgb, var(--color-brand) 8%, transparent);
+      border:1px solid color-mix(in srgb, var(--color-brand) 22%, transparent);
+      border-radius:100px; padding:8px 16px;
+      animation:stphow-up .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .stphow__eyebrow i{ width:7px; height:7px; border-radius:50%; background:var(--color-brand); box-shadow:0 0 8px var(--color-brand); }
+    .stphow__title{
+      font-family:var(--font-display); font-weight:700;
+      font-size:clamp(30px,4vw,46px); line-height:1.12; letter-spacing:-.02em;
+      text-align:center; margin:0; max-width:820px;
+      animation:stphow-up .7s .08s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .stphow__title em{ font-style:normal; color:var(--color-fg-3); display:block; font-size:.6em; font-weight:500; margin-top:10px; }
+
+    .stphow__grid{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:34px; width:100%; margin-top:20px;
+    }
+    .stphow__step{ position:relative; animation:stphow-up .7s cubic-bezier(.2,.7,.2,1) both; }
+    .stphow__step:nth-child(1){ animation-delay:.16s }
+    .stphow__step:nth-child(2){ animation-delay:.26s }
+    .stphow__step:nth-child(3){ animation-delay:.36s }
+    .stphow__numwrap{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+    .stphow__num{
+      font-family:var(--font-display); font-size:54px; font-weight:800; line-height:1;
+      color:transparent; -webkit-text-stroke:1.5px color-mix(in srgb, var(--color-brand) 55%, transparent);
+      transition:color .25s ease;
+    }
+    .stphow__step:hover .stphow__num{ color:color-mix(in srgb, var(--color-brand) 30%, transparent); }
+    .stphow__dash{ flex:1; border-top:2px dashed var(--color-line-2); }
+    .stphow__step:last-child .stphow__dash{ display:none; }
+    .stphow__time{
+      display:inline-block; margin-bottom:14px;
+      background:color-mix(in srgb, var(--color-brand) 9%, transparent);
+      color:var(--color-brand-bright); border:1px solid color-mix(in srgb, var(--color-brand) 22%, transparent);
+      border-radius:100px; padding:5px 12px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    }
+    .stphow__step h3{ font-family:var(--font-display); font-size:20px; font-weight:700; margin:0 0 10px; }
+    .stphow__step p{ color:var(--color-fg-2); font-size:14.5px; line-height:1.6; margin:0; }
+
+    .stphow__cta{
+      display:inline-flex; align-items:center; gap:.6em; margin-top:18px;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      color:#fff; font-weight:700; font-size:16px; border-radius:100px; padding:15px 28px;
+      text-decoration:none; box-shadow:0 30px 50px rgb(0 0 0 / .35);
+      transition:transform .18s ease, filter .2s ease;
+      animation:stphow-up .7s .46s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .stphow__cta:hover{ transform:translateY(-2px); filter:brightness(1.06); }
+    .stphow__cta svg{ transition:transform .18s ease; }
+    .stphow__cta:hover svg{ transform:translateX(3px); }
+
+    @keyframes stphow-up{ from{ opacity:0; transform:translateY(18px);} to{ opacity:1; transform:translateY(0);} }
+
+    @media (max-width:1000px){
+      .stphow{ padding:80px 28px; }
+      .stphow__grid{ grid-template-columns:1fr; gap:30px; max-width:520px; }
+      .stphow__dash{ display:none; }
+    }
+    @media (max-width:600px){ .stphow{ padding:64px 18px; } }
+    @media (prefers-reduced-motion:reduce){
+      .stphow *, .stphow *::before, .stphow *::after{ animation:none !important; transition:none !important; }
+    }
+  </style>
+
+  <div class="stphow__inner">
+    <span class="stphow__eyebrow"><i></i>From idea to done</span>
+    <h2 class="stphow__title">Three steps. One afternoon.<em>no special skills needed</em></h2>
+
+    <div class="stphow__grid">
+      <div class="stphow__step">
+        <div class="stphow__numwrap"><span class="stphow__num">01</span><span class="stphow__dash" aria-hidden="true"></span></div>
+        <span class="stphow__time">≈ 5 minutes</span>
+        <h3>Pick your direction</h3>
+        <p>Type what you want — or let the system suggest options that actually work. Built-in research validates the choice before any work begins.</p>
+      </div>
+      <div class="stphow__step">
+        <div class="stphow__numwrap"><span class="stphow__num">02</span><span class="stphow__dash" aria-hidden="true"></span></div>
+        <span class="stphow__time">Hands-off — runs on its own</span>
+        <h3>Let the machine build</h3>
+        <p>Plan, drafts, refinement, quality checks, assembly, export. The whole pipeline runs on its own — you just watch the progress bars fill.</p>
+      </div>
+      <div class="stphow__step">
+        <div class="stphow__numwrap"><span class="stphow__num">03</span></div>
+        <span class="stphow__time">Minutes</span>
+        <h3>Ship it &amp; go live</h3>
+        <p>Take the finished output, publish it where it belongs, and you're live. No cleanup pass, no "one last fix" — it's ready as delivered.</p>
+      </div>
+    </div>
+
+    <a class="stphow__cta" href="#pricing">Start My First Project
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>

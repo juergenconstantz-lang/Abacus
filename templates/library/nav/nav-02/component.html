@@ -1,0 +1,202 @@
+<header class="biz-nav" data-biz-nav aria-label="Site header">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,700&display=swap');
+    :root{
+      --color-ink:#FFFFFF; --color-ink-2:#FFF4F7; --color-panel:#FFFFFF; --color-panel-2:#FDEFF3;
+      --color-line:rgb(40 44 75 / .10); --color-line-2:rgb(40 44 75 / .16);
+      --color-fg:#282C4B; --color-fg-2:#747582; --color-fg-3:#9A9AAA;
+      --color-brand:#FB3F6C; --color-brand-bright:#FF698D; --color-accent:#F17216; --color-accent-bright:#FB773F;
+      --radius:1rem; --font-display:'Ubuntu',sans-serif; --font-sans:'Ubuntu',system-ui,sans-serif;
+    }
+
+    .biz-nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(255,255,255,.78);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--color-line);
+      color:var(--color-fg);
+      font-family:var(--font-sans);
+      animation:biz-nav-drop .6s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .biz-nav *{ box-sizing:border-box; }
+    .biz-nav__inner{
+      max-width:1280px;
+      margin:0 auto;
+      padding:16px 40px;
+      display:flex;
+      align-items:center;
+      gap:24px;
+    }
+
+    /* Brand wordmark */
+    .biz-nav__brand{
+      display:inline-flex;
+      align-items:center;
+      flex:0 0 auto;
+      margin-right:auto;
+      font-family:var(--font-display);
+      font-weight:700;
+      font-style:italic;
+      font-size:26px;
+      line-height:1;
+      letter-spacing:-.01em;
+      color:var(--color-fg);
+      text-decoration:none;
+      transition:transform .15s ease;
+    }
+    .biz-nav__brand:hover{ transform:translateY(-1px); }
+    .biz-nav__brand-a{ color:var(--color-brand); }
+    .biz-nav__brand-dot{ color:var(--color-brand); }
+
+    /* Links */
+    .biz-nav__links{
+      display:flex;
+      align-items:center;
+      gap:4px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+    .biz-nav__links a{
+      font-weight:400;
+      font-size:16px;
+      line-height:1;
+      color:var(--color-fg-2);
+      text-decoration:none;
+      padding:10px 16px;
+      border-radius:100px;
+      white-space:nowrap;
+      transition:color .15s ease, background .15s ease;
+    }
+    .biz-nav__links a:hover{ color:var(--color-brand); background:var(--color-panel-2); }
+
+    /* CTA pill &mdash; white bg, brand border, navy text */
+    .biz-nav__cta{
+      font-family:var(--font-sans);
+      font-weight:700;
+      font-size:14px;
+      line-height:1;
+      color:var(--color-fg);
+      padding:19px 34px;
+      cursor:pointer;
+      border-radius:80px;
+      background:var(--color-panel);
+      border:1px solid var(--color-brand-bright);
+      white-space:nowrap;
+      flex:0 0 auto;
+      margin-left:16px;
+      transition:background .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .biz-nav__cta:hover{
+      color:#fff;
+      background:linear-gradient(111deg, var(--color-brand-bright) 3%, var(--color-brand) 108%);
+      border-color:transparent;
+      transform:translateY(-1px);
+      box-shadow:0 12px 24px color-mix(in srgb, var(--color-brand) 18%, transparent);
+    }
+
+    /* Burger (mobile only) */
+    .biz-nav__burger{
+      display:none;
+      width:44px; height:44px;
+      margin:-8px -8px -8px 0;
+      align-items:center; justify-content:center;
+      background:none; border:none; cursor:pointer; color:var(--color-fg);
+      border-radius:12px;
+    }
+    .biz-nav__burger svg{ width:24px; height:24px; }
+    .biz-nav__burger .biz-nav__x{ display:none; }
+    .biz-nav[data-open] .biz-nav__burger .biz-nav__bars{ display:none; }
+    .biz-nav[data-open] .biz-nav__burger .biz-nav__x{ display:block; }
+
+    /* Mobile drop panel */
+    .biz-nav__panel{
+      display:none;
+      border-top:1px solid var(--color-line);
+      background:rgba(255,255,255,.97);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      padding:12px 20px 20px;
+    }
+    .biz-nav[data-open] .biz-nav__panel{ display:block; animation:biz-nav-drop .3s ease both; }
+    .biz-nav__panel ul{ list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; }
+    .biz-nav__panel a{
+      display:flex; align-items:center; min-height:48px;
+      padding:0 12px; border-radius:12px;
+      font-weight:500; font-size:18px; color:var(--color-fg); text-decoration:none;
+      transition:background .15s ease, color .15s ease;
+    }
+    .biz-nav__panel a:hover{ background:var(--color-panel-2); color:var(--color-brand); }
+    .biz-nav__panel .biz-nav__cta{ width:100%; margin:4px 0 0; padding:16px; font-size:16px; }
+
+    @keyframes biz-nav-drop{ from{ opacity:0; transform:translateY(-12px); } to{ opacity:1; transform:translateY(0); } }
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .biz-nav__inner{ padding:14px 24px; }
+      .biz-nav__links--desktop{ display:none; }
+      .biz-nav__inner > .biz-nav__cta{ display:none; }
+      .biz-nav__burger{ display:inline-flex; }
+    }
+    @media (max-width:600px){
+      .biz-nav__inner{ padding:12px 16px; }
+      .biz-nav__brand{ font-size:22px; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .biz-nav, .biz-nav[data-open] .biz-nav__panel{ animation:none; }
+      .biz-nav__cta, .biz-nav__brand, .biz-nav__links a, .biz-nav__panel a{ transition:none; }
+    }
+  </style>
+
+  <div class="biz-nav__inner">
+    <a class="biz-nav__brand" href="#top" aria-label="PEBISNIS ULUNG home">
+      <span class="biz-nav__brand-a">PEBISNIS&nbsp;</span><span>ULUNG</span><span class="biz-nav__brand-dot">.</span>
+    </a>
+
+    <nav class="biz-nav__links--desktop" aria-label="Primary">
+      <ul class="biz-nav__links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#company">Company</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="biz-nav__cta">Let&rsquo;s Talk</button>
+
+    <button type="button" class="biz-nav__burger" data-biz-nav-toggle
+            aria-expanded="false" aria-controls="biz-nav-panel" aria-label="Open menu">
+      <svg class="biz-nav__bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="biz-nav__x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="biz-nav__panel" id="biz-nav-panel">
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#company">Company</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+    <button type="button" class="biz-nav__cta">Let&rsquo;s Talk</button>
+  </div>
+
+  <script>
+    (function(){
+      var root = document.currentScript.closest('[data-biz-nav]');
+      if(!root) return;
+      var btn = root.querySelector('[data-biz-nav-toggle]');
+      var open = false;
+      function set(v){ open=v; root.toggleAttribute('data-open', v); btn.setAttribute('aria-expanded', String(v)); btn.setAttribute('aria-label', v?'Close menu':'Open menu'); }
+      btn.addEventListener('click', function(){ set(!open); });
+      root.querySelector('.biz-nav__panel').addEventListener('click', function(e){ if(e.target.closest('a,button')) set(false); });
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape' && open) set(false); });
+    })();
+  </script>
+</header>
